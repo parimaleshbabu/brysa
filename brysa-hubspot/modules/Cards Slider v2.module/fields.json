@@ -1,0 +1,613 @@
+[ {
+  "id" : "f8533031-8312-baf5-c5bb-b6fac26b998d",
+  "name" : "title",
+  "label" : "Slider Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Carefully crafted packages"
+}, {
+  "id" : "69398ab1-e4ff-23f1-8a8b-968ba207b22a",
+  "name" : "sub_title",
+  "label" : "Sub Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "to bring you best outcomes"
+}, {
+  "id" : "8612f2d1-0b1a-cb3e-c0b7-cfec1d54ce3b",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "8e557557-a9fd-01c1-91bb-a2832cc4b5b0",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 45,
+      "color" : "#FFFFFF"
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "title" : {
+      "size" : 45,
+      "color" : "#FFFFFF"
+    }
+  }
+}, {
+  "id" : "236f82ac-a74f-3ec7-6850-2b6acaf9638a",
+  "name" : "about_group",
+  "label" : "About Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "13abd15f-0fc6-8281-d359-2399f59f79c3",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pakage_hero_img.svg",
+      "alt" : "pakage_hero_img",
+      "loading" : "lazy",
+      "width" : 99,
+      "height" : 104,
+      "max_width" : 99,
+      "max_height" : 104
+    }
+  }, {
+    "id" : "46cc7411-1543-53dc-2870-3b1291bbc55d",
+    "name" : "card_title",
+    "label" : "Card Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Accelerate growth -pipeline to paycheck"
+  }, {
+    "id" : "d79706d1-d01e-d9f9-4054-af0754ba776a",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "If you’re looking to close deals faster with all your data in one place and boost efficiency with built-in AI, these are the packaged we can offer to achieve success."
+  }, {
+    "id" : "9ecaf761-6a5d-bef0-d72a-02322d25ddb6",
+    "name" : "button",
+    "label" : "Button",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : null,
+      "sorting_label_field" : "292bf72b-a84e-5ddb-3a62-750fc6000cb8",
+      "default" : 2
+    },
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : null,
+      "controlling_value_regex" : null,
+      "property" : null,
+      "operator" : "NOT_EMPTY",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "08a35d16-d82f-74dc-fef8-aeac32429c4d",
+      "name" : "button_icon",
+      "label" : "Button Icon",
+      "required" : false,
+      "locked" : false,
+      "responsive" : true,
+      "resizable" : true,
+      "show_loading" : false,
+      "type" : "image",
+      "display_width" : null,
+      "default" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      }
+    }, {
+      "id" : "149bbf0d-00d2-d424-07b8-8ebc6fe2b699",
+      "name" : "button_link",
+      "label" : "Button Link",
+      "required" : false,
+      "locked" : false,
+      "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+      "show_advanced_rel_options" : false,
+      "type" : "link",
+      "display_width" : null,
+      "default" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    }, {
+      "id" : "292bf72b-a84e-5ddb-3a62-750fc6000cb8",
+      "name" : "button_title",
+      "label" : "Button Title",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "What can we achieve together"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : [ {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    }, {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    } ]
+  }, {
+    "id" : "d290104d-9ecf-2204-cdbb-738e72db15fc",
+    "name" : "font_field",
+    "label" : "Title Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 42,
+      "color" : "#000000"
+    }
+  }, {
+    "id" : "c0317509-1f91-f1cd-80d1-dbd01cee9ccd",
+    "name" : "description_font",
+    "label" : "Description  Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    }
+  }, {
+    "id" : "fee354a4-2a8c-6793-1628-c86b93376960",
+    "name" : "button_font",
+    "label" : "Button Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 22,
+      "color" : "#000000"
+    }
+  }, {
+    "id" : "bba62ad2-d4f8-7ffc-937a-a5c8e7742429",
+    "name" : "button_color",
+    "label" : "Button Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "b0fc5655-1543-8b6a-7220-190bc262320b",
+    "name" : "card_background_color",
+    "label" : "Card Background Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "5d9ec1be-c12f-207e-bf68-02da8d3692b1",
+    "name" : "direction",
+    "label" : "Direction",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "column", "Column" ], [ "row", "Row" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "column"
+  }, {
+    "id" : "832da1f4-8f4a-6b64-4982-cfe9a4b03be3",
+    "name" : "gap",
+    "label" : "Gap",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 70
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pakage_hero_img.svg",
+      "alt" : "pakage_hero_img",
+      "loading" : "lazy",
+      "width" : 99,
+      "height" : 104,
+      "max_width" : 99,
+      "max_height" : 104
+    },
+    "card_title" : "Accelerate growth -pipeline to paycheck",
+    "description" : "If you’re looking to close deals faster with all your data in one place and boost efficiency with built-in AI, these are the packaged we can offer to achieve success.",
+    "button" : [ {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    }, {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    } ],
+    "font_field" : {
+      "size" : 42,
+      "color" : "#000000"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "button_font" : {
+      "size" : 22,
+      "color" : "#000000"
+    },
+    "button_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "card_background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "direction" : "column",
+    "gap" : 70
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pakage_hero_img.svg",
+      "alt" : "pakage_hero_img",
+      "loading" : "lazy",
+      "width" : 99,
+      "height" : 104,
+      "max_width" : 99,
+      "max_height" : 104
+    },
+    "card_title" : "Accelerate growth -pipeline to paycheck",
+    "description" : "If you’re looking to close deals faster with all your data in one place and boost efficiency with built-in AI, these are the packaged we can offer to achieve success.",
+    "button" : [ {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    }, {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    } ],
+    "font_field" : {
+      "size" : 42,
+      "color" : "#000000"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "button_font" : {
+      "size" : 22,
+      "color" : "#000000"
+    },
+    "button_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "card_background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "direction" : "column",
+    "gap" : 70
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pakage_hero_img.svg",
+      "alt" : "pakage_hero_img",
+      "loading" : "lazy",
+      "width" : 99,
+      "height" : 104,
+      "max_width" : 99,
+      "max_height" : 104
+    },
+    "card_title" : "Accelerate growth -pipeline to paycheck",
+    "description" : "If you’re looking to close deals faster with all your data in one place and boost efficiency with built-in AI, these are the packaged we can offer to achieve success.",
+    "button" : [ {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    }, {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    } ],
+    "font_field" : {
+      "size" : 42,
+      "color" : "#000000"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "button_font" : {
+      "size" : 22,
+      "color" : "#000000"
+    },
+    "button_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "card_background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "direction" : "column",
+    "gap" : 70
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pakage_hero_img.svg",
+      "alt" : "pakage_hero_img",
+      "loading" : "lazy",
+      "width" : 99,
+      "height" : 104,
+      "max_width" : 99,
+      "max_height" : 104
+    },
+    "card_title" : "Accelerate growth -pipeline to paycheck",
+    "description" : "If you’re looking to close deals faster with all your data in one place and boost efficiency with built-in AI, these are the packaged we can offer to achieve success.",
+    "button" : [ {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    }, {
+      "button_icon" : {
+        "size_type" : "auto",
+        "src" : "",
+        "alt" : null,
+        "loading" : "lazy"
+      },
+      "button_link" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "button_title" : "What can we achieve together"
+    } ],
+    "font_field" : {
+      "size" : 42,
+      "color" : "#000000"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "button_font" : {
+      "size" : 22,
+      "color" : "#000000"
+    },
+    "button_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "card_background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "direction" : "column",
+    "gap" : 70
+  } ]
+}, {
+  "id" : "ae773dde-8dbb-bae1-eef8-5dbcdd615b36",
+  "name" : "enable_disable_content",
+  "label" : "Enable/Disable Content",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "0544ff40-9e0c-b408-8ebe-46c9e788258a",
+  "name" : "animation_direction",
+  "label" : "Animation Direction",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "fade-left", "Left" ], [ "fade-right", "Right" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "fade-left"
+} ]

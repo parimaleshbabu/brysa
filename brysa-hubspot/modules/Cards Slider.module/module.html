@@ -1,0 +1,248 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+
+
+  /* Pin title */
+  .pin-title h3 {
+    font-size: 32px;
+    background: #fff;
+    padding: 10px 0;
+    z-index: 10;
+    position: relative;
+    text-align: center;
+  }
+
+  /* Horizontal scroll wrapper */
+  .horizontal-scroll-wrapper {
+    overflow: hidden;
+   
+/*     height: px; */
+/*     padding: 200px 0;  */
+  }
+  .pin-spacer{
+    padding:0px;
+    height:70vh;
+  }
+  /* Horizontal scroll area */
+  .horizontal {
+    display: flex;
+    max-height: fit-content !important;
+  }
+
+  .horizontal > div {
+    display: flex;
+    flex-shrink: 0;
+    padding: 0 5px;
+    max-height: fit-content;
+  }
+
+  .horizontal > div:first-child {
+    padding-left: 15px;
+  }
+
+  .horizontal > div:last-child {
+    padding-right: 15px;
+  }
+
+  /* Each card */
+  .card_lay {
+    width: 540px;
+    padding: 50px 40px;
+    background: #6e4ce1;
+    border-radius: 38px;
+    color: #f6f2e8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: max-content;
+  }
+
+  .about_inner.row {
+    flex-direction: row;
+    gap: 36px;
+  }
+
+  .about_inner.column {
+    flex-direction: column;
+    gap: 20px;
+    justify-content: space-between;
+  }
+
+  .pack_img {
+    max-width: 100%;
+    transition: 0.7s;
+    border-radius: 10px;
+  }
+
+  .pack_img:hover {
+    transform: scale(1.3);
+  }
+
+  .about_desc h3 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 15px 0;
+    color: #fff;
+  }
+
+  .about_desc h5 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #f6f2e8;
+    font-weight: 400;
+  }
+
+  .btn_grp {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn_grp a {
+    color: #f6f2e8;
+    background-color: #FF5A00;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+  }
+
+  .btn_grp a:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  /* Responsive */
+  @media only screen and (max-width: 768px) {
+    .horizontal-scroll-wrapper {
+      height: auto;
+      padding: 100px 0;
+    }
+
+    .card_lay {
+      width: 300px;
+      padding: 30px 20px;
+    }
+
+    .about_desc h3 {
+      font-size: 20px;
+    }
+
+    .about_desc h5 {
+      font-size: 16px;
+    }
+  }
+
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+<div class="content-wrapper">
+
+
+  <div class="horizontal-scroll-wrapper">
+      <div class="pin-title">
+    <h3>{{ module.title }}</h3>
+  </div>
+    <div class="horizontal">
+
+      {% for item in module.about_group %}
+      <div>
+        <div class="about_grp{{ loop.index }} card_lay">
+          <div class="about_inner{{ loop.index }} {{ item.direction | default('column') }}">
+
+            {% if item.image_field.src %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+            {% if item.image_field.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% elif item.image_field.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% endif %}
+            {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+            <img class="pack_img" src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+            {% endif %}
+
+            <div class="about_desc">
+              <h3>{{ item.card_title }}</h3>
+              <h5>{{ item.description }}</h5>
+
+              <div class="btn_grp">
+                {% for button in item.button %}
+                {% set href = button.button_link.url.href %}
+                {% if button.button_link.url.type is equalto "EMAIL_ADDRESS" %}
+                {% set href = "mailto:" + href %}
+                {% endif %}
+                <a
+                   {% if button.button_link.url.type is equalto "CALL_TO_ACTION" %}
+                   href="{{ href }}"
+                   {% else %}
+                   href="{{ href|escape_url }}"
+                   {% endif %}
+                   {% if button.button_link.open_in_new_tab %}
+                   target="_blank"
+                   {% endif %}
+                   {% if button.button_link.rel %}
+                   rel="{{ button.button_link.rel|escape_attr }}"
+                   {% endif %}
+                >
+                  {{ button.button_title }}
+                </a>
+                {% endfor %}
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+
+<script>
+
+gsap.registerPlugin(ScrollTrigger);
+
+let horizontalSection = document.querySelector('.horizontal');
+let scrollWrapper = document.querySelector('.horizontal-scroll-wrapper');
+
+function setScrollHeight() {
+  let totalScrollWidth = horizontalSection.scrollWidth;
+  let viewportWidth = window.innerWidth;
+  let scrollDistance = totalScrollWidth - viewportWidth;
+
+scrollWrapper.style.height = scrollDistance + window.innerHeight + 'px';
+  // Add window.innerHeight to allow full scroll experience
+}
+
+setScrollHeight();
+window.addEventListener('resize', setScrollHeight);
+
+gsap.to('.horizontal', {
+  x: () => -(horizontalSection.scrollWidth - window.innerWidth),
+  scrollTrigger: {
+    trigger: '.horizontal-scroll-wrapper',
+    start: 'top top',
+    end: () => "+=" + (horizontalSection.scrollWidth - window.innerWidth),
+    pin: true,
+    scrub: true,
+    invalidateOnRefresh: true,
+    pinSpacing: false, // Important
+  }
+});
+</script>
+
+
+
+
+

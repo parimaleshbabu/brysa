@@ -1,0 +1,206 @@
+.getin_sec p{
+  width:376px;
+}
+.getin_sec{
+  display:flex;
+  align-items:baseline;
+  justify-content: space-between;
+  padding-bottom:48px;
+}
+.get_form form{
+  background-color:transparent;
+  border:none;
+  width: 512px;
+}
+.get_form h3{
+  display:none;
+}
+.get_form form input{
+  border:2px solid transparent !important;
+  border-radius:3px;
+  padding:17px;
+  outline:none;
+  font-size:22px;
+  color:#000;
+}
+.get_form form textarea{
+  border:none;
+  border-radius:3px;
+  height: 227px;
+  outline:none;
+  padding:17px;
+  color:#000;
+}
+.get_form form .hs-form-field{
+  margin-bottom:30px;
+}
+.get_title h3{
+  color:#000;
+  font-size:24px;
+  font-weight:600;
+  line-height:24px;
+  margin:0px;
+  padding-bottom:46px;
+}
+.get_title p{
+  color:#000;
+  font-size:22px;
+  font-weight:400;
+  line-height:28px;
+}
+::placeholder{
+  font-size:22px;
+  font-weight:400;
+  font-style:italic;
+  color:#707176;
+}
+.get_form form .hs-button{
+  background-color: #fca80a;
+  padding: 13px 20px;
+  /*   color: #000; */
+  font-size: 22px;
+  font-weight: 500;
+  border-radius:4px;
+  border: 2px solid #fca80a !important;
+  transition:.7s;
+}
+.get_form form .hs-button:hover{
+  background-color: white;
+  /*   text-decoration: underline; */
+  border: 2px solid #fca80a !important;
+  color: #000;
+  /*   font-size: 22px;
+  font-weight: 400; */
+  border-radius:4px;
+}
+.get_form form .hs-button:active,.get_form form .hs-button:focus{
+  background-color:#000 !important;
+  color:#fff;
+  border:2px solid transparent !important;
+}
+.get_form form .hs-error-msg{
+  position: absolute;
+}
+.get_form form .inputs-list>li{
+  margin:0px;
+}
+.get_form form .hs-fieldtype-textarea{
+  font-size:22px;
+}
+.get_image{
+  background: url(https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/form_image.svg);
+  background-repeat: no-repeat;
+  padding-top:70px;
+  margin-bottom: -6px;
+  background-origin: content-box;
+  background-size: 100%;
+}
+.get_form form .hs_error_rollup{
+  position:relative;
+}
+.get_form form .hs_error_rollup .hs-error-msgs label{
+  position: absolute;
+  top: -27px;
+  color: red;
+}
+@media only screen and (min-width: 1600px) and (max-width: 6000px) {
+  .get_image{
+    background-size: 100% 100%;
+    margin-bottom: 0px;
+  }
+}
+@media only screen and (width: 2880px) {
+  .get_image{
+    background-size: 100% 100%;
+    margin-bottom: 0px;
+  }
+}
+@media only screen and (width: 2160px) {
+  .get_image{
+    background-size: 100% 100%;
+    margin-bottom: 0px;
+  }
+}
+@media only screen and (min-width: 1025px) and (max-width: 1200px) {
+
+  .get_image{
+    background:none;
+  }
+
+}
+@media only screen and (max-width: 1024px) {
+  .get_form{
+    width:100%;
+  }
+  .get_form form {
+    width:100%;
+  }
+  .get_image{
+    background:none;
+  }
+  .getin_sec {
+    flex-direction:column;
+  }
+  .getin_sec p{
+    width:100%;
+  }
+}
+@media only screen and (max-width: 768px) {
+  .get_form{
+    width:100%;
+  }
+  .get_form form {
+    width:100%;
+  }
+  .get_image{
+    background:none;
+  }
+  .getin_sec {
+    flex-direction:column;
+  }
+  .getin_sec p{
+    width:100%;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .get_form form{
+    width:100%;
+  }
+  ::placeholder{
+    font-size:16px !important;
+  }
+  .getin_sec p{
+    width:100%;
+  }
+  .get_form form input {
+    padding: 12px;
+  }
+  .get_form form .hs-button,.get_form form input,.get_form form .hs-fieldtype-textarea {
+     font-size:16px;
+  }
+  .get_form form .hs-form-field {
+    margin-bottom: 30px;
+  }
+  .get_image{
+    background:none;
+  }
+  .getin_sec{
+    display:block;
+  }
+  .get_title h3{
+    padding-bottom:15px;
+    font-size:16px;
+  }
+  .get_image {
+    padding-top:30px;
+  }
+  .get_title p {
+    font-size: 16px;
+    line-height:22px;
+    margin:0;
+    padding-bottom:25px;
+  }
+  .get_form form .hs-button {
+    padding: 11px 16px;
+  }
+}

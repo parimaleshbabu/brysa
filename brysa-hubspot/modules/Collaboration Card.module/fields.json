@@ -1,0 +1,87 @@
+[ {
+  "id" : "be1c9c1a-1aed-849a-2cb8-18374514ffc0",
+  "name" : "content",
+  "label" : "Content",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<h3>The <span style=\"color: #ff5a00;\">Impact</span></h3>\n<h3>of our collaboration</h3>"
+}, {
+  "id" : "afe45b11-01b9-b17c-3118-85cb72fb2c2c",
+  "name" : "button_text",
+  "label" : "Button Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "See our impact"
+}, {
+  "id" : "bf286c83-6d18-c97d-0dac-a95c73e55087",
+  "name" : "link_field",
+  "label" : "Link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+  "show_advanced_rel_options" : false,
+  "type" : "link",
+  "display_width" : null,
+  "default" : {
+    "url" : {
+      "content_id" : null,
+      "type" : "EXTERNAL",
+      "href" : ""
+    },
+    "open_in_new_tab" : false,
+    "no_follow" : false
+  }
+}, {
+  "id" : "7602bd9f-ae5a-7ba7-de58-21387ff26662",
+  "name" : "card",
+  "label" : "Card",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "73fac764-4577-9140-7c1c-fbd31d88f559",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "2d112c45-5424-dbc1-cd4f-50dfcbaa79dc",
+    "name" : "score",
+    "label" : "Score",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "35%"
+  }, {
+    "id" : "73fac764-4577-9140-7c1c-fbd31d88f559",
+    "name" : "content",
+    "label" : "Content",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Increase in media sales productivity"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "score" : "35%",
+    "content" : "Increase in media sales productivity"
+  }, {
+    "score" : "35%",
+    "content" : "Increase in media sales productivity"
+  }, {
+    "score" : "35%",
+    "content" : "Increase in media sales productivity"
+  } ]
+} ]

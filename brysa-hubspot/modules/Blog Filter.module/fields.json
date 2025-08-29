@@ -1,0 +1,94 @@
+[ {
+  "id" : "bf03742d-1ccb-0e4f-58da-2014aa9c02f0",
+  "name" : "blog_title",
+  "label" : "Blog Title",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "Stay informed with<span>&nbsp;</span><strong><span style=\"color: #fe5a01;\">our insights</span></strong>"
+}, {
+  "id" : "b4398809-8140-1834-e204-63b3812b0260",
+  "name" : "type_group",
+  "label" : "Content Type",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "f2f07ab8-0665-2036-0c7b-35758d6c68aa",
+    "name" : "type_name",
+    "label" : "Tag Name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ { }, { } ]
+}, {
+  "id" : "4f10c3d9-7142-d92a-2702-d4613e58c972",
+  "name" : "filter_group",
+  "label" : "Industry Type",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "3d6dfd3c-f4d5-6e8e-38cb-276d1edd5194",
+    "name" : "tag_name",
+    "label" : "Tag Name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ { }, { } ]
+}, {
+  "id" : "44b0f783-ca37-e87c-63d3-dabaad5fe238",
+  "name" : "tags",
+  "label" : "Tags",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "1d29458f-3a90-ddf1-694f-a3e35cf2b062",
+    "name" : "filtertag_name",
+    "label" : "Tag Name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ { }, { } ]
+} ]

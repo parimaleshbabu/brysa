@@ -1,0 +1,159 @@
+{% require_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery_lazyload/1.9.7/jquery.lazyload.min.js"></script>
+<script type="text/javascript" charset="utf-8">
+  $(function() {
+    $("img.lazy").lazyload({
+      appear: function() {
+        const img = $(this);
+        // Custom slide-in effect
+        img.css({ opacity: 0}); // Initial state
+        img.animate({ opacity: 1}, 1500); // Animation
+      }
+    });
+  });
+</script>
+{% end_require_js %}
+
+{% require_css %}
+
+<style>
+  {% scope_css %}
+  .card {
+    position: relative;
+    border-radius: 38px;
+    border-radius: 36px;
+    box-sizing: border-box;
+    background: radial-gradient(
+      circle at 100% 100%,
+      #0aa099 0,
+      #0aa099 34px,
+      transparent 34px
+    )
+      0% 0%/36px 36px no-repeat,
+      radial-gradient(
+        circle at 0 100%,
+        #0aa099 0,
+        #0aa099 34px,
+        transparent 34px
+      )
+      100% 0%/36px 36px no-repeat,
+      radial-gradient(
+        circle at 100% 0,
+        #0aa099 0,
+        #0aa099 34px,
+        transparent 34px
+      )
+      0% 100%/36px 36px no-repeat,
+      radial-gradient(
+        circle at 0 0,
+        #0aa099 0,
+        #0aa099 34px,
+        transparent 34px
+      )
+      100% 100%/36px 36px no-repeat,
+      linear-gradient(#0aa099, #0aa099) 50% 50% / calc(100% - 4px)
+      calc(100% - 72px) no-repeat,
+      linear-gradient(#0aa099, #0aa099) 50% 50% / calc(100% - 72px)
+      calc(100% - 4px) no-repeat,
+      linear-gradient(0deg, #0aa099 0%, #fff 72%, #ffffff 100%);
+  }
+  {% end_scope_css %}
+
+</style>
+
+
+{% end_require_css %}
+
+<div class="sticky_layout">
+  <div class="sticky_title">
+    <span class="quotation">“</span>
+    <span class="title_text">
+      {% inline_rich_text field="sticky_title" value="{{ module.sticky_title }}" %}
+    </span>
+  </div>
+  <div class="right_sec">
+    {% for item in module.slider_card %}
+    <div class="card">
+      <div class="card_overlay"></div>
+      <div class="card_content">
+        <div class="card_info">
+          <!--           <div class="logo">
+            {% if item.card_logo.src %}
+            {% set sizeAttrs = 'width="{{ item.card_logo.width }}" height="{{ item.card_logo.height }}"' %}
+            {% if item.card_logo.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="{{ item.card_logo.width }}" height="{{ item.card_logo.height }}" style="max-width: 100%; height: auto;"' %}
+            {% elif item.card_logo.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="{{ item.card_logo.max_width }}" height="{{ item.card_logo.max_height }}" style="max-width: 100%; height: auto;"' %}
+            {% endif %}
+            {% set loadingAttr = item.card_logo.loading != 'disabled' ? 'loading="{{ item.card_logo.loading }}"' : '' %}
+            <img src="{{ item.card_logo.src }}" alt="{{ item.card_logo.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+            {% endif %}
+          </div> -->
+          <div class="card_num">
+            <div class="num_outline">
+              {% if item.card_num.src %}
+              {% set sizeAttrs = 'width="{{ item.card_num.width }}" height="{{ item.card_num.height }}"' %}
+              {% if item.card_num.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ item.card_num.width }}" height="{{ item.card_num.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif item.card_num.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ item.card_num.max_width }}" height="{{ item.card_num.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = item.card_num.loading != 'disabled' ? 'loading="{{ item.card_num.loading }}"' : '' %}
+              <img src="{{ item.card_num.src }}" class="lazy" alt="{{ item.card_num.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+            <div class="num_text">
+              {% inline_text field="card_num_text" value="{{ item.card_num_text }}" %}
+            </div>
+          </div>
+        </div>
+        <h4>{% inline_text field="slidercard_title" value="{{ item.slidercard_title }}" %}</h4>
+        <div class="description">
+          {% inline_text field="slidercard_description" value="{{ item.slidercard_description }}" %}
+        </div>
+      </div>
+    </div>
+    <div class="line">
+      {% if item.line.src %}
+      {% set sizeAttrs = 'width="{{ item.line.width }}" height="{{ item.line.height }}"' %}
+      {% if item.line.size_type == 'auto' %}
+      {% set sizeAttrs = 'width="{{ item.line.width }}" height="{{ item.line.height }}" style="max-width: 100%; height: auto;"' %}
+      {% elif item.line.size_type == 'auto_custom_max' %}
+      {% set sizeAttrs = 'width="{{ item.line.max_width }}" height="{{ item.line.max_height }}" style="max-width: 100%; height: auto;"' %}
+      {% endif %}
+      {% set loadingAttr = item.line.loading != 'disabled' ? 'loading="{{ item.line.loading }}"' : '' %}
+      <img src="{{ item.line.src }}" alt="{{ item.line.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const stickyEl = document.querySelector(".sticky_title");
+    const container = document.querySelector(".sticky_layout");
+
+    const offsetTop = 120; // distance from top
+    const removeOffset = 100; // remove sticky 100px after bottom
+    const fixedClass = "fixed-sticky";
+
+    window.addEventListener("scroll", function () {
+      const scrollTop = window.scrollY;
+      const containerTop = container.offsetTop;
+      const containerHeight = container.offsetHeight;
+      const containerBottom = containerTop + containerHeight;
+
+      const stickyHeight = stickyEl.offsetHeight;
+
+      if (
+        scrollTop >= containerTop &&
+        scrollTop + stickyHeight + offsetTop < containerBottom + removeOffset
+      ) {
+        stickyEl.classList.add(fixedClass);
+      } else {
+        stickyEl.classList.remove(fixedClass);
+      }
+    });
+  });
+</script>

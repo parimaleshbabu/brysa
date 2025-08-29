@@ -1,0 +1,21 @@
+[ {
+  "id" : "51bb5b9c-8ac7-16b4-94cd-526c2acd467d",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Every service starts with"
+}, {
+  "id" : "4628c45b-45bc-9503-c660-7184419c4045",
+  "name" : "content",
+  "label" : "Content",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "understanding your challenge"
+} ]

@@ -1,0 +1,90 @@
+[ {
+  "id" : "633fc51c-ef96-b934-7305-ddc834dee667",
+  "name" : "logo_with_link",
+  "label" : "Logo_with_Link",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "a80d25c7-5ecb-b27c-cc6a-78f3920f7cdf",
+    "default" : 1
+  },
+  "children" : [ {
+    "id" : "a80d25c7-5ecb-b27c-cc6a-78f3920f7cdf",
+    "name" : "slider_logo1",
+    "label" : "slider_logo1",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/slider-img1.svg",
+      "alt" : "slider-img1",
+      "loading" : "lazy",
+      "width" : 167,
+      "height" : 32,
+      "max_width" : 167,
+      "max_height" : 32
+    }
+  }, {
+    "id" : "aa698bcb-2dcf-31b9-468b-24f9f7b38e79",
+    "name" : "logo_link",
+    "label" : "logo_Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "href" : "https://www.amwhiz.com/v2?hs_preview=IGFvbzZo-150902241836",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "slider_logo1" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/slider-img1.svg",
+      "alt" : "slider-img1",
+      "loading" : "lazy",
+      "width" : 167,
+      "height" : 32,
+      "max_width" : 167,
+      "max_height" : 32
+    },
+    "logo_link" : {
+      "url" : {
+        "content_id" : null,
+        "href" : "https://www.amwhiz.com/v2?hs_preview=IGFvbzZo-150902241836",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ]
+}, {
+  "id" : "b3b53045-dd69-699f-76b9-5c0ae094b2e4",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "OUR PARTNERS"
+} ]

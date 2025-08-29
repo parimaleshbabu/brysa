@@ -1,0 +1,608 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  /* ========== Layout Fix ========== */
+  .sticky-wrapper {
+    display: block;
+    z-index: 3;
+    align-items: flex-start;
+    position: relative;
+    max-width: 1320px;
+    padding: 0px;
+    margin: 0 auto;
+    gap: 26px;
+    padding-top: 80px;
+    padding-bottom: 70px;
+  }
+
+  .sticky-title {
+    width:100%;
+    /*     transition: all 0.10s ease; */
+    transition: transform 0.4s ease, opacity 0.3s ease;
+  }
+  .sticky-title {
+    position: sticky;
+    top: 40px;
+    opacity: 1;
+    z-index: 999;
+    width: 100%;
+    transition: 0.5s;
+    /*     transform: translateY(-5px); /* slight lift if you want */ */
+    /* compensate for padding */
+    /*     transform: translateY(-20px); */
+    /*     opacity: 1; */
+  }
+  .sticky-title.unsticking {
+    position: sticky;
+    top: 50px;
+    left: auto;
+    z-index: 999;
+    opacity: 1; /* optional visual effect */
+    /*     transform: translateY(-5px); /* slight lift if you want */ */
+    /*     transform: translateY(-80px);
+    opacity: 0; */
+    transition: 0.5s;
+  }
+
+  /* Right column content */
+  .scroll-content {
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-left: auto;
+  }
+  @media only screen and (max-width: 600px) {
+    .sticky-wrapper {
+      display: block;
+      padding:0px;
+    }
+
+    .sticky-title {
+      position: relative;
+      width: 100%;
+      padding-top: 0;
+      min-height: 200px;
+      justify-content: center;
+      text-align: center;
+    }
+    .sticky-title .title_text {
+      font-size: 32px !important;
+    }
+
+    .quotation {
+      display: none;
+    }
+
+    .scroll-content {
+      width: 100%;
+      padding-top: 0;
+      padding-bottom: 60px;
+    }
+
+  }
+  .intro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .intro {
+    background: #6e4ce1;
+    color: #f6f2e8;
+  }
+  .card-tit h2 {
+    font-size: 45px;
+    font-weight: 400;
+    color: #000;
+    margin-bottom:20px;
+    line-height: 100%;
+  }
+  .card-tit li{
+    color: #000;
+  }
+  .slider-con {
+    position: relative;
+  }
+  .card-tit h5 {
+    font-size: 22px;
+    font-weight: 400;
+    color: #000;
+    line-height:136%;
+    /*     padding-top: 28px; */
+    /*     margin-bottom: 100px; */
+    letter-spacing:-0.5px;
+    margin:0px;
+  }
+  .slider-con p {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0;
+    line-height: 100%;
+    padding-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: -0.16px;
+    position: absolute;
+    margin-top: -56px;
+    background: white;
+    width: 100%;
+    padding-bottom: 20px;
+    padding-top: 20px;
+  }
+  .slider-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+    position: relative;
+    z-index: 9999;
+  }
+  .card-first {
+    height: 100%;
+    padding-bottom: 29px;
+  }
+  .card-tit {
+    flex: 1 1 0;
+  }
+  .pin-spacer{
+    margin-left:0px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0px;
+    Z-index:0 !important;
+  }
+  .see_btn a{
+    background:#000;
+    padding: 10px 20px;
+    color:#fff;
+    font-size:22px;
+    line-height:100%;
+    font-weight:500;
+    text-decoration:none;
+    border-radius:4px;
+    border: 2px solid #000;
+    transition:.7s;
+    text-transform: capitalize;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:max-content;
+  }
+  .see_btn a svg{
+    width:16px;
+    height:16px;
+  }
+  .see_btn a:hover svg path{
+    stroke:#000;
+  }
+  .see_btn a:active svg path,.see_btn a:focus svg path{
+    stroke:#fff;
+  }
+  .see_btn a:hover{
+    background-color: white;
+    color: #000;
+    border: 2px solid #000;
+  }
+  .see_btn a:active,.see_btn a:focus{
+    background: #FCA80A;
+    color: #000;
+    border: 2px solid #FCA80A;
+    text-decoration: none;
+  }
+  .see_btn a:hover:after {
+    width: 100%;
+  }
+  .right_sec {
+    width: 100%;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  {% for item in module.card_group %}
+  .card{{ loop.index }}{
+    background: {{ item.background_color.rgba }};
+    padding: 30px;
+    color: #f6f2e8;
+    transition:0.5s;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+  }
+  .card{{ loop.index }}:hover img{
+    transform: scale(1.05);
+    transition:0.5s;
+  }
+  .left-sec {
+    width: 622px;
+  }
+
+  .wrapper {
+    display: flex;
+    gap: 36px;
+  }
+
+  .left-side {
+    transition: all 0.5s ease;
+    z-index: 1000;
+    opacity: 1;
+    position: relative;
+    display: none;
+  }
+
+  .left-side.fixed {
+    position: sticky;
+    top: 10px;
+    opacity: 1;
+    /*     transform: translateY(0); */
+  }
+  .left-side img {
+    border-radius: 4px;
+  }
+  .right-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .scroll-arrows {
+    display: none;
+  }
+  .desk-mob {
+    display: none;
+  }
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .card{{ loop.index }}{
+      padding: 20px;
+    }
+    .sticky-wrapper {
+      gap:20px;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 768px) {
+    .card-tit h2 {
+      font-size: 26px !important;
+    }
+    .card-tit h5 {
+      font-size: 20px !important;
+    }
+    .sticky-wrapper {
+      padding-bottom: 0px;
+      padding-top: 40px;
+    }
+    .horizontal-scroll-wrapper {
+      padding-bottom: 40px;
+    }
+  }
+
+  @media (min-width: 1800px) and (max-width: 3000px) {
+    .sticky-title.stuck {
+      position: sticky;
+      top: 120px;
+    }
+    /*     .left-side img {
+    height: 622px !important;
+  } */
+  }
+
+  @media only screen and (max-width: 768px) {
+    {% for item in module.card_group %}
+    .card{{ loop.index }}{
+      width: 490px;
+      height:auto;
+    }
+    {% endfor %}
+    .card-tit p {
+      margin-bottom: 0;
+    }
+
+    .slider-title {
+      margin-right:20px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .sticky-title {
+      display: none !important;
+    }
+
+    .right_sec {
+      flex-direction: row;
+      overflow-x: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 16px;
+      width: 100%;
+    }
+    .card-tit h2 {
+      font-size: 24px !important;
+    }
+    .card-tit h5 {
+      font-size: 20px !important;
+    }
+    .right_sec > div[class^="card"] {
+      flex: 0;
+      scroll-snap-align: start;
+      min-width: 100%;
+      max-width: 100%;
+      padding: 20px;
+    }
+    .card-first img {
+      width: 82px;
+      height: 82px !important;
+    }
+
+  }
+  @media only screen and (max-width: 768px) {
+    .scroll-arrows {
+      display: flex;
+      margin-bottom: 10px;
+      margin-top: 20px;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /*     .scroll-btn {
+    background-color: #2C2E35;
+    color: #fff;
+    border: none;
+    padding: 7px 8px;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+    */
+    .left img {
+      width: 32px;
+      transform: rotate(180deg);
+    }
+    .right img {
+      width: 32px;
+      transform: rotate(180deg);
+    }
+    .scroll-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .desk-mob {
+      display: block;
+    }
+    .desk-mob p {
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: 20px;
+    }
+  }
+.scroll-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.scroll-btn.disabled img {
+  filter: grayscale(100%);
+}
+  {% endfor %}
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+{% if module.case_study_sticky_enable_disable %}
+<div class="horizontal-scroll-wrapper">
+  <div class="desk-mob">
+    <p>
+      {{ module.slider_title }}
+    </p>
+  </div>
+  <div class="sticky-wrapper">
+    <div class="sticky-title">
+      <div class="slider-con">
+        <div>
+          <p>
+            {{ module.slider_title }}
+          </p>
+        </div>
+        {% if module.enable_disable_button %}
+        <div class="see_btn">
+          {% set href = module.button.link_field.url.href %}
+          {% if module.button.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+          {% set href = "mailto:" + href %}
+          {% endif %}
+          <a
+             {% if module.button.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+             href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+             {% else %}
+             href="{{ href|escape_url }}"
+             {% endif %}
+             {% if module.button.link_field.open_in_new_tab %}
+             target="_blank"
+             {% endif %}
+             {% if module.button.link_field.rel %}
+             rel="{{ module.button.link_field.rel|escape_attr }}"
+             {% endif %}
+             >
+            {{ module.button.title }}<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#fff" stroke-width="2.655"/>
+            <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#fff" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.19019 15.5614H20.1882" stroke="#fff" stroke-width="2.655" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="left-side">
+        {% if module.left_image.src %}
+        {% set sizeAttrs = 'width="{{ module.left_image.width|escape_attr }}" height="{{ module.left_image.height|escape_attr }}"' %}
+        {% if module.left_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.left_image.width|escape_attr }}" height="{{ module.left_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% elif module.left_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.left_image.max_width|escape_attr }}" height="{{ module.left_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = module.left_image.loading != 'disabled' ? 'loading="{{ module.left_image.loading|escape_attr }}"' : '' %}
+        <img src="{{ module.left_image.src|escape_url }}" alt="{{ module.left_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </div>
+    </div>
+    <div class="right_sec">
+      {% for item in module.card_group %}
+      <div class="card{{ loop.index }}">
+        <div class="card-first">
+          {% if item.image_field.src %}
+          {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+          {% if item.image_field.size_type == 'auto' %}
+          {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% elif item.image_field.size_type == 'auto_custom_max' %}
+          {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% endif %}
+          {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+          <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          {% endif %}
+        </div>
+        <div class="card-tit">
+          <h2>{{ item.title_text }}</h2>
+          <h5>
+            {{ item.subtitle_text }}
+          </h5>
+          {% if item.rich_text_enable_disable %}
+          <p>
+            {{ item.sub_rich_text }}
+          </p>
+          {% endif %}
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="scroll-arrows">
+    <!--     <button class="scroll-btn left" aria-label="Scroll left">&#8592;</button>
+    <button class="scroll-btn right" aria-label="Scroll right">&#8594;</button> -->
+    <div class="scroll-btn left" aria-label="Scroll left"><img src="{{ get_asset_url('/Brysa/images/Right_arrow_blk.svg') }}" alt="next_arrow"></div>
+    <div class="scroll-btn right" aria-label="Scroll right"><img src="{{ get_asset_url('/Brysa/images/left_arrow_blk.svg') }}" alt="prev_arrow"></div>
+  </div>
+</div>
+{% endif %}
+
+<script>
+  //   const stickyTitle = document.querySelector(".sticky-title");
+  //   const wrapper = document.querySelector(".sticky-wrapper");
+  //   const bodyWrapper = document.querySelector(".body-wrapper");
+
+  //   let isStuck = false;
+  //   let unstuckTimeout;
+
+  //   window.addEventListener("scroll", () => {
+  //     if (!stickyTitle || !wrapper || !bodyWrapper) return;
+
+  //     const wrapperRect = wrapper.getBoundingClientRect();
+  //     const stickyHeight = stickyTitle.offsetHeight;
+  //     const shouldStick = wrapperRect.top <= 0 && wrapperRect.bottom >= stickyHeight;
+
+  //     if (shouldStick && !isStuck) {
+  //       stickyTitle.classList.add("stuck");
+  //       bodyWrapper.style.overflow = "visible";
+  //       isStuck = true;
+  //       clearTimeout(unstuckTimeout);
+  //     } else if (!shouldStick && isStuck) {
+  //       // Add exit animation class (optional)
+  //       stickyTitle.classList.add("unsticking");
+
+  //       // Wait for animation to finish before cleanup
+  //       unstuckTimeout = setTimeout(() => {
+  //         stickyTitle.classList.remove("stuck");
+  //         stickyTitle.classList.remove("unsticking");
+  //         bodyWrapper.style.overflow = "hidden";
+  //         isStuck = false;
+  //       }, 400); // Adjust timing to match your transition (300-500ms is good)
+  //     }
+  //   });
+
+
+  //   const stickyTitle = document.querySelector(".sticky-title");
+  //   const wrapper = document.querySelector(".sticky-wrapper");
+  //   let isStuck = false;
+  //   window.addEventListener("scroll", () => {
+  //     if (!stickyTitle || !wrapper) return;
+  //     const wrapperRect = wrapper.getBoundingClientRect();
+  //     const stickyHeight = stickyTitle.offsetHeight;
+  //     const shouldStick = wrapperRect.top <= 0 && wrapperRect.bottom >= stickyHeight;
+  //     if (shouldStick && !isStuck) {
+  //       stickyTitle.classList.add("stuck");
+  //       stickyTitle.classList.remove("unsticking");
+  //       isStuck = true;
+  //     } else if (!shouldStick && isStuck) {
+  //       stickyTitle.classList.add("unsticking");
+  //       stickyTitle.classList.remove("stuck");
+  //       isStuck = false;
+  //       setTimeout(() => {
+  //         stickyTitle.classList.remove("unsticking");
+  //       }, 300);
+  //     }
+  //   });
+
+  // Horizontal scroll arrow logic
+  window.addEventListener("load", function () {
+  setTimeout(() => {
+    const scrollContainer = document.querySelector(".right_sec");
+    const leftBtn = document.querySelector(".scroll-btn.left");
+    const rightBtn = document.querySelector(".scroll-btn.right");
+
+    if (!scrollContainer || !leftBtn || !rightBtn) return;
+
+    const card = scrollContainer.querySelector('div[class^="card"]');
+    const cardWidth = card ? card.offsetWidth + 16 : 300; // margin/gap adjust
+
+    // Calculate max scroll position dynamically
+    const maxScrollLeft = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+
+    function getCurrentIndex() {
+      return Math.round(scrollContainer.scrollLeft / cardWidth);
+    }
+
+    function scrollToCard(index) {
+      scrollContainer.scrollTo({ left: index * cardWidth, behavior: "smooth" });
+    }
+
+    function updateButtons() {
+      const scrollLeft = scrollContainer.scrollLeft;
+
+      // Left disable check
+      if (scrollLeft <= 2) { // tolerance
+        leftBtn.classList.add("disabled");
+      } else {
+        leftBtn.classList.remove("disabled");
+      }
+
+      // Right disable check
+      if (scrollLeft >= maxScrollLeft - 2) { // tolerance
+        rightBtn.classList.add("disabled");
+      } else {
+        rightBtn.classList.remove("disabled");
+      }
+    }
+
+    // Initial state
+    updateButtons();
+
+    leftBtn.addEventListener("click", () => {
+      if (leftBtn.classList.contains("disabled")) return;
+      const currentIndex = getCurrentIndex();
+      scrollToCard(currentIndex - 1);
+      setTimeout(updateButtons, 300);
+    });
+
+    rightBtn.addEventListener("click", () => {
+      if (rightBtn.classList.contains("disabled")) return;
+      const currentIndex = getCurrentIndex();
+      scrollToCard(currentIndex + 1);
+      setTimeout(updateButtons, 300);
+    });
+
+    scrollContainer.addEventListener("scroll", updateButtons);
+  }, 200);
+});
+
+</script> 

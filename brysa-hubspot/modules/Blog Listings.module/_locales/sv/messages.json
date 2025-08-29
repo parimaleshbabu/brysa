@@ -1,0 +1,137 @@
+{
+  "author.label" : {
+    "message" : "Författare",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.help_text" : {
+    "message" : "Med de här fälten kan du ändra etiketterna på listsidor med taggar.",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.label" : {
+    "message" : "Lista med bloggtagg",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.subheading.default" : {
+    "message" : "Inlägg om",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.subheading.label" : {
+    "message" : "Underrubrik",
+    "description" : "",
+    "placeholders" : null
+  },
+  "boolean_field.help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "boolean_field.inline_help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "boolean_field.label" : {
+    "message" : "Boolean",
+    "description" : null,
+    "placeholders" : null
+  },
+  "boolean_field.placeholder" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.default" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.inline_help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.label" : {
+    "message" : "Text",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.placeholder" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.validation_regex" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "description.label" : {
+    "message" : "Beskrivning",
+    "description" : "",
+    "placeholders" : null
+  },
+  "featured_image.label" : {
+    "message" : "Framhävd bild",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.choices.card" : {
+    "message" : "Kort",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.choices.list" : {
+    "message" : "Lista",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.label" : {
+    "message" : "Layoutstil",
+    "description" : "",
+    "placeholders" : null
+  },
+  "name" : {
+    "message" : "Blog Listings",
+    "description" : null,
+    "placeholders" : null
+  },
+  "post_title.label" : {
+    "message" : "Inläggstitel",
+    "description" : "",
+    "placeholders" : null
+  },
+  "publish_date.label" : {
+    "message" : "Publiceringsdatum",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more.label" : {
+    "message" : "Läs mer",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more_text.default" : {
+    "message" : "Läs mer",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more_text.label" : {
+    "message" : "Läs mer text",
+    "description" : "",
+    "placeholders" : null
+  },
+  "tags.label" : {
+    "message" : "Taggar",
+    "description" : "",
+    "placeholders" : null
+  }
+}

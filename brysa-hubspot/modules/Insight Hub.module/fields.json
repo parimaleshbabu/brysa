@@ -1,0 +1,207 @@
+[ {
+  "id" : "7f8839f6-edfd-d858-e918-4254086fe661",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "INSIGHTS HUB"
+}, {
+  "id" : "194e163d-ef8b-c518-1303-0afbffdcd89c",
+  "name" : "insight_group",
+  "label" : "Insight Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "c37f4195-4cfb-0890-70b6-14887c91bce3",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "855e49ac-be54-bc15-ae0c-3bbdc6394b1f",
+    "name" : "icon",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    }
+  }, {
+    "id" : "c37f4195-4cfb-0890-70b6-14887c91bce3",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Marketing, sales,accounting, finance,any other teams "
+  }, {
+    "id" : "2f5be81f-0479-e09b-2d64-385b1c775b66",
+    "name" : "title",
+    "label" : "Button Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Let us accelerate your impact "
+  }, {
+    "id" : "7a4f2dd4-7ab1-2810-439e-49f480c92655",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "a9535ae9-35ff-ffa3-5b26-705565f4e4fb",
+    "name" : "button_icon",
+    "label" : "Button Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    },
+    "description" : "Marketing, sales,accounting, finance,any other teams ",
+    "title" : "Let us accelerate your impact ",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "button_icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    }
+  }, {
+    "icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    },
+    "description" : "Marketing, sales,accounting, finance,any other teams ",
+    "title" : "Let us accelerate your impact ",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "button_icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    }
+  }, {
+    "icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    },
+    "description" : "Marketing, sales,accounting, finance,any other teams ",
+    "title" : "Let us accelerate your impact ",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "button_icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    }
+  } ]
+} ]

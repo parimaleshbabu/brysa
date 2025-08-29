@@ -1,0 +1,168 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .content-wrapper h5{
+    font-size:24px;
+    font-weight:600;
+    margin:0;
+    padding-bottom:25px;
+    color:#000000;
+  }
+  .card_lay{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap:11px;
+  }
+  .card_align a{
+    width: 100%;
+    height:100%;
+  }
+  .mob_bor{
+    display:none;
+  }
+  .card_title{
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+  {% for item in module.card_group %}
+
+  .card_grp{{ loop.index }} a{
+    background: {{ item.card_background_color.rgba }};
+    display: flex;
+    flex-direction: column;
+    padding:40px;
+    padding-bottom:30px;
+    text-decoration: none;
+    border-radius: 4px;
+    justify-content: end;
+    transition: transform 0.3s ease;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+  .card_grp{{ loop.index }} a:hover{
+    transform: scale(1.02);
+  }
+  .indus_card{{ loop.index }} h3{
+    font-size:{{ item.title_font.size ~ "px" }};
+    color:{{ item.title_font.color }};
+    margin:0px;
+    line-height: 55px;
+    padding-bottom: 20px;
+    font-weight: 300;
+  }
+  .indus_card{{ loop.index }} {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  {% endfor %}
+  @media only screen and (min-width: 1025px) and (max-width: 1200px) {
+    {% for item in module.card_group %}
+    .indus_card{{ loop.index }} h3{
+      font-size:45px;
+    }
+    {% endfor %} 
+  }
+  /*   @media only screen and (max-width: 1024px) {
+  .card_lay{
+  grid-template-columns: 1fr 1fr;
+  }
+
+  } */
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .card_lay{
+      grid-template-columns: 1fr 1fr;
+    }
+    {% for item in module.card_group %}
+    .card_grp{{ loop.index }} a{
+      padding:25px;
+      padding-top: 52px;
+    }
+    {% endfor %}
+  }
+  @media only screen and (max-width: 600px) {
+    .content-wrapper h5{
+      font-size:16px;
+    }
+    .card_lay{
+      grid-template-columns: 1fr 1fr;
+    }
+    {% for item in module.card_group %}
+    .indus_card{{ loop.index }} h3{
+      font-size:24px;
+      line-height:28px;
+    }
+    .card_grp{{ loop.index }} a{
+      padding:25px;
+      padding-top: 52px;
+    }
+    {% endfor %}
+    .mob_bor{
+      display:block;
+      border-bottom:0.5px solid #839AB1;
+      margin-top:36px;
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <h5>
+    {{ module.title }}
+  </h5>
+  <div class="card_lay">
+    {% for item in module.card_group %}
+    <div class="card_grp{{ loop.index }} card_align">
+
+      {% set href = item.link_field.url.href %}
+      {% if item.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+      {% set href = "mailto:" + href %}
+      {% endif %}
+      <a
+         {% if item.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+         href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+         {% else %}
+         href="{{ href|escape_url }}"
+         {% endif %}
+         {% if item.link_field.open_in_new_tab %}
+         target="_blank"
+         {% endif %}
+         {% if item.link_field.rel %}
+         rel="{{ item.link_field.rel|escape_attr }}"
+         {% endif %}
+         >
+        <div class="indus_card{{ loop.index }}">
+          <div class="card_title">
+
+            <h3>
+              {{ item.title }}
+            </h3>
+
+          </div>
+          <div>
+
+            {% if item.image_field.src %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+            {% if item.image_field.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% elif item.image_field.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% endif %}
+            {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+            <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+            {% endif %}
+
+          </div>
+        </div></a>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+  <div class="mob_bor">
+
+  </div>
+</div>

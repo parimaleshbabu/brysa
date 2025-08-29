@@ -1,0 +1,132 @@
+[ {
+  "id" : "2b283737-b609-173a-64f8-81d7fa596a5a",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Need a completely bespoke solution?"
+}, {
+  "id" : "13136374-8d91-fe46-1c6c-74cf2c46ecad",
+  "name" : "content",
+  "label" : "Content",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We’ve got you!"
+}, {
+  "id" : "830009ac-3d78-d9b6-e74c-978ea3f8f629",
+  "name" : "button",
+  "label" : "Button",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "f49062bb-6a03-c166-b5c1-082f776ea7c7",
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "f49062bb-6a03-c166-b5c1-082f776ea7c7",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Chat to us "
+  }, {
+    "id" : "50a674fd-02c5-aa9b-19c5-f1a4c86009da",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "1b3a418d-bb46-6504-56a0-a20f10384078",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Chat to us ",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    }
+  }, {
+    "title" : "Chat to us ",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    }
+  } ]
+} ]

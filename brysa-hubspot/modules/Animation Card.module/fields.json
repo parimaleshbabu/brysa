@@ -1,0 +1,188 @@
+[ {
+  "id" : "25fe9aa6-9761-0268-9ec8-ad33711d2b86",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : { }
+}, {
+  "id" : "d8d430a4-f178-05c8-d6fd-d71b36432e90",
+  "name" : "card_group",
+  "label" : "Card Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "c3a4207b-5fd2-696d-601e-c6798637688f",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "4ed2ec54-6d27-9f4e-01e9-4c3629484923",
+    "name" : "image_field",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering.svg",
+      "alt" : "Empowering",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    }
+  }, {
+    "id" : "c3a4207b-5fd2-696d-601e-c6798637688f",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Empowering our team"
+  }, {
+    "id" : "8b1e8d97-401d-97bb-d8f3-7a7514ae50c8",
+    "name" : "content",
+    "label" : "Content",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level."
+  }, {
+    "id" : "8b985e0b-5e99-288b-f82b-13ed5a515f8b",
+    "name" : "background_color",
+    "label" : "Background Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "1a4663ed-4a82-524e-245c-03d5a7e86c95",
+    "name" : "title_font",
+    "label" : "Title Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 45,
+      "color" : "#000000"
+    }
+  }, {
+    "id" : "0c379413-1491-637a-a2bd-f62ca140ca57",
+    "name" : "content_font",
+    "label" : "Content Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering.svg",
+      "alt" : "Empowering",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title" : "Empowering our team",
+    "content" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "title_font" : {
+      "size" : 45,
+      "color" : "#000000"
+    },
+    "content_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering.svg",
+      "alt" : "Empowering",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title" : "Empowering our team",
+    "content" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "title_font" : {
+      "size" : 45,
+      "color" : "#000000"
+    },
+    "content_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering.svg",
+      "alt" : "Empowering",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title" : "Empowering our team",
+    "content" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "title_font" : {
+      "size" : 45,
+      "color" : "#000000"
+    },
+    "content_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    }
+  } ]
+} ]

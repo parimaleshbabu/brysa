@@ -1,0 +1,188 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  label: Brysa - case studie post
+  screenshotPath: ../images/template-previews/blog-post.png
+-->
+{% set template_css = "../../css/templates/blog.css" %}
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+<div class="body-container body-container--blog-post">
+
+  {# Blog post #}
+
+  <div class="content-wrapper blog-wrapper">
+    <div class="blog-post-layout blog-post ">
+      <div class="blog_sec">
+        {% module "module_174650685802422" path="/Brysa/modules/Blog Post List", label="Blog Post List" %}
+      </div>
+      <article class="blog_info">
+        {% module "module_17472876280676" path="/Brysa/modules/Blog Breadcrumbs", label="Blog Breadcrumbs" %}
+        <h1 class="content-wrapper blog_head">{{ content.name|sanitize_html }}</h1>
+        <!--       <div class="blog-post__meta">
+        <a href="{{ blog_author_url(group.id, content.blog_post_author.slug)|escape_url }}" rel="author">
+          {{ content.blog_post_author.display_name|escape_html }}
+        </a>
+        <time datetime="{{ content.publish_date|escape_attr }}" class="blog-post__timestamp">
+          {{ content.publish_date_localized|escape_html }}
+        </time>
+      </div> -->
+
+        <div class="blog-post__body">
+
+          {{ content.post_body }}{# escaped elsewhere #}
+        </div>
+        <!--           <div class="blog_mediasec">
+            {% module "module_17465081331183" path='/Brysa/modules/Case Study Company Info', label="Blog Post Media" %}
+          </div> -->
+
+        <!--           <div class="blog_sec_bottom">
+            {% module "module_174729486854628" path='/Brysa/modules/Case Study Image with Text', label="Blog Image with Text" %}
+          </div> -->
+        <!--           <div class="blog_sec_bottom">
+            {% module "module_174651223972313" path='/Brysa/modules/Case Study Post Content', label="Blog Post Content" %}
+          </div> -->
+        <!--           <div>
+            {% module "module_174705896830016" path="/Brysa/modules/Blog Sticky Slider", label="Blog Sticky Slider" %}
+          </div> -->
+
+        <!--           <div class="impact_blog_sec">
+            {% module "module_174651276628416" path='/Brysa/modules/Case Study Result Content', label="Blog Post Impact" %}
+          </div> -->
+        {% if content.tag_list %}
+        <!--         <div class="blog-post__tags">
+          {% icon
+            name="tag",
+            purpose="decorative",
+            style="SOLID"
+          %}
+          {% for tag in content.tag_list %}
+          <a class="blog-post__tag-link" href="{{ blog_tag_url(group.id, tag.slug) }}" rel="tag">{{ tag.name|escape_html }}</a>{% if not loop.last %},{% endif %}
+          {% endfor %}
+        </div> -->
+        {% endif %}
+
+      </article>
+
+    </div>
+
+    <div>
+      {% module "module_174651401472720" path="/Brysa/modules/Industries Slider", label="Industries Slider" %}
+    </div>
+    <div class="blog_sec_bottom">
+      {% module "module_17465171254572" path="/Brysa/modules/Blog Social Sharing.module", label="Blog Social Sharing" %}
+    </div>
+    <div>
+      {% module "module_174652594295525" path="/Brysa/modules/Blog Services", label="Blog Services" %}
+    </div>
+
+    <!--     {% if group.allow_comments %}
+      <div class="blog-comments">
+        {% module "blog_comments"
+          path="@hubspot/blog_comments",
+          label="Blog comments"
+        %}
+      </div>
+    {% endif %} -->
+  </div>
+  <div class="form_blog_sec">
+    {% module "module_174652794337240" path="/Brysa/modules/Blog Form", label="Blog Form" %}
+  </div>
+  {# Recent posts listing #}
+
+  {# This macro is used to format each recent post card and gets passed to the related_blog_posts HubL tag below #}
+
+  {% macro related_posts(post, count, total) %}
+  {% if count == 1 %}
+  <!--   <section class="blog-related-posts">
+    <div class="content-wrapper">
+      <h2>Read On</h2>
+      <div class="blog-related-posts__list">
+        {% endif %}
+        <article class="blog-related-posts__post" aria-label="Blog post summary: {{ post.name|escape_attr }}">
+          {% if post.featured_image %}
+          <a class="blog-related-posts__post-image-wrapper" href="{{ post.absolute_url|escape_url }}" aria-label="{% if post.featured_image_alt_text %} Featured image: {{ post.featured_image_alt_text|escape_attr }} - {% endif %}Read full post: {{ post.name|escape_attr }}">
+            <img class="blog-related-posts__image" src="{{ post.featured_image|escape_url }}" loading="lazy" width="352" alt="{{ post.featured_image_alt_text|escape_attr }}">
+          </a>
+          {% endif %}
+          <div class="blog-related-posts__content">
+            <h3 class="blog-related-posts__title">
+              <a class="blog-related-posts__title-link" href="{{ post.absolute_url|escape_url }}">{{ post.name|escape_html }}</a></h3>
+            {{ post.post_summary|truncatehtml(100)|sanitize_html("STRIP") }}
+          </div>
+        </article>
+        {% if count == total %}
+      </div>
+    </div>
+  </section> -->
+  {% endif %}
+  {% endmacro %}
+
+  {% related_blog_posts
+    limit=3,
+    no_wrapper=True,
+    post_formatter="related_posts"
+  %}
+</div>
+
+<!-- Sticky always -->
+<!--  <script>
+  window.addEventListener('scroll', function () {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const scrollThreshold = 100;
+
+    const blogSecElements = document.querySelectorAll('.blog_sec');
+    const blogInfoElements = document.querySelectorAll('.blog_info');
+
+    blogSecElements.forEach(el => {
+      el.classList.toggle('scroll-enabled', scrollY > scrollThreshold);
+    });
+
+    blogInfoElements.forEach(el => {
+      el.classList.toggle('scroll-enabled-left', scrollY > scrollThreshold);
+    });
+  });
+</script> -->
+
+<!-- Sticky removed when bottom div reached -->
+<script>
+  window.addEventListener('scroll', function () {
+    // Only run on desktop (e.g., 768px and above)
+    if (window.innerWidth < 768) return;
+
+    const scrollY = window.scrollY || window.pageYOffset;
+    const scrollThreshold = 100;
+
+    const blogSecElements = document.querySelectorAll('.blog_sec');
+    const listEnable = document.querySelectorAll('.list-grp');
+    const blogInfoElements = document.querySelectorAll('.blog_info');
+    const layoutElement = document.querySelector('.blog-post-layout');
+
+    console.log(listEnable, "listEnable");
+
+    if (layoutElement) {
+      const layoutRect = layoutElement.getBoundingClientRect();
+      const layoutBottomVisible = layoutRect.bottom <= window.innerHeight;
+
+      // Compute shouldEnableScroll based on scroll and layout visibility
+      const shouldEnableScroll = scrollY > scrollThreshold && !layoutBottomVisible;
+
+      blogSecElements.forEach(el => {
+        el.classList.toggle('scroll-enabled', shouldEnableScroll);
+      });
+
+      // Only add scroll-enabled-left if there are any .list-grp elements
+      blogInfoElements.forEach(el => {
+        if (listEnable.length > 0) {
+          el.classList.toggle('scroll-enabled-left', shouldEnableScroll);
+        } else {
+          el.style.maxWidth = '100%';
+          el.classList.remove('scroll-enabled-left');
+        }
+      });
+    }
+  });
+
+</script>
+{% endblock body %}

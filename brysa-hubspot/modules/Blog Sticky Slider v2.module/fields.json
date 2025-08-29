@@ -1,0 +1,396 @@
+[ {
+  "id" : "3f83c11b-8479-e448-a624-39266d1b52fc",
+  "name" : "slider_title",
+  "label" : "Slider Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We live by these values"
+}, {
+  "id" : "3fcb8a81-1cce-54d5-1f67-4a35e7e3d030",
+  "name" : "card_group",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 3,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "e2bb264a-fee8-721d-2974-79d7b91b4294",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    }
+  }, {
+    "id" : "6b937ad1-c4ff-086a-f8bc-e73594a8029f",
+    "name" : "title_text",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Empowering our team"
+  }, {
+    "id" : "087bb492-a312-915a-aefb-63e9531ca7bb",
+    "name" : "subtitle_text",
+    "label" : "Subtitle Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level."
+  }, {
+    "id" : "4a7f4ded-a5de-5fbb-7f54-44a2539891e6",
+    "name" : "background_color",
+    "label" : "Card Background Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "de946241-bd0d-3d5a-7158-d3b2c4264242",
+    "name" : "button_title",
+    "label" : "Button Title",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "enable_disable_button",
+      "controlling_value_regex" : "true",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Button Text"
+  }, {
+    "id" : "6a792a37-f42e-8a28-cb41-928f2c1b97e8",
+    "name" : "button_link",
+    "label" : "Button Link",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "enable_disable_button",
+      "controlling_value_regex" : "true",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "219e4e53-b4b8-0baa-de2f-23535c2c4c92",
+    "name" : "enable_disable_button",
+    "label" : "Enable/Disable Button",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title_text" : "Empowering our team",
+    "subtitle_text" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "button_title" : "Button Text",
+    "button_link" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "boolean_field" : false
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title_text" : "Empowering our team",
+    "subtitle_text" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "button_title" : "Button Text",
+    "button_link" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "boolean_field" : false
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title_text" : "Empowering our team",
+    "subtitle_text" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "button_title" : "Button Text",
+    "button_link" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "boolean_field" : false
+  } ]
+}, {
+  "id" : "e8b41915-0ee1-fed8-ec1f-866e66cbb1f4",
+  "name" : "button",
+  "label" : "Button",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "3aa78267-c748-8143-7314-927679daa8e8",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "See our impact"
+  }, {
+    "id" : "9cce8af6-97eb-6e95-31d9-91f9c94f2c6e",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "title" : "See our impact",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }
+}, {
+  "id" : "c892dc91-058f-ed06-89fb-de9a85a430db",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "7cac24f0-4766-e1ef-cc10-f476488460e5",
+    "name" : "desktop_spacing",
+    "label" : "Desktop Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }, {
+    "id" : "67d5c070-dadb-684c-784b-4c60ba3c0da8",
+    "name" : "mobile_spacing",
+    "label" : "Mobile Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "desktop_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    },
+    "mobile_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }
+}, {
+  "id" : "140c3fc4-36c5-737c-fdd2-79ad960ea811",
+  "name" : "enable_disable_button",
+  "label" : "Enable/Disable Button",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+} ]

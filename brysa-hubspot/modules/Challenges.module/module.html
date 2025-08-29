@@ -1,0 +1,107 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .challenge_con{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr 1fr;
+    gap: 30px;
+  }
+  .challenge_con h3{
+    font-size:26.5px;
+    color:#000;
+    line-height:32px;
+    border-right: 1px solid #9B9C9F;
+    border-bottom:none;
+    margin:0;
+    font-weight: 300;
+    /*     display: flex; */
+    align-items:end;
+
+    /*     padding: 0px 30px; */
+    /*     padding-right:30px;
+    word-break: break-all; */
+  }
+
+  .content-wrapper h5{
+    font-size:24px;
+    color:#000;
+    line-height:24px;
+    margin:0;
+    padding-bottom:45px;
+    font-weight:600;
+
+  }
+  .challenge_con h3:last-child{
+    border-right:none;
+  }
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .challenge_con {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media only screen and (min-width: 1025px) and (max-width: 1299px) {
+    .challenge_con h3 {
+      font-size: 22.5px;
+    }
+    .challenge_con {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+  @media only screen and (max-width: 1024px) {
+    .challenge_con {
+      gap:25px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .challenge_con {
+
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+    .challenge_con h3 {
+      border-bottom:1px solid #9B9C9F;
+      padding-bottom: 20px;
+      border-right:none;
+    }
+    .challenge_con h3:nth-last-child(-n+2) {
+      border-bottom: none;
+    } 
+  }
+  @media only screen and (max-width: 600px) {
+    .challenge_con {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .challenge_con h3 {
+      border-right:none;
+      border-bottom:1px solid #9B9C9F;
+      font-size:16px;
+      line-height:22px;
+      padding-bottom: 14px;
+    }
+    .content-wrapper h5{
+      font-size:16px;
+      padding-bottom:30px;
+    }
+    .challenge_con h3:nth-last-child(-n+2) {
+      border-bottom: 1px solid #9B9C9F;
+    } 
+
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <h5>
+    {{ module.title }}
+  </h5>
+  <div class="challenge_con">
+    {% for item in module.content %}
+    <h3>
+      {{ item }}
+    </h3>
+
+    {% endfor %}
+  </div>
+</div>

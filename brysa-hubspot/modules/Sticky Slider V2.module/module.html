@@ -1,0 +1,409 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+
+  .intro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .intro {
+    background: #6e4ce1;
+    color: #f6f2e8;
+  }
+  .card-tit h2 {
+    font-size: 45px;
+    font-weight: 400;
+    color: #000;
+    margin-bottom:20px;
+    line-height: 100%;
+  }
+  .card-tit h5 {
+    font-size: 22px;
+    font-weight: 400;
+    color: #000;
+    line-height:136%;
+    /*     padding-top: 28px; */
+    /*     margin-bottom: 100px; */
+    letter-spacing:-0.5px;
+    margin:0px;
+  }
+  .slider-title p {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0;
+    line-height: 100%;
+    padding-top: 20px;
+    /*     padding-top: 70px; */
+    /*     padding-bottom: 24px; */
+    text-transform: uppercase;
+    letter-spacing: -0.16px;
+  }
+  .slider-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+    position: relative;
+    z-index: 9999;
+  }
+  /*   #horizontal-scoll {
+  padding: 200px 0;
+  }
+
+  .horizontal-scoll-wrapper {
+  overflow: hidden;
+  height: 525px;
+
+  }
+
+  .horizontal {
+  display: flex;
+  height: 100%;
+  } */
+
+  /*   .horizontal > div {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0 5px;
+  }
+
+  .horizontal > div:first-child {
+  padding: 0 5px 0 15px;
+  gap: 36px;
+  }
+
+  .horizontal > div:last-child {
+  padding: 0px;
+  } */
+
+  .card-first {
+    flex: 1 0 0;
+  }
+
+
+  .pin-spacer{
+    margin-left:0px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    Z-index:0 !important;
+  }
+  #horizontal-scoll{
+    padding: 0px 0px 0px;
+  }
+  .see_btn{
+    /*   padding-bottom:20px; */
+    /*     padding-top: 20px; */
+  }
+  .see_btn a{
+    background:#000;
+    padding: 10px 20px;
+    color:#fff;
+    font-size:22px;
+    line-height:100%;
+    font-weight:500;
+    text-decoration:none;
+    border-radius:4px;
+    border: 2px solid #000;
+    transition:.7s;
+    text-transform: capitalize;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:max-content;
+  }
+  .see_btn a svg{
+    width:16px;
+    height:16px;
+    /*     position: absolute;
+    right: 20px;
+    top: 18px; */
+  }
+  .see_btn a:hover svg path{
+    stroke:#000;
+  }
+  .see_btn a:active svg path,.see_btn a:focus svg path{
+    stroke:#fff;
+  }
+  .see_btn a:hover{
+    background-color: white;
+    color: #000;
+    /*     text-decoration: underline; */
+    border: 2px solid #000;
+  }
+  .see_btn a:active,.see_btn a:focus{
+    background: #FCA80A;
+    color: #000;
+    border: 2px solid #FCA80A;
+    text-decoration: none;
+  }
+  .see_btn a:hover:after {
+    width: 100%;
+
+  }
+  .see_btn a:after{
+    /*     content: "";
+    display:block;
+    margin: 0 auto;
+    width: 0;
+    height: 2px;
+    background-color: #000;
+    -webkit-transition: width 0.3s ease-in-out, center 0.3s ease-in-out; 
+    transition: width 0.3s ease-in-out, center 0.3s ease-in-out; */
+  }
+  /*   .see_btn a {
+  display: inline-block;
+  position: relative; 
+  } */
+  {% for item in module.card_group %}
+  .card{{ loop.index }}{
+    background: {{ item.background_color.rgba }};
+    flex: 0 0 622px;
+    height: 88.6vh; /* Fix height issue */
+    /*     display: flex; */
+    /*     justify-content: center; */
+    /*     align-items: center; */
+    padding: 40px;
+    color: #f6f2e8;
+    transition:0.5s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card{{ loop.index }}:hover img{
+    transform: scale(1.05);
+    transition:0.5s;
+  }
+  .horizontal-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    flex-direction:column;
+  }
+
+  .horizontal-scroll-area {
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+  }
+
+  .horizontal-wrapper {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0rem;
+    width: max-content;
+    height: 100%;
+  }
+
+
+  @media (min-width: 2880px) and (max-width: 5000px) {
+    {% for item in module.card_group %}
+    .card{{ loop.index }} {
+      flex: 0 0 700px;
+      height: 67.5vh; /* Fix height issue */
+    }
+    {% endfor %}
+  }
+  @media (min-width: 2500px) and (max-width: 5000px) {
+    .horizontal-scroll-area {
+      height:72% !important;
+    }
+  }
+  @media (min-width: 1650px) and (max-width: 2879px) {
+    {% for item in module.card_group %}
+    .card{{ loop.index }} {
+      flex: 0 0 622px;
+      height: 77.5vh /* Fix height issue */
+    }
+    .slider-title p {
+      padding-top:0px;
+    }
+    {% endfor %}
+    .horizontal-wrapper {
+      height:90% !important;
+    }
+    .horizontal-scroll-area {
+      height:83% !important;
+    }
+  }
+
+
+  @media only screen and (max-width: 768px) {
+    {% for item in module.card_group %}
+    .card{{ loop.index }}{
+      width: 490px;
+      height:auto;
+    }
+    {% endfor %}
+    .card-tit p {
+      margin-bottom: 0;
+    }
+    #horizontal-scoll{
+      padding: 0px 0px 100px;
+    }
+    .slider-title {
+      margin-right:20px;
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    {% for item in module.card_group %}
+    .card{{ loop.index }}{
+      width: 100%;
+      flex: 0 0 100%;
+      height: auto;
+      flex-direction: column;
+      padding:20px;
+    }
+    {% endfor %}
+    .card-tit h2 {
+      font-size: 32px;
+    }
+    .card-tit p {
+      font-size: 20px;
+      margin-bottom: 0;
+    }
+    .slider-title {
+      display:block;
+    }
+
+    .horizontal > div:first-child {
+      gap: 15px;
+    }
+    .slider-title p {
+      font-size: 16px;
+    }
+    #horizontal-scoll{
+      padding: 0px 0px 100px;
+    }
+    .horizontal-scoll-wrapper {
+      overflow:hidden;
+    }
+    .horizontal-wrapper {
+      gap: 10px;
+      padding: 0;
+      width: auto;
+      height: 100%;
+    }
+    .slider-title p {
+      padding-bottom:20px;
+    }
+    .see_btn{
+      padding-bottom:20px;
+    }
+    .see_btn a {
+      font-size: 16px;
+      padding: 11px 16px;
+    }
+  }
+
+  {% endfor %}
+
+
+
+
+
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <section class="horizontal-section">
+    <div class="slider-title">
+      <p>
+        {{ module.slider_title }}
+      </p>
+      {% if module.enable_disable_button %}
+      <div class="see_btn">
+        {% set href = module.button.link_field.url.href %}
+        {% if module.button.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% endif %}
+        <a
+           {% if module.button.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+           href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if module.button.link_field.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if module.button.link_field.rel %}
+           rel="{{ module.button.link_field.rel|escape_attr }}"
+           {% endif %}
+           >
+          {{ module.button.title }}<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#fff" stroke-width="2.655"/>
+          <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#fff" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.19019 15.5614H20.1882" stroke="#fff" stroke-width="2.655" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+    <div class="horizontal-scroll-area">
+      <div class="horizontal-wrapper" id="slider">
+
+        {% for item in module.card_group %}
+        <div class="card{{ loop.index }}">
+          <div class="card-first">
+            {% if item.image_field.src %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+            {% if item.image_field.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% elif item.image_field.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% endif %}
+            {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+            <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+            {% endif %}
+          </div>
+          <div class="card-tit">
+            <h2>{{ item.title_text }}</h2>
+            <h5>
+              {{ item.subtitle_text }}
+            </h5>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  const slider = document.querySelector("#slider");
+
+  gsap.to(slider, {
+    x: () =>
+    -(
+      slider.scrollWidth -
+      document.querySelector(".horizontal-scroll-area").clientWidth
+    ),
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".horizontal-section",
+      start: "top top",
+      end: () =>
+      `+=${
+      slider.scrollWidth -
+      document.querySelector(".horizontal-scroll-area").clientWidth
+    }`,
+      scrub: true,
+      pin: true,
+      anticipatePin: 1,
+    },
+  });
+</script>
+

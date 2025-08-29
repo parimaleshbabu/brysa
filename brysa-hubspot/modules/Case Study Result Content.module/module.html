@@ -1,0 +1,90 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .media-wrapper{
+    display:flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 20px;
+    /*     max-width: 950px; */
+    margin: auto;
+    background: #EEF1F4;
+    padding: 40px;
+    border-radius: 4px;
+  }
+  .impact_wrapper{
+    {{ module.style.desktop_spacing.css }}
+  }
+  .media-wrapper h5{
+    color:#FF5A00;
+    font-size:24px;
+    line-height:100%;
+    letter-spacing:-0.16px;
+    font-weight:700;
+    margin:0;
+    text-transform:uppercase;
+  }
+  .media-wrapper h3{
+    color:#2C2E35;
+    font-size:45px;
+    line-height:100%;
+    font-weight:400;
+    letter-spacing:-0.16px;
+    margin:0;
+    text-transform:Capitalize;
+  }
+  .media-wrapper p{
+    color:#2C2E35;
+    font-size:22px;
+    line-height:136%;
+    font-weight:400;
+    margin:0;
+  }
+  .list_grp ul{
+    padding: 3px 35px;
+    margin:0;
+  }
+  .list_grp ul li{
+    color:#2C2E35;
+    font-size:22px;
+    line-height:136%;
+    font-weight:400;
+    margin:0;
+  }
+  @media screen and (max-width: 600px) {
+    .media-wrapper{
+      padding:20px;
+    }
+    .media-wrapper h3 {
+      font-size:22px !important;
+    }
+    .impact_wrapper{
+      {{ module.style.mobile_spacing.css }}
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="impact_wrapper">
+  <div class="media-wrapper">
+    <h5>
+      {{ module.pre_title }}
+    </h5>
+    <h3>
+      {{ module.title }}
+    </h3>
+    <p>
+      {{ module.content }}
+    </p>
+    <div class="list_grp">
+
+      {% for item in module.list %}
+      <ul>
+        <li> {% inline_text field="list" value="{{ item }}" %}</li>
+      </ul>
+
+      {% endfor %}
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+[ {
+  "id" : "faaca5ef-a1d2-da52-fb45-b967b7b33ecb",
+  "name" : "footer_menu",
+  "label" : "Footer Menu",
+  "required" : false,
+  "locked" : false,
+  "type" : "menu",
+  "display_width" : null,
+  "default" : 204106858725
+}, {
+  "id" : "e80655b8-deaf-8129-29fd-3621a4c34323",
+  "name" : "text_field",
+  "label" : "Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Brysa Ltd All rights reserved"
+}, {
+  "id" : "d8d721d6-ec51-2d34-0cd0-708aaef67b6f",
+  "name" : "privacy_policy_link",
+  "label" : "Privacy Policy Link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+  "show_advanced_rel_options" : false,
+  "type" : "link",
+  "display_width" : null,
+  "default" : {
+    "url" : {
+      "content_id" : 269726457067,
+      "href" : null,
+      "type" : "CONTENT"
+    },
+    "open_in_new_tab" : false,
+    "no_follow" : false
+  }
+}, {
+  "id" : "b7b30cce-75d6-7e70-a0c0-1e024f579fd4",
+  "name" : "text_field_1",
+  "label" : "Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Privacy Policies"
+} ]

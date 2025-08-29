@@ -1,0 +1,11 @@
+{
+  "global" : false,
+  "content_types" : [ "BLOG_LISTING" ],
+  "master_language" : "en",
+  "categories" : [ "blog" ],
+  "host_template_types" : [ "BLOG_LISTING" ],
+  "module_id" : 249777872078,
+  "label" : "Case Studies Listing",
+  "icon" : "../../../amwhiz-v2/images/module-icons/blog.svg",
+  "is_available_for_new_content" : true
+}

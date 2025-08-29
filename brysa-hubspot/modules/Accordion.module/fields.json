@@ -1,0 +1,55 @@
+[ {
+  "id" : "6d44cd6b-a0a7-6e92-d921-c25ea0436950",
+  "name" : "accordion",
+  "label" : "Accordion",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "0b5dcb22-20f2-ad72-d30d-034bf6a00ee7",
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "0b5dcb22-20f2-ad72-d30d-034bf6a00ee7",
+    "name" : "accordion_title",
+    "label" : "Accordion Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Is there a free trial available?"
+  }, {
+    "id" : "7940bf80-35e9-abee-06e6-428654d98b57",
+    "name" : "accordion_content",
+    "label" : "Accordion Content",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "accordion_title" : "Is there a free trial available?",
+    "accordion_content" : "Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible."
+  }, {
+    "accordion_title" : "Is there a free trial available?",
+    "accordion_content" : "Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible."
+  }, {
+    "accordion_title" : "Is there a free trial available?",
+    "accordion_content" : "Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible."
+  }, {
+    "accordion_title" : "Is there a free trial available?",
+    "accordion_content" : "Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible."
+  }, {
+    "accordion_title" : "Is there a free trial available?",
+    "accordion_content" : "Yes, you can try us for free for 30 days. If you want, we’ll provide you with a free, personalized 30-minute onboarding call to get you up and running as soon as possible."
+  } ]
+} ]

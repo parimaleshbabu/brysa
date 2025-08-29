@@ -1,0 +1,137 @@
+{
+  "author.label" : {
+    "message" : "Autore",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.help_text" : {
+    "message" : "Questi campi ti consentono di modificare le etichette nelle pagine di prospetto dei tag.",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.label" : {
+    "message" : "Prospetto tag di blog",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.subheading.default" : {
+    "message" : "Articoli su",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.subheading.label" : {
+    "message" : "Sottotitolo",
+    "description" : "",
+    "placeholders" : null
+  },
+  "boolean_field.help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "boolean_field.inline_help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "boolean_field.label" : {
+    "message" : "Boolean",
+    "description" : null,
+    "placeholders" : null
+  },
+  "boolean_field.placeholder" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.default" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.inline_help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.label" : {
+    "message" : "Text",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.placeholder" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.validation_regex" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "description.label" : {
+    "message" : "Descrizione",
+    "description" : "",
+    "placeholders" : null
+  },
+  "featured_image.label" : {
+    "message" : "Immagine in primo piano",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.choices.card" : {
+    "message" : "Scheda",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.choices.list" : {
+    "message" : "Elenco",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.label" : {
+    "message" : "Stile layout",
+    "description" : "",
+    "placeholders" : null
+  },
+  "name" : {
+    "message" : "Blog Listings",
+    "description" : null,
+    "placeholders" : null
+  },
+  "post_title.label" : {
+    "message" : "Titolo articolo",
+    "description" : "",
+    "placeholders" : null
+  },
+  "publish_date.label" : {
+    "message" : "Data di pubblicazione",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more.label" : {
+    "message" : "Scopri di più",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more_text.default" : {
+    "message" : "Scopri di più",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more_text.label" : {
+    "message" : "Continua a leggere per saperne di più",
+    "description" : "",
+    "placeholders" : null
+  },
+  "tags.label" : {
+    "message" : "Tag",
+    "description" : "",
+    "placeholders" : null
+  }
+}

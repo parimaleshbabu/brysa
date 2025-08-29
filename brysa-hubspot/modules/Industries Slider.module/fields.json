@@ -1,0 +1,455 @@
+[ {
+  "id" : "8612f2d1-0b1a-cb3e-c0b7-cfec1d54ce3b",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "991be6b5-b6db-a03b-82ab-b95e9c65d202",
+    "name" : "desktop_spacing",
+    "label" : "Desktop Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }, {
+    "id" : "45de4fbc-6010-437e-281a-5f3fb64e12c5",
+    "name" : "mobile_spacing",
+    "label" : "Mobile Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }, {
+    "id" : "c136a639-8327-7a90-6625-f112d47d8013",
+    "name" : "pre_title_color",
+    "label" : "Pre Title Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "desktop_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    },
+    "mobile_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    },
+    "pre_title_color" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  }
+}, {
+  "id" : "236f82ac-a74f-3ec7-6850-2b6acaf9638a",
+  "name" : "about_group",
+  "label" : "Card",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "31f7e5b5-f260-180e-411d-ffc82dcf0739",
+    "name" : "industry_name",
+    "label" : "Pre Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "INDUSTRY NAME "
+  }, {
+    "id" : "46cc7411-1543-53dc-2870-3b1291bbc55d",
+    "name" : "card_title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "The Future of DigitalTransformationin Manufacturing"
+  }, {
+    "id" : "d79706d1-d01e-d9f9-4054-af0754ba776a",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "We look at how your people actually work, then automatethe mundane stuff so your Salesforce investment trulydelivers"
+  }, {
+    "id" : "292bf72b-a84e-5ddb-3a62-750fc6000cb8",
+    "name" : "button_title",
+    "label" : "Button Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "What can we achieve together"
+  }, {
+    "id" : "149bbf0d-00d2-d424-07b8-8ebc6fe2b699",
+    "name" : "button_link",
+    "label" : "Button Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "d290104d-9ecf-2204-cdbb-738e72db15fc",
+    "name" : "font_field",
+    "label" : "Title Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 42,
+      "color" : "#FFFFFF"
+    }
+  }, {
+    "id" : "c0317509-1f91-f1cd-80d1-dbd01cee9ccd",
+    "name" : "description_font",
+    "label" : "Description  Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 22,
+      "color" : "#FFFFFF"
+    }
+  }, {
+    "id" : "fee354a4-2a8c-6793-1628-c86b93376960",
+    "name" : "button_font",
+    "label" : "Button Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 22,
+      "color" : "#000000"
+    }
+  }, {
+    "id" : "bba62ad2-d4f8-7ffc-937a-a5c8e7742429",
+    "name" : "button_color",
+    "label" : "Button Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "b0fc5655-1543-8b6a-7220-190bc262320b",
+    "name" : "card_background_color",
+    "label" : "Card Background Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#083562",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "5d9ec1be-c12f-207e-bf68-02da8d3692b1",
+    "name" : "direction",
+    "label" : "Direction",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "column", "Column" ], [ "row", "Row" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "column"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "industry_name" : "INDUSTRY NAME ",
+    "card_title" : "The Future of DigitalTransformationin Manufacturing",
+    "description" : "We look at how your people actually work, then automatethe mundane stuff so your Salesforce investment trulydelivers",
+    "button_title" : "What can we achieve together",
+    "button_link" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "font_field" : {
+      "size" : 42,
+      "color" : "#FFFFFF"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#FFFFFF"
+    },
+    "button_font" : {
+      "size" : 22,
+      "color" : "#000000"
+    },
+    "button_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "card_background_color" : {
+      "color" : "#083562",
+      "opacity" : 100
+    },
+    "direction" : "column"
+  }
+}, {
+  "id" : "386c78e2-3d5d-0f3f-2ecc-8c31fb1afd95",
+  "name" : "slider_group",
+  "label" : "Slider Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "0caa8988-2cf6-6056-8a71-c77bdc0acf3d",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "6fd41ccf-ab03-f8d1-6a9d-81385d55d823",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "THE BRYSA EFFECT™"
+  }, {
+    "id" : "94d38bfa-977c-7d39-0d88-ae97564b047a",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "“The team helped me tackle my operational challenges and reduce costs by X%”"
+  }, {
+    "id" : "517f46a5-fb03-2e57-28e7-f1f4d90b70ec",
+    "name" : "designation",
+    "label" : "Profile",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Name Surname, Job Title, Business Name"
+  }, {
+    "id" : "638618e0-6fc6-6036-9c4e-9f990f4643a6",
+    "name" : "description_limit",
+    "label" : "Description Limit",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null
+  }, {
+    "id" : "12bac40a-5adf-dade-ba6a-26bf02362cc2",
+    "name" : "dot_boto",
+    "label" : "Dot Boto",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name"
+  }, {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name"
+  }, {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name"
+  }, {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name"
+  } ]
+}, {
+  "id" : "5dac0148-9b98-3fff-3dac-4f46f2280cd3",
+  "name" : "card_direction",
+  "label" : "Card Direction",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "row", "Row" ], [ "row-reverse", "Row Reverse" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "row"
+}, {
+  "id" : "c029ba60-265b-030f-ce2a-1c4f963ff940",
+  "name" : "row_gap",
+  "label" : "Row Gap",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 40
+}, {
+  "id" : "17bfae89-d1ff-023a-f2da-793805cbd5b2",
+  "name" : "card_content_gap",
+  "label" : "Card Content Gap ",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 120
+}, {
+  "id" : "400e7c85-e836-5eb1-ded4-a4f3d962a544",
+  "name" : "enable_disable_section",
+  "label" : "Enable/Disable Section",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "16da441e-de05-4e25-47a8-111807f91bcc",
+  "name" : "autoplay_speed",
+  "label" : "Autoplay Speed",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 35000
+} ]

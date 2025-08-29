@@ -1,0 +1,596 @@
+{# Search input - version 1 #}
+<style>
+
+  /* Reset Search Input */
+  .search__input {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+
+  .search__input:focus {
+    outline: none;
+  }
+
+  /* Layout for search container */
+  .search {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(0, 0, 0, .9);
+  }
+
+  .search {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height:100%;
+  }
+
+  .btn--search-close {
+    font-size: 19px;
+    position: absolute;
+    top: 37px;
+    right: 26px;
+    display: none;
+  }
+  .btn--search-close img {
+    width: 24px;
+    height: 24px;
+  }
+  .btn--search-close {
+    display: block;
+    background-color: transparent;
+    border: none;
+  }
+
+  .search__form {
+    margin: 3em 0;
+    background:transparent;
+  }
+
+  .search__input {
+    font-family: inherit;
+    font-size: 10vw;
+    line-height: 1;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 75%;
+    padding: 0.05em 0;
+    color: #d17c78;
+    border-bottom: 2px solid;
+  }
+
+  .search__input::-webkit-input-placeholder {
+    /* WebKit, Blink, Edge */
+    opacity: 0.3;
+    color: #060919;
+  }
+
+  .search__input::-moz-placeholder {
+    opacity: 0.3;
+    /* Mozilla Firefox 19+ */
+    color: #060919;
+  }
+
+  .search__input:-ms-input-placeholder {
+    /* Internet Explorer 10-11 */
+    opacity: 0.3;
+    color: #060919;
+  }
+
+  .search__input::-webkit-search-cancel-button,
+  .search__input::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+
+  .search__input::-ms-clear {
+    display: none;
+  }
+
+  .search__info {
+    font-size: 90%;
+    font-weight: bold;
+    display: block;
+    width: 75%;
+    margin: 0 auto;
+    padding: 0.85em 0;
+    text-align: center;
+    color: #d17c78;
+  }
+
+  /************************/
+  /* Transitions 			*/
+  /************************/
+  .search {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .search--open {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* Border */
+  .search::before,
+  .search::after {
+    transition: transform 0.5s;
+  }
+
+  .search::before {
+    transform: translate3d(-15px, -15px, 0);
+  }
+
+  .search::after {
+    transform: translate3d(15px, 15px, 0);
+  }
+
+  .search--open::before,
+  .search--open::after {
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Close button */
+  .btn--search-close {
+    opacity: 0;
+    transform: scale3d(0.8, 0.8, 1);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .search--open .btn--search-close {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+  /* Search form with input and description */
+  .search__form {
+    opacity: 0;
+    transform: scale3d(0.8, 0.8, 1);
+    transition: opacity 0.5s, transform 0.5s;
+    width: 100%;
+    max-width: 622px;
+    /*       margin-top: 150px; */
+    display:block;
+    margin: auto;
+  }
+  .search--open .search__form {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+    margin: auto;
+  }
+  /*   .search__suggestion {
+  opacity: 0;
+  transform: translate3d(0, -30px, 0);
+  transition: opacity 0.5s, transform 0.5s;
+  } */
+  .search--open .search__suggestion {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .search--open .search__suggestion:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  .search--open .search__suggestion:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .navbar__search{
+    top:14px;
+    position:relative
+  }
+  .navbar__search img{
+    width:20px;
+    height:20px;
+  }
+  ::placeholder{
+    font-size:24px;
+  }
+  .search__input{
+    font-size:24px !important;
+  }
+  .search--open .btn--search-close:hover,
+  .search--open .btn--search-close:active,
+  .search--open .btn--search-close:focus {
+    background-color: transparent;
+    border: 0;
+    outline: none;
+  }
+  .btn:active,
+  .btn:focus {
+    background-color: transparent;
+    border-color: transparent;
+  }
+  @media screen and (max-width: 768px) {
+    .search__input{
+      width:95% !important;
+    }
+    .btn--search-close {
+      top: 10px;
+      right: -13px;
+    }
+    @media screen and (max-width: 600px) {
+      .search__form {
+        margin: 5em 0 1em;
+      }
+      .btn--search-close {
+        font-size: 30px;
+        top: 10px;
+        right: -34px;
+      }
+      .search__info {
+        text-align: left;
+      }
+      .search__suggestion {
+        font-size: 80%;
+        width: 100%;
+      }
+      .navbar__search {
+        position: absolute;
+        top:32px !important;
+        right:0px;
+      }
+      .search__input{
+        width:95% !important;
+        font-size:24px;
+        height:44px;
+      }
+      /* stylelint-enable declaration-no-important */
+      .header__search .hs-search-field__input {
+        height: 50px;
+        font-size: 20px !important;
+      }
+    }
+</style>
+
+{# Need help setting up site search?
+   Start here: https://knowledge.hubspot.com/articles/kcs_article/cos-general/how-do-i-set-up-a-results-page-for-my-search-field-in-hubspot #}
+{% set hide_search_label = module.input.field_label is truthy ? false : true %}
+{% set button_position_class = "hs-search-field__bar--button-" ~  module.styles.button.position.button_position %}
+{% set button_alignment_class = module.styles.button.position.button_position == "beneath" ? "hs-search-field__bar--button-align-" ~ module.styles.button.position.button_alignment : "" %}
+{% set has_search_icon = module.button.icon.name is truthy ? true : false %}
+{% set show_suggest_in_editor_class = is_in_editor ? "hs-search-field--open": "" %}
+
+{% set button_label_class = module.button.button_label is truthy ? "hs-search-field__button--labelled" : "" %}
+{% set search_page = module.results.use_custom_search_results_template is truthy and module.results.path_id ? content_by_id(module.results.path_id).absolute_url : site_settings.content_search_results_page_path %}
+
+{% unless (search_page is string_containing "//") %}
+{% set search_page = "/" ~ search_page %}
+{% endunless %}
+
+{% set search_page = search_page|regex_replace("http:", "") %}
+
+{# Add a checker here so any new border object keys don't get included in CSS loop. #}
+{% set valid_border_sides = [ "top", "right", "left", "bottom" ] %}
+
+{#  Valid content types -- BLOG_POST and BLOG_LISTING are controlled by one field #}
+{% set content_types = [
+  {
+    field_name: "website_pages",
+    content_type: "SITE_PAGE"
+  },
+  {
+    field_name: "landing_pages",
+    content_type: "LANDING_PAGE"
+  },
+  {
+    field_name: "blog_posts",
+    content_type: "BLOG_POST"
+  },
+  {
+    field_name: "blog_posts",
+    content_type: "LISTING_PAGE"
+  },
+  {
+    field_name: "knowledge_articles",
+    content_type: "KNOWLEDGE_ARTICLE"
+  },
+  {
+    field_name: "case_studies",
+    content_type: "HS_CASE_STUDY"
+  }
+] %}
+
+
+{% require_css %}
+<style>
+  {% scope_css %}
+
+  .hs-search-field__bar > form {
+    {% if module.styles.container.color.color %}
+    background-color: {{ module.styles.container.color.css }};
+    {% endif %}
+    {% if module.styles.container.radius >= 0 %}
+    border-radius: {{ module.styles.container.radius ~ "px" }};
+    {% endif %}
+    {{ module.styles.container.spacing.spacing.css }}
+  }
+
+  .hs-search-field__bar > form > label {
+    {{ module.styles.field_label.spacing.spacing.css }}
+    {{ module.styles.field_label.text.font.css }}
+  }
+
+  .hs-search-field__bar > form > .hs-search-field__input {
+    {{ module.styles.input.spacing.spacing.css }}
+    {{ module.styles.input.text.font.css }}
+    {% if module.styles.input.background.color.css %}
+    background-color: {{ module.styles.input.background.color.css }};
+    {% endif %}
+    {{ module.styles.input.border.border.css }}
+    {% if !module.styles.input.border.border.css and module.styles.input.border.border %}
+    {% for side, border in module.styles.input.border.border.items() %}
+    {% if valid_border_sides is containing side %}
+    border-{{ side }}: 1px {{ border.style }} {{ theme.colors.primary.color }};
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+    {% if module.styles.input.corner.radius >= 0 %}
+    border-radius: {{ module.styles.input.corner.radius ~ "px" }};
+    {% endif %}
+  }
+
+  .hs-search-field__button {
+    {% if module.styles.button.background.color.css %}
+    background-color: {{ module.styles.button.background.color.css }};
+    {% endif %}
+    {{ module.styles.button.border.border.css }}
+    {% if !module.styles.button.border.border.css and module.styles.button.border.border %}
+    {% for side, border in module.styles.button.border.border.items() %}
+    {% if valid_border_sides is containing side %}
+    border-{{ side }}: 1px {{ border.style }} {{ theme.colors.primary.color }};
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+    {% if module.styles.button.corner.radius >= 0 %}
+    border-radius: {{ module.styles.button.corner.radius ~ "px" }};
+    {% endif %}
+    {{ module.styles.button.spacing.spacing.css }}
+    {{ module.styles.button.text.font.css }}
+    {% if module.styles.button.text.transform %}
+    text-transform: {{ module.styles.button.text.transform }};
+    {% endif %}
+  }
+  .hs-search-field__button:hover, .hs-search-field__button:focus {
+    {% if module.styles.button.hover.background.color.css %}
+    background-color: {{ module.styles.button.hover.background.color.css }};
+    {% endif %}
+    {{ module.styles.button.hover.text.font.css }}
+    {{ module.styles.button.hover.border.border.css }}
+    {% if !module.styles.button.hover.border.border.css and module.styles.button.hover.border.border %}
+    {% for side, border in module.styles.button.hover.border.border.items() %}
+    {% if valid_border_sides is containing side %}
+    border-{{ side }}: 1px {{ border.style }} {{ theme.colors.primary.color }};
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+  }
+
+  {% if has_search_icon and module.styles.button.hover.text.font.color %}
+  .hs-search-field__button:hover svg,
+  .hs-search-field__button:focus svg {
+    fill: {{ module.styles.button.hover.text.font.color }};
+  }
+  {% endif %}
+
+  .hs-search-field__button:active {
+    {% if module.styles.button.hover.background.color.color %}
+    background-color: rgba({{ color_variant(module.styles.button.hover.background.color.color, 80)|convert_rgb }}, {{ module.styles.button.hover.background.color.opacity / 100 }});
+    {% endif %}
+    {{ module.styles.button.hover.border.border.css }}
+    {% if module.styles.button.hover.border.border %}
+    border-color: {{ color_variant(module.styles.button.hover.border.border.top.color, 80) }};
+    {% endif %}
+    {% if !module.styles.button.hover.border.border.css and module.styles.button.hover.border.border %}
+    {% for side, border in module.styles.button.hover.border.border.items() %}
+    {% if valid_border_sides is containing side %}
+    border-{{ side }}: 1px {{ border.style }} {{ theme.colors.primary.color }};
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+    {% if module.styles.button.hover.text.font.color %}
+    color: {{ module.styles.button.hover.text.font.color }};
+    {% endif %}
+    {{ module.styles.button.hover.text.font.css }}
+  }
+
+  {% if has_search_icon and module.styles.button.hover.text.font.color %}
+  .hs-search-field__button:active svg {
+    fill: {{ module.styles.button.hover.text.font.color }};
+  }
+  {% endif %}
+  .hs-search-field--open .hs-search-field__suggestions {
+    {% if module.styles.autosuggest_results.background.color.css %}
+    background-color: {{ module.styles.autosuggest_results.background.color.css }};
+    {% endif %}
+    {{ module.styles.autosuggest_results.spacing.spacing.css }}
+    {{ module.styles.autosuggest_results.border.border.css }}
+    {% if !module.styles.autosuggest_results.border.border.css and module.styles.autosuggest_results.border.border %}
+    {% for side, border in module.styles.autosuggest_results.border.border.items() %}
+    {% if valid_border_sides is containing side %}
+    border-{{ side }}: 1px {{ border.style }} {{ theme.colors.primary.color }};
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+    {% if module.styles.autosuggest_results.corner.radius >= 0 %}
+    border-radius: {{ module.styles.autosuggest_results.corner.radius ~ "px" }};
+    {% endif %}
+    {{ module.styles.autosuggest_results.text.header_font.css }}
+  }
+
+  .hs-search-field--open .hs-search-field__suggestions a {
+    {{ module.styles.autosuggest_results.text.suggestion_font.css }}
+  }
+
+  .hs-search-field--open .hs-search-field__suggestions a:hover {
+    {% if module.styles.autosuggest_results.hover.text.font.color %}
+    color: {{ module.styles.autosuggest_results.hover.text.font.color }};
+    {% endif %}
+    {{ module.styles.autosuggest_results.hover.text.suggestion_font.css }}
+    {% if module.styles.autosuggest_results.hover.background.color.color %}
+    background-color: rgba({{ color_variant(module.styles.autosuggest_results.hover.background.color.color, 80)|convert_rgb }}, {{ module.styles.autosuggest_results.hover.background.color.opacity / 100 }});
+    {% endif %}
+  }
+  {% end_scope_css %}
+</style>
+
+{% end_require_css %}
+<div class="collapse navbar-collapse navbar-ex1-collapse">
+  <ul>
+    <li>
+      <a href="#" id="navbarSearch" class="navbar__search"><img src="{{ get_asset_url('/Brysa/images/search_icon_mob.svg') }}" alt="search_icon"></a>
+    </li>
+  </ul>
+
+
+  <div class="search hs-search-field">
+    <button id="btn-search-close" class="btn btn--search-close" aria-label="Close search form"><img src="{{ get_asset_url('/Brysa/images/close_icon.svg') }}" alt="close_icon"></button>
+    <div class="hs-search-field__bar {{ button_position_class|escape_attr }} {{ button_alignment_class|escape_attr }} {{ show_suggest_in_editor_class|escape_attr }}">
+      <form data-hs-do-not-collect="true" class="hs-search-field__form search__form" action="{{ search_page|escape_url }}">
+
+        <label class="search__input hs-search-field__label {% if hide_search_label %}show-for-sr{% endif %}" for="{{ name ~ "-input"|escape_attr }}">{{ module.input.field_label|sanitize_html or module.default_text.sr_search_field_aria_label|sanitize_html }}</label>
+
+        <input
+               role="combobox"
+               aria-expanded="false"
+               aria-controls="autocomplete-results"
+               aria-label="{{ module.default_text.sr_search_field_aria_label|escape_attr }}"
+               type="search"
+               class="search__input hs-search-field__input"
+               id="{{ name ~ "-input"|escape_attr }}"
+               name="q"
+               autocomplete="off"
+               aria-autocomplete="list"
+               placeholder="{{ module.input.placeholder|escape_attr }}">
+        {% for type in content_types %}
+        {% if module.results.content_types[type.field_name] is truthy %}
+        <input type="hidden" name="type" value="{{ type.content_type }}">
+        {% endif %}
+        {% endfor %}
+        {% if module.results.group_id %}
+        <input type="hidden" name="groupId" value="{{ module.results.group_id|escape_attr }}">
+        {% endif %}
+
+        {# <button class="hs-search-field__button {{ button_label_class|escape_attr }}" aria-label="{{ module.default_text.sr_search_button_aria_label|escape_attr }}">{% if has_search_icon %}
+          {% icon
+            name={{ module.button.icon.name }}
+            style={{ module.button.icon.type }}
+            unicode={{ module.button.icon.unicode }}
+            icon_set={{ module.button.icon.icon_set }}
+          %}
+          {% endif %} {{ module.button.button_label }}
+        </button> #}
+        <div class="hs-search-field__suggestions-container {% if is_in_editor %} hs-editor-hide-until-active {% endif %}">
+          <ul
+              id="autocomplete-results"
+              role="listbox"
+              aria-label="term"
+              class="hs-search-field__suggestions">
+            {% if is_in_editor %}
+            <li role="option" tabindex="-1" aria-posinset="1" aria-setsize="3" class="results-for">{{ module.default_text.as_example_search_results|sanitize_html }}</li>
+            <li role="option" aria-posinset="2" tabindex="1"><a href="#">{{ module.default_text.as_example_line_1|sanitize_html }}</a></li>
+            <li role="option" aria-posinset="3" tabindex="2"><a href="#">{{ module.default_text.as_example_line_2|sanitize_html }}</a></li>
+            <li role="option" aria-posinset="4" tabindex="3"><a href="#">{{ module.default_text.as_example_line_3|sanitize_html }}</a></li>
+            {% else %}
+            <li role="option" tabindex="-1" aria-posinset="1" aria-setsize="0" class="results-for show-for-sr">{{ module.default_text.sr_empty_search_field_message|sanitize_html }}</li>
+            {% endif %}
+          </ul>
+        </div>
+      </form>
+    </div>
+    <div id="sr-messenger" class="hs-search-sr-message-container show-for-sr"
+         role="status"
+         aria-live="polite"
+         aria-atomic="true">
+    </div>
+  </div>
+
+</div>
+
+
+
+{% require_js position="head" %}
+<script data-search_input-config="config_{{ name|escape_attr }}" type="application/json">
+  {
+    "autosuggest_results_message": "{{ module.default_text.autosuggest_results_message|escapejson }}",
+    "autosuggest_no_results_message": "{{ module.default_text.autosuggest_no_results_message|escapejson }}",
+    "sr_empty_search_field_message": "{{ module.default_text.sr_empty_search_field_message|escapejson }}",
+    "sr_autosuggest_results_message": "{{ module.default_text.sr_autosuggest_results_message|escapejson }}",
+    "sr_search_field_aria_label": "{{ module.default_text.sr_search_field_aria_label|escapejson }}",
+    "sr_search_button_aria_label": "{{ module.default_text.sr_search_button_aria_label|escapejson }}"
+  }
+</script>
+
+<script id="hs-search-input__valid-content-types" type="application/json">
+    [
+      {% for type in content_types %}
+        "{{ type.content_type }}"{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    (function (window) {
+      'use strict';
+
+      var openCtrl = document.getElementById('navbarSearch'),
+          closeCtrl = document.getElementById('btn-search-close'),
+          searchContainer = document.querySelector('.search');
+
+      function init() {
+        initEvents();
+      }
+
+      function initEvents() {
+        if (openCtrl) {
+          openCtrl.addEventListener('click', function (e) {
+            e.preventDefault();
+            console.log("Open clicked");
+            openSearch();
+          });
+        } else {
+          console.log("navbarSearch not found");
+        }
+
+        if (closeCtrl) {
+          closeCtrl.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeSearch();
+          });
+        }
+
+        document.addEventListener('keyup', function (ev) {
+          if (ev.key === 'Escape' || ev.keyCode === 27) {
+            closeSearch();
+          }
+        });
+      }
+
+      function openSearch() {
+        console.log("Opening search...");
+        if (searchContainer) {
+          searchContainer.classList.add('search--open');
+        }
+      }
+
+      function closeSearch() {
+        if (searchContainer) {
+          searchContainer.classList.remove('search--open');
+        }
+      }
+
+      init();
+    })(window);
+  });
+</script>
+{% end_require_js %}
+
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> -->

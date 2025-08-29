@@ -1,0 +1,187 @@
+[ {
+  "id" : "a0870aa2-7d8c-c479-2461-29e38acd7a4f",
+  "name" : "slider_card",
+  "label" : "slider card",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "fd807bc9-1489-1832-e7ec-64c9a6bb30f0",
+    "default" : 1
+  },
+  "children" : [ {
+    "id" : "dd696ea9-d4f8-9dc5-b547-8103870564df",
+    "name" : "slidercard_description",
+    "label" : "slidercard_description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "With Amwhiz, ditch one-size-fits-all integrations and craft solutions perfectly tailored to your needs."
+  }, {
+    "id" : "fd807bc9-1489-1832-e7ec-64c9a6bb30f0",
+    "name" : "slidercard_title",
+    "label" : "slidercard_title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Scheduled an appointment with our expert"
+  }, {
+    "id" : "038e24c3-aed3-9a71-bde7-31bda0880362",
+    "name" : "card_num",
+    "label" : "card_num",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/card_num.svg",
+      "alt" : "card_num",
+      "loading" : "lazy",
+      "width" : 40,
+      "height" : 40,
+      "max_width" : 40,
+      "max_height" : 40
+    }
+  }, {
+    "id" : "d0dfed26-1914-cf14-9737-9db5adb05b1e",
+    "name" : "card_num_text",
+    "label" : "card num text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "1"
+  }, {
+    "id" : "f7f1e8c3-3e89-4ccc-58be-17a299fa3e66",
+    "name" : "card_logo",
+    "label" : "card logo",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/card1_img.svg",
+      "alt" : "card1_img",
+      "loading" : "lazy",
+      "width" : 50,
+      "height" : 50,
+      "max_width" : 50,
+      "max_height" : 50
+    }
+  }, {
+    "id" : "0b3f6304-f162-5d2c-52bc-035e2700bb53",
+    "name" : "line",
+    "label" : "line",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/white_line.svg",
+      "alt" : "white_line",
+      "loading" : "lazy",
+      "width" : 3,
+      "height" : 111,
+      "max_width" : 3,
+      "max_height" : 111
+    }
+  }, {
+    "id" : "63593cf2-d2eb-eb3a-3547-34b27d615d43",
+    "name" : "card_overlay",
+    "label" : "card overlay",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto_custom_max",
+      "src" : "https://www.amwhiz.com/hubfs/card_layer.png",
+      "alt" : "card_layer",
+      "loading" : "lazy",
+      "width" : 2153,
+      "height" : 2321,
+      "max_width" : 1855.2348125807841,
+      "max_height" : 2000
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "slidercard_description" : "With Amwhiz, ditch one-size-fits-all integrations and craft solutions perfectly tailored to your needs.",
+    "slidercard_title" : "Scheduled an appointment with our expert",
+    "card_num" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/card_num.svg",
+      "alt" : "card_num",
+      "loading" : "lazy",
+      "width" : 40,
+      "height" : 40,
+      "max_width" : 40,
+      "max_height" : 40
+    },
+    "card_num_text" : "1",
+    "card_logo" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/card1_img.svg",
+      "alt" : "card1_img",
+      "loading" : "lazy",
+      "width" : 50,
+      "height" : 50,
+      "max_width" : 50,
+      "max_height" : 50
+    },
+    "line" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/white_line.svg",
+      "alt" : "white_line",
+      "loading" : "lazy",
+      "width" : 3,
+      "height" : 111,
+      "max_width" : 3,
+      "max_height" : 111
+    },
+    "card_overlay" : {
+      "size_type" : "auto_custom_max",
+      "src" : "https://www.amwhiz.com/hubfs/card_layer.png",
+      "alt" : "card_layer",
+      "loading" : "lazy",
+      "width" : 2153,
+      "height" : 2321,
+      "max_width" : 1855.2348125807841,
+      "max_height" : 2000
+    }
+  } ]
+}, {
+  "id" : "4e02dfd6-60aa-1912-187e-20b085fe6665",
+  "name" : "sticky_title",
+  "label" : "sticky title",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<span class=\"sticky_title\" style=\"font-size: 50px;\">“ The steps to get your integration done in <span class=\"title_subtext\">2 to 3 weeks</span> </span>"
+} ]

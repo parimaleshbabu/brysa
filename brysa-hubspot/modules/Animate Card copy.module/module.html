@@ -1,0 +1,245 @@
+<div class="busi-sec">
+  <h3>
+    {{ module.text_delivery }}
+  </h3>
+  <span>
+    {{ module.text_solution }}
+  </span>
+  <p>
+    {{ module.rich_text_pass }}
+  </p>
+</div>
+
+<!-- Third ANimation section -->
+<div class="stack-cards js-stack-cards">
+  <div data-theme="default"
+       class="stack-cards__item bg radius-lg shadow-md js-stack-cards__item">
+    <div class="park-ball">
+      <div class="cursor">
+      </div>
+      <div class="ball-bac first-pb"  id="card0">
+        <div class="ball-bor"></div>
+        <div class="ball-sec">
+          <div class="right-tet slash1">
+            <div>
+              
+            </div>
+           <h2 class="desktop">
+              {{ module.text_one }} <span >/// </span>
+              {{ module.text_one_he }}
+            </h2> 
+            <h2 class="mobile_view">
+              {{ module.text_one }} <span>/// </span>
+              <div class="mobile_txt">
+                {{ module.text_one_he }}
+              </div>
+            </h2>
+          <div class="arrow-se arrow-ball">
+              <p>{{ module.rich_text_one }}</p>
+            </div>
+           <div class="schedule_btn">
+              {% cta guid="{{ module.cta_schedule }}" %}
+            </div> 
+          </div>
+         <div class="ball-im">
+            <div class="hubs-logo">
+              {% if module.image_hub.src %}
+              {% set sizeAttrs = 'width="{{ module.image_hub.width }}" height="{{ module.image_hub.height }}"' %}
+              {% if module.image_hub.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_hub.width }}" height="{{ module.image_hub.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_hub.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_hub.max_width }}" height="{{ module.image_hub.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_hub.loading != 'disabled' ? 'loading="{{ module.image_hub.loading }}"' : '' %}
+              <img src="{{ module.image_hub.src }}" alt="{{ module.image_hub.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+            <div class="avator">
+              {% if module.image_one.src %}
+              {% set sizeAttrs = 'width="{{ module.image_one.width }}" height="{{ module.image_one.height }}"' %}
+              {% if module.image_one.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_one.width }}" height="{{ module.image_one.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_one.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_one.max_width }}" height="{{ module.image_one.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_one.loading != 'disabled' ? 'loading="{{ module.image_one.loading }}"' : '' %}
+              <img class="bounce-in" src="{{ module.image_one.src }}" alt="{{ module.image_one.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-theme="default" 
+       class="stack-cards__item bg radius-lg shadow-md js-stack-cards__item second-ball">
+    <div class="park-ball">
+      <div class="cursor">
+      </div>
+      <div class="ball-bac second-pb" id="card1">
+        <div class="ball-bor"></div>
+        <div class="ball-sec">
+          <div class="right-tet slash2">
+            <h2 class="desktop">
+              {{ module.text_two }}  <span>///</span>{{ module.text_two_he }}
+            </h2>
+            <h2 class="mobile_view">
+              {{ module.text_two }}  <span>///</span>
+              <div class="mobile_txt">
+                {{ module.text_two_he }}
+              </div>
+            </h2>
+            <div class="arrow-se arrow-ball">
+              <p>{{ module.rich_text_two }}</p>
+            </div>
+            <div class="schedule_btn">
+              {% cta guid="{{ module.cta_schedule }}" %}
+            </div>
+          </div>
+          <div class="ball-im">
+            <div class="hubs-logo">
+              {% if module.image_whats.src %}
+              {% set sizeAttrs = 'width="{{ module.image_whats.width }}" height="{{ module.image_whats.height }}"' %}
+              {% if module.image_whats.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_whats.width }}" height="{{ module.image_whats.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_whats.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_whats.max_width }}" height="{{ module.image_whats.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_whats.loading != 'disabled' ? 'loading="{{ module.image_whats.loading }}"' : '' %}
+              <img src="{{ module.image_whats.src }}" alt="{{ module.image_whats.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+            <div class="avator">
+              {% if module.image_two.src %}
+              {% set sizeAttrs = 'width="{{ module.image_two.width }}" height="{{ module.image_two.height }}"' %}
+              {% if module.image_two.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_two.width }}" height="{{ module.image_two.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_two.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_two.max_width }}" height="{{ module.image_two.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_two.loading != 'disabled' ? 'loading="{{ module.image_two.loading }}"' : '' %}
+              <img class="bounce-2" src="{{ module.image_two.src }}" alt="{{ module.image_two.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-theme="default"
+       class="stack-cards__item bg radius-lg shadow-md js-stack-cards__item three-ball">
+    <div class="park-ball">
+      <div  class="cursor">
+      </div>
+      <div class="ball-bac thre-pb"  id="card2">
+        <div class="ball-bor"></div>
+        <div class="ball-sec">               
+          <div class="right-tet slash3">
+            <h2 class="desktop">
+              {{ module.text_thre }}  <span> /// </span> {{ module.text_thre_he }}
+            </h2>
+            <h2 class="mobile_view">
+              {{ module.text_thre }}  <span>///</span>
+              <div class="mobile_txt">
+                {{ module.text_thre_he }}
+              </div>
+            </h2>
+            <div class="arrow-se arrow-ball">
+              <p>{{ module.rich_text_thre }}</p>
+            </div>
+            <div class="schedule_btn">
+              {% cta guid="{{ module.cta_schedule }}" %}
+            </div>
+          </div>
+          <div class="ball-im">
+            <div class="hubs-logo">
+              {% if module.image_shof.src %}
+              {% set sizeAttrs = 'width="{{ module.image_shof.width }}" height="{{ module.image_shof.height }}"' %}
+              {% if module.image_shof.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_shof.width }}" height="{{ module.image_shof.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_shof.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_shof.max_width }}" height="{{ module.image_shof.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_shof.loading != 'disabled' ? 'loading="{{ module.image_shof.loading }}"' : '' %}
+              <img src="{{ module.image_shof.src }}" alt="{{ module.image_shof.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+            <div class="avator">
+              {% if module.image_thre.src %}
+              {% set sizeAttrs = 'width="{{ module.image_thre.width }}" height="{{ module.image_thre.height }}"' %}
+              {% if module.image_thre.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_thre.width }}" height="{{ module.image_thre.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_thre.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_thre.max_width }}" height="{{ module.image_thre.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_thre.loading != 'disabled' ? 'loading="{{ module.image_thre.loading }}"' : '' %}
+              <img class="bounce-3" src="{{ module.image_thre.src }}" alt="{{ module.image_thre.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-theme="default"
+       class="stack-cards__item bg radius-lg shadow-md js-stack-cards__item four-ball">
+    <div class="park-ball">
+      <div class="cursor">
+      </div>
+      <div class="ball-bac ball-last" id="card3">
+        <div class="ball-bor"></div>
+        <div class="ball-sec">       
+          <div class="right-tet">
+            <h2>
+              {{ module.text_four }}   <span> /// </span> {{ module.text_fou_he }}
+            </h2>
+            <div class="arrow-se arrow-ball">
+              <p>{{ module.rich_text_four }}</p>
+            </div>
+            <div class="schedule_btn">
+              {% cta guid="{{ module.cta_schedule }}" %}
+            </div>
+          </div>
+          <div class="ball-im">
+            <div class="hubs-logo">
+              {% if module.image_wat.src %}
+              {% set sizeAttrs = 'width="{{ module.image_wat.width }}" height="{{ module.image_wat.height }}"' %}
+              {% if module.image_wat.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_wat.width }}" height="{{ module.image_wat.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_wat.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_wat.max_width }}" height="{{ module.image_wat.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_wat.loading != 'disabled' ? 'loading="{{ module.image_wat.loading }}"' : '' %}
+              <img src="{{ module.image_wat.src }}" alt="{{ module.image_wat.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+            <div class="avator">
+              {% if module.image_four.src %}
+              {% set sizeAttrs = 'width="{{ module.image_four.width }}" height="{{ module.image_four.height }}"' %}
+              {% if module.image_four.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.image_four.width }}" height="{{ module.image_four.height }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.image_four.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.image_four.max_width }}" height="{{ module.image_four.max_height }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.image_four.loading != 'disabled' ? 'loading="{{ module.image_four.loading }}"' : '' %}
+              <img class="bounce-4" src="{{ module.image_four.src }}" alt="{{ module.image_four.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> 
+</div>
+<script id="rendered-js">
+  const cursorPointer=document.getElementsByClassName('cursor');
+  document.addEventListener('mousemove', (e) => {
+    for (var i = 0; i < cursorPointer.length; i++){
+      const elementWidth = cursorPointer[i].clientWidth;
+      const elementHeight = cursorPointer[i].clientHeight;
+      const translateXValue = `calc(${e.clientX}px - ${elementWidth*4.3}px)`;
+      const translateYValue = `calc(${e.clientY}px - ${elementHeight*3}px)`;
+      cursorPointer[i].style.transform = `translate(${translateXValue}, ${translateYValue})`;
+    }
+  });
+</script>

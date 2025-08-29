@@ -1,0 +1,235 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .scroller {
+    /*     max-width:1320px;
+    margin:0 auto; */
+    /*     padding:0px 20px; */
+    {% if module.enable_disable_top_border %}
+    border-top:0.5px solid #839AB1;
+    {% endif %}
+    {% if module.enable_disable_bottom_border %}
+    border-bottom:0.5px solid #839AB1;
+    {% endif %}
+    {{ module.style.border_spacing.css }};
+  }
+  .scroller h1{
+    color:#2C2E35;
+    font-size:24px;
+    letter-spacing:-0.16px;
+    text-transform:uppercase;
+    font-weight:700;
+    margin:0;
+
+  }
+  .scroller__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap:36px;
+  }
+
+  .scroller[data-animated="true"] {
+    overflow: hidden;
+    /*   -webkit-mask: linear-gradient(
+    90deg,
+    transparent,
+    white 20%,
+    white 80%,
+    transparent
+    ); */
+    /*   mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent); */
+  }
+
+  .scroller[data-animated="true"] .scroller__inner {
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+    flex-wrap: nowrap;
+    -webkit-animation: scroll var(--_animation-duration, 120s)
+      var(--_animation-direction, forwards) linear infinite;
+    animation: scroll var(--_animation-duration, {{ module.speed ~ "s" }})
+      var(--_animation-direction, forwards) linear infinite;
+  }
+
+  .scroller[data-direction="right"] {
+    --_animation-direction: reverse;
+  }
+
+  .scroller[data-direction="left"] {
+    --_animation-direction: forwards;
+  }
+
+  /*   .scroller[data-speed="fast"] {
+  --_animation-duration: 40s;
+  } */
+
+  .scroller[data-speed="slow"] {
+    --_animation-duration: {{ module.speed ~ "s" }};
+  }
+
+  @-webkit-keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+
+
+
+  .tag-list {
+    margin: 0;
+    padding-inline: 0;
+    list-style: none;
+  }
+
+  .tag-list li img {
+    width:170px;
+    /*     height:150px !important; */
+  }
+
+  /* for testing purposed to ensure the animation lined up correctly */
+
+  .scroll-toggle img {
+    background: #f6f6f6;
+    border-radius: 4px;
+    height: 40px;
+    padding: 4px;
+    width: 40px;
+
+  }
+  .scroll-toggle{
+    cursor:pointer;
+  }
+  .scroll_contrl{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom: 50px;
+  }
+  @media only screen and (max-width: 768px) {
+    .scroller h1 {
+      font-size: 16px;
+      padding-bottom: 0px;
+    }
+    .scroller{
+      padding-bottom: 50px;
+      padding-top: 50px;
+    }
+    .scroll_contrl {
+      padding-bottom: 50px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .scroller h1 {
+      font-size: 16px;
+      padding-bottom: 0px;
+    }
+    .scroller{
+      padding-bottom: 30px;
+      padding-top: 30px;
+    }
+    .scroll_contrl {
+      padding-bottom: 30px;
+    }
+    .scroll-toggle img {
+      background: #f6f6f6;
+      border-radius: 4px;
+      height: 30px;
+      padding: 4px;
+      width: 30px;
+    }
+  }
+
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+<script>
+  window.console = window.console || function(t) {};
+</script>
+
+
+
+
+<div class="content-wrapper scroller-wrapper">
+  <div class="scroller" data-animated="true">
+    <div class="scroll_contrl">
+      <h1>{{ module.title }}</h1>
+      <div class="scroll-toggle" aria-label="Pause" title="Pause">
+        <img class="play-icon" 
+             src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pause_renew.svg" 
+             alt="Pause" />
+      </div>
+    </div>
+
+    <ul class="tag-list scroller__inner">
+      {% for item in module.logos %}
+      <li>
+        {% if item.image_field.src %}
+        {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+        {% if item.image_field.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% elif item.image_field.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+        <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </li>
+      {% endfor %}
+
+      {% for item in module.logos %}
+      <li aria-hidden="true">
+        {% if item.image_field.src %}
+        {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+        {% if item.image_field.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% elif item.image_field.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+        <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll(".scroller").forEach(scroller => {
+    const scrollerInner = scroller.querySelector(".scroller__inner");
+    const toggleBtn = scroller.querySelector(".scroll-toggle");
+    const playIcon = toggleBtn.querySelector(".play-icon");
+
+    // Duplicate logos for infinite scroll
+    const scrollerContent = Array.from(scrollerInner.children);
+    scrollerContent.forEach(item => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute("aria-hidden", true);
+      scrollerInner.appendChild(clone);
+    });
+
+    // Play/Pause functionality
+    let isPaused = false;
+    const playImg = "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/play_renew.svg";
+    const pauseImg = "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pause_renew.svg";
+
+    toggleBtn.addEventListener("click", () => {
+      isPaused = !isPaused;
+      scrollerInner.style.animationPlayState = isPaused ? "paused" : "running";
+      playIcon.src = isPaused ? playImg : pauseImg;
+      playIcon.alt = isPaused ? "Play" : "Pause";
+      toggleBtn.setAttribute("aria-label", isPaused ? "Play" : "Pause");
+      toggleBtn.title = isPaused ? "Play" : "Pause";
+    });
+  });
+
+</script>
+
+

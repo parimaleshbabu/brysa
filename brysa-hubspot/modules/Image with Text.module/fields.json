@@ -1,0 +1,309 @@
+[ {
+  "id" : "f914e97d-8813-3259-f221-fec322247936",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Tired of data headaches in your"
+}, {
+  "id" : "a2a18d08-0c1a-05f1-c322-9610c75cba32",
+  "name" : "sub_title",
+  "label" : "Sub Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "media business?"
+}, {
+  "id" : "bafaf8d6-fa67-3ef7-584e-20567daec3ee",
+  "name" : "enable_disable_content",
+  "label" : "Enable/Disable Content",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+}, {
+  "id" : "1b420c1d-e8c4-5ec8-10f0-3f74a141cb3e",
+  "name" : "content",
+  "label" : "Content",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "enable_disable_content",
+    "controlling_value_regex" : "true",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable"
+}, {
+  "id" : "03391c65-dc62-b68e-f4ad-86d020f61d5e",
+  "name" : "list",
+  "label" : "List",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "0a5cbf7d-b896-1157-4ae1-d647ab72867c",
+    "name" : "list",
+    "label" : "List",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : 4
+    },
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : [ "Generate accurate reports in seconds, not hours", "Generate accurate reports in seconds, not hours", "Generate accurate reports in seconds, not hours", "Generate accurate reports in seconds, not hours" ]
+  }, {
+    "id" : "b21f2949-983d-e79a-0cd2-1fde91c9194c",
+    "name" : "card",
+    "label" : "Button",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "c6ab01c5-8b30-ee2a-ee70-ac9e6477b966",
+      "name" : "button_title",
+      "label" : "Button Title",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "How we helped <Client>"
+    }, {
+      "id" : "339d61bd-2b2a-c508-6b92-2541a25d3df0",
+      "name" : "link_field",
+      "label" : "Link",
+      "required" : false,
+      "locked" : false,
+      "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+      "show_advanced_rel_options" : false,
+      "type" : "link",
+      "display_width" : null,
+      "default" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : {
+      "button_title" : "How we helped <Client>",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "list" : [ "Generate accurate reports in seconds, not hours", "Generate accurate reports in seconds, not hours", "Generate accurate reports in seconds, not hours", "Generate accurate reports in seconds, not hours" ],
+    "card" : {
+      "button_title" : "How we helped <Client>",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    }
+  }
+}, {
+  "id" : "657ff77f-7e52-e893-1203-689820b0464d",
+  "name" : "right_image",
+  "label" : "Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/service_img.png",
+    "alt" : "service_img",
+    "loading" : "lazy",
+    "width" : 622,
+    "height" : 622,
+    "max_width" : 622,
+    "max_height" : 622
+  }
+}, {
+  "id" : "b5c0eaad-02dc-ad7d-176d-86481bd63471",
+  "name" : "image_direction",
+  "label" : "Image Direction",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "left", "Left" ], [ "right", "Right" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null
+}, {
+  "id" : "a8076882-505a-33d2-adb7-d7d06aad369d",
+  "name" : "enable_disable_button",
+  "label" : "Enable/Disable Button",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "fe17df31-e181-3b76-ba89-d3642e6e8402",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "530cb148-c367-fb9b-dada-56b4ff0a6935",
+    "name" : "title_spacing",
+    "label" : "Title Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 67,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }, {
+    "id" : "091092eb-21f5-7333-939e-4ad0bd6165f7",
+    "name" : "content_spacing",
+    "label" : "Content Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 48,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "title_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 67,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    },
+    "content_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 48,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }
+}, {
+  "id" : "8b665a60-1aeb-3ca1-9228-00b9f590fefc",
+  "name" : "enable_disable_border",
+  "label" : "Enable/Disable Border",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+} ]

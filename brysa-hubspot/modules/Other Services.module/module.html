@@ -1,0 +1,221 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .content-wrapper h5{
+    font-size:45px;
+    font-weight:400;
+    margin:0;
+    padding-bottom:25px;
+    color:#000000;
+    width: 250px;
+    line-height:100%;
+  }
+  .card_lay{
+    display:flex;
+    gap:30px;
+  }
+  .service_con{
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .card_align img {
+    width: 28px;
+    height: 28px;
+  }
+  {% for item in module.card_group %}
+  .card_grp{{ loop.index }} a{
+    background: {{ item.card_background_color.rgba }};
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    /* padding: 100px; */
+    padding-top: 50px;
+    padding-bottom: 30px;
+    padding-left: 30px;
+    padding-right: 30px;
+    /*     width: 315px; */
+    text-decoration: none;
+    border-radius: 4px;
+    /*     justify-content: end; */
+    height:100%;
+    transition: transform 0.3s ease;
+    will-change: transform;
+    transform: translateZ(0);
+
+  }
+  .card_grp{{ loop.index }} a:hover{
+    /*     opacity:0.8; */
+    transform: scale(1.02);
+  }
+  .indus_card{{ loop.index }}{
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .indus_card{{ loop.index }} h3{
+    font-size:{{ item.title_font.size ~ "px" }};
+    color:{{ item.title_font.color }};
+    margin:0px;
+    line-height:100%;
+    padding-bottom: 23px;
+    font-weight: 400;
+  }
+  .indus_card{{ loop.index }} p{
+    font-size:{{ item.description_font.size ~ "px" }};
+    color:{{ item.description_font.color }};
+    margin:0px;
+    line-height: 28px;
+    padding-bottom: 30px;
+    font-weight: 400;
+  }
+  .card_grp{
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  {% endfor %}
+  @media only screen and (max-width: 1024px) {
+    .card_lay{
+      grid-template-columns: 1fr 1fr;
+    }
+    .card_lay{
+      flex-direction: column;
+      gap: 0;
+    }
+    .content-wrapper h5 {
+      font-size:45px;
+      padding-bottom: 15px;
+      width:100%;
+    }
+    .card_grp {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .service_con {
+      gap: 20px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+
+    .card_lay{
+      flex-direction: column;
+      gap: 0;
+    }
+    .content-wrapper h5 {
+      font-size:45px;
+      padding-bottom: 15px;
+      width:100%;
+    }
+    .card_grp {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .service_con {
+      gap: 20px;
+    }
+  }
+  @media only screen and (min-width: 601px) and (max-width: 1200px) {
+    .card_grp {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .card_lay{
+      flex-direction: column;
+      gap: 0;
+    }
+    .content-wrapper h5 {
+      font-size:24px;
+      padding-bottom: 20px;
+      width:100%;
+    }
+    .card_grp {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .service_con {
+      gap: 20px;
+    }
+    {% for item in module.card_group %}
+    .card_grp{{ loop.index }} a{
+      padding:20px;
+    }
+    .indus_card{{ loop.index }} h3{
+      font-size:20px;
+      padding-bottom:0px;
+      line-height: 24px;
+    }
+    .indus_card{{ loop.index }} p{
+      font-size:16px;
+      line-height:22px;
+      padding-bottom: 15px;
+    }
+
+    {% endfor %}
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+
+  <div class="card_lay">
+    <div>
+      <h5>
+        {{ module.title }}
+      </h5>
+    </div>
+    <div class="card_grp">
+
+      {% for item in module.card_group %}
+      <div class="card_grp{{ loop.index }} card_align">
+
+        {% set href = item.link_field.url.href %}
+        {% if item.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% endif %}
+        <a
+           {% if item.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+           href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if item.link_field.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if item.link_field.rel %}
+           rel="{{ item.link_field.rel|escape_attr }}"
+           {% endif %}
+           >
+          <div class="indus_card{{ loop.index }}">
+            <div class="service_con">
+              <h3>
+                {{ item.title }}
+              </h3>
+            </div>
+            <p>
+              {{ item.description | truncate(item.description_text_limit) }}
+            </p>
+            {% if item.image_field.src %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+            {% if item.image_field.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% elif item.image_field.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% endif %}
+            {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+            <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+            {% endif %}
+          </div>
+
+        </a>
+
+      </div>
+
+      {% endfor %}
+
+    </div>
+  </div>
+</div>

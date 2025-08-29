@@ -1,0 +1,280 @@
+[ {
+  "id" : "e66f40ff-303a-789e-d25d-0b6216288555",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "INDUSTRIES WE HELP YOU THRIVE IN"
+}, {
+  "id" : "1a75b823-cafb-0165-4209-361a100d7b22",
+  "name" : "card_group",
+  "label" : "Card group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "b2ad1de7-b16a-b7b7-99ee-e920d8fcac3b",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "b2ad1de7-b16a-b7b7-99ee-e920d8fcac3b",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Media"
+  }, {
+    "id" : "2257531c-a0b4-fa8b-a897-c557ddc57c8e",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "We de-risk digital Salesforce transformations though our tested methodology"
+  }, {
+    "id" : "4abfcd94-0db5-0d88-1d65-be1075ee0194",
+    "name" : "image_field",
+    "label" : "Button Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    }
+  }, {
+    "id" : "1e07150e-d755-dd08-1bf6-b69a7f59a8dd",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "01e71afb-dd5d-f146-b618-bf6351ebf6b7",
+    "name" : "title_font",
+    "label" : "Title Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 55,
+      "color" : "#2c2e35"
+    }
+  }, {
+    "id" : "92010af2-b32a-fd2c-0df4-d84a9239e0ef",
+    "name" : "description_font",
+    "label" : "Description Font",
+    "required" : false,
+    "locked" : false,
+    "load_external_fonts" : true,
+    "type" : "font",
+    "display_width" : null,
+    "default" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    }
+  }, {
+    "id" : "81f91897-012e-41eb-d1df-a724e94f6919",
+    "name" : "card_background_color",
+    "label" : "Card Background Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "bccbdc43-65e2-9c8d-a58a-25c1a255c83c",
+    "name" : "description_text_limit",
+    "label" : "Description Text Limit",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 80
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Media",
+    "description" : "We de-risk digital Salesforce transformations though our tested methodology",
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "title_font" : {
+      "size" : 55,
+      "color" : "#2c2e35"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "card_background_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "description_text_limit" : 80
+  }, {
+    "title" : "Media",
+    "description" : "We de-risk digital Salesforce transformations though our tested methodology",
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "title_font" : {
+      "size" : 55,
+      "color" : "#2c2e35"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "card_background_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "description_text_limit" : 80
+  }, {
+    "title" : "Media",
+    "description" : "We de-risk digital Salesforce transformations though our tested methodology",
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "title_font" : {
+      "size" : 55,
+      "color" : "#2c2e35"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "card_background_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "description_text_limit" : 80
+  }, {
+    "title" : "Media",
+    "description" : "We de-risk digital Salesforce transformations though our tested methodology",
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "title_font" : {
+      "size" : 55,
+      "color" : "#2c2e35"
+    },
+    "description_font" : {
+      "size" : 22,
+      "color" : "#2c2e35"
+    },
+    "card_background_color" : {
+      "color" : "#FCA80A",
+      "opacity" : 100
+    },
+    "description_text_limit" : 80
+  } ]
+} ]

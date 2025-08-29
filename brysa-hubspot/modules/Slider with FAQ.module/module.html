@@ -1,0 +1,541 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/freeps2/a7rarpress@main/swiper-bundle.min.css">
+
+{% require_css %}
+<style>
+  {% scope_css %}
+  .about_lay{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:36px;
+    row-gap: 71px;
+  }
+
+  .slider_con h3{
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color:#000;
+    letter-spacing: -0.16px;
+    line-height:100%;
+    text-transform: uppercase;
+  }
+  .slider_con {
+    gap: 0px !important;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .accordion {
+    color: #000;
+    cursor: pointer;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 24px;
+    transition: 0.4s;
+    font-weight:500;
+    background-color:#fff;
+    line-height:135%;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+
+  }
+
+  /* .accordion:first-child{
+  padding-top:16px;
+  } */
+  .accord_bor:last-child{
+    border-bottom:none;
+    padding:0px;
+  }
+  .acc_content{
+    font-size: 22px;
+    line-height: 135%;
+    text-align: left;
+    color: #000;
+    margin:0;
+    padding:20px;
+    font-weight:400;
+    margin-top: 20px;
+  }
+
+  .acc_active img {
+    rotate:90deg;
+    transition: 0.5s;
+  }
+  .accordion img{
+    transition: 0.5s;
+  }
+
+  .panel {
+    /*   padding: 0 18px; */
+    background-color: white;
+    max-height:0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+
+  }
+
+  .accord_bor{
+    border-bottom: #839AB1 solid 0.5px;
+    margin:20px 0px;
+  }
+
+  .mob_bor{
+    display:block;
+    border-bottom:0.5px solid #839AB1;
+    margin-top:70px;
+  }
+
+  @media only screen and (max-width: 1024px) {
+    .about_lay {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .swiper {
+      /*       max-width: 1000px; */
+      overflow: initial;
+      /*       margin-top: 30px; */
+    }
+    .swiper-pagination-bullets.swiper-pagination-horizontal{
+      bottom: 40px;
+    }
+    .swiper-button-prev{
+      top:92%
+    }
+    .swiper-button-next{
+      top:92%
+    }
+    .card-content {
+      padding:40px 0px;
+    }
+    .slider_con {
+      gap: 100px;
+    }
+    .indus_slider h5 {
+      margin-bottom: 50px;
+    }
+  }
+
+  @media only screen and (min-width: 601px) and (max-width: 1200px) {
+    .about_lay {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+     .swiper-pagination-bullets.swiper-pagination-horizontal {
+      bottom: 40px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .about_lay {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+    .mob_bor{
+      display:block;
+      border-bottom:0.5px solid #839AB1;
+      margin-top:20px;
+    }
+    .name{
+      font-size: 28px;
+      line-height: 32px;
+    }
+    .swiper {
+      width: 100% !important;
+      margin-top: 16px;
+    }
+    .indus_slider h5 {
+      font-size:16px;
+      margin-bottom: 30px;
+      margin-top: 0px;
+      line-height: 24px;
+    }
+    .slider_con {
+      gap:20px;
+    }
+    .slide-container {
+      padding:20px;
+    }
+    .swiper-pagination-bullets.swiper-pagination-horizontal {
+      bottom: 28px;
+      display: none;
+    }
+    .slide-container:before {
+      top:94%;
+    }
+    .about_desc a svg{
+      top:10px;
+    }
+    .swiper-button-prev{
+      top:91%;
+      left: 20px;
+    }
+    .swiper-button-next{
+      top:91%;
+      right: 20px;
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+
+    .acc_content {
+      color: #000;
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0;
+      padding: 10px;
+
+    }
+    .accordion {
+      font-size:16px;
+    }
+    .slider_con h3 {
+      font-size: 22px;
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<style id="INLINE_PEN_STYLESHEET_ID">
+  /* Google Fonts - Poppins */
+
+
+  .slide-container{
+    /*     max-width:620px; */
+    /*   width: 100%; */
+    padding:40px 0px 40px 40px;
+    background:#FCA80A;
+    position: relative;
+    background-color: #f5a623; /* Card background color (adjust as needed) */
+    color: #000; /* Text color */
+
+    padding: 40px;
+    border-radius:4px; /* Optional for rounded corners */
+
+
+  }
+  .slide-container:before {
+    background: #f5a623;
+    border-radius: 5px;
+    /*     box-shadow: 0 2px 9px 0 rgba(0, 0, 0, .2); */
+    content: "";
+    display: block;
+    /* display: none; */
+    height: 45px;
+    left: 47%;
+    /* overflow: hidden; */
+    position: absolute;
+    top: 96%;
+    transform: rotate(47deg);
+    transition: background-color .3s;
+    width: 45px;
+    z-index: 999;
+
+  }
+
+  .slide-content{
+    margin: 0 40px;
+    overflow: hidden;
+
+  }
+  .card{
+    border-radius:4px;
+    /*   background-color: #FFF; */
+  }
+  .image-content,
+  .card-content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;;
+    /*     padding: 10px 14px; */
+  }
+  .card-content{
+    padding-top: 140px;
+  }
+  .image-content{
+    position: relative;
+    row-gap: 5px;
+    padding: 25px 0;
+  }
+
+  .overlay::after{
+    border-radius: 0 25px 0 0;
+    background-color: #FFF;
+  }
+  .card-image{
+    position: relative;
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    background: #FFF;
+    padding: 3px;
+  }
+  .card-image .card-img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #4070F4;
+  }
+  .name{
+    margin:0;
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 100%;
+    color: #000;
+    padding-bottom: 30px;
+  }
+  .name p{
+    font-size: 45px;
+    font-weight:300;
+    color: #000;
+    margin: 0;
+    padding-bottom: 30px;
+    line-height:45px;
+    width: 100%;
+  }
+  .description{
+    font-size: 14px;
+    color: #707070;
+    /*     text-align: center; */
+  }
+  .button{
+    border: none;
+    font-size: 16px;
+    color: #FFF;
+    padding: 8px 16px;
+    background-color: #4070F4;
+    border-radius: 6px;
+    margin: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .button:hover{
+    background: #265DF2;
+  }
+
+  .swiper-navBtn{
+    color: #6E93f7;
+    transition: color 0.3s ease;
+  }
+  .swiper-navBtn:hover{
+    color: #4070F4;
+  }
+  .swiper-navBtn::before,
+  .swiper-navBtn::after{
+    font-size: 35px;
+  }
+  .swiper-button-next{
+    right: 0;
+  }
+  .swiper-button-prev{
+    left: 0;
+  }
+  .swiper-pagination-bullet{
+    background-color: #fff;
+    opacity: 1;
+  }
+  .swiper-pagination-bullet-active{
+    background-color: #000;
+  }
+  .indus_slider h5{
+    font-size:22px;
+    color:#2C2E35;
+    font-weight:400;
+    margin-bottom: 70px;
+    line-height: 100%;
+  }
+  .slider_con{
+    display:flex;
+    flex-direction:column;
+    gap:80px;
+  }
+  .swiper-button-next:after{
+    display:none;
+  }
+  .swiper-button-prev:after{
+    display:none;
+  }
+  .swiper-button-next img,.swiper-button-prev img{
+    width:28px;
+    height:28px;
+  }
+  .swiper-button-prev{
+    top:91%;
+    left:40px;
+  }
+  .swiper-button-next{
+    top:91%;
+    right:40px;
+  }
+  .swiper-pagination-bullets.swiper-pagination-horizontal{
+    bottom:64px;
+    position: absolute;
+    z-index: 1;
+  }
+  .swiper-pagination-bullet{
+    width:14px;
+    height:14px;
+    left:0px;
+  }
+  .swiper-pagination-bullets-dynamic .swiper-pagination-bullet {
+    transform: none;
+    position: unset;
+  }
+  .swiper-pagination{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    width:100% !important;
+    z-index: -1;
+  }
+  .swiper{
+    max-width:622px;
+    overflow: initial;
+  }
+
+
+</style>
+<div class="content-wrapper">
+
+  <div class="about_lay">
+
+    <div class="slide-container swiper">
+      <div class="slide-content swiper-initialized swiper-horizontal swiper-pointer-events" style="
+                                                                                                   width:100%;
+                                                                                                   margin: auto;
+                                                                                                   ">
+        <div class="card-wrapper swiper-wrapper" id="swiper-wrapper-e79d10629a82b0e41" aria-live="polite" style="cursor: grab; transition-duration: 0ms; transform: translate3d(-5160px, 0px, 0px);">
+
+          {% for item in module.slider_group %}
+          <div class="card swiper-slide swiper-slide-prev indus_slider" data-swiper-slide-index="6" role="group" aria-label="7 / 9" style="width: 620px; margin-right: 25px;">
+            <div class="slider_con">
+              <div>
+                <h3>
+                  {{ item.title }}
+                </h3>
+              </div>
+
+
+              <div class="card-content">
+                <h2 class="name">{{ item.description }}</h2>
+                <h5 class="description">{{ item.designation }}</h5>
+
+              </div>
+
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+
+      <div class="swiper-button-next swiper-navBtn" tabindex="0" role="button" aria-label="Next slide" aria-controls="swiper-wrapper-e79d10629a82b0e41"><img src="{{ get_asset_url('/Brysa/images/Right_arrow_blk.svg') }}" alt="next_arrow"></div>
+      <div class="swiper-button-prev swiper-navBtn" tabindex="0" role="button" aria-label="Previous slide" aria-controls="swiper-wrapper-e79d10629a82b0e41"><img src="{{ get_asset_url('/Brysa/images/left_arrow_blk.svg') }}" alt="prev_arrow"></div>
+      <div class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal swiper-pagination-bullets-dynamic" style="width: 80px;"><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 1" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 2" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 3" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 4" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 5" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active-prev-prev" tabindex="0" role="button" aria-label="Go to slide 6" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active-prev" tabindex="0" role="button" aria-label="Go to slide 7" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active swiper-pagination-bullet-active-main" tabindex="0" role="button" aria-label="Go to slide 8" aria-current="true" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active-next" tabindex="0" role="button" aria-label="Go to slide 9" style="left: -80px;"></span></div>
+    </div>
+    <div>
+      {% for item in module.accordion %}
+      <div class="accordion">{{ item.accordion_title }}{% if module.arrow.src %}
+        {% set sizeAttrs = 'width="{{ module.arrow.width|escape_attr }}" height="{{ module.arrow.height|escape_attr }}"' %}
+        {% if module.arrow.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.arrow.width|escape_attr }}" height="{{ module.arrow.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% elif module.arrow.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.arrow.max_width|escape_attr }}" height="{{ module.arrow.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = module.arrow.loading != 'disabled' ? 'loading="{{ module.arrow.loading|escape_attr }}"' : '' %}
+        <img src="{{ module.arrow.src|escape_url }}" alt="{{ module.arrow.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}</div>
+      <div class="panel">
+        <p class="acc_content">{{ item.accordion_content }}</p>
+      </div>
+      <div class="accord_bor">
+
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="mob_bor">
+  </div>
+</div>
+<script src="//cdn.jsdelivr.net/gh/freeps2/a7rarpress@main/swiper-bundle.min.js"></script>
+
+<script>
+
+  var swiper = new Swiper(".slide-content", {
+    slidesPerView: 1,
+    spaceBetween: 25,
+    loop: true,
+    centerSlide: 'true',
+    fade: 'true',
+    grabCursor: 'true',
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+      dynamicBullets: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    autoplay: 
+    {
+      delay: {{ module.autoplay_speed }},
+      disableOnInteraction: false, 
+    },
+    breakpoints:{
+      0: {
+        slidesPerView: 1,
+      },
+      520: {
+        slidesPerView: 1,
+      },
+      950: {
+        slidesPerView: 1,
+      },
+    },
+  });
+  <!-------Accordion--------!>
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var acc = document.getElementsByClassName("accordion");
+
+    for (var i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function () {
+        // Close all other panels
+        for (var j = 0; j < acc.length; j++) {
+          if (acc[j] !== this && acc[j].classList.contains("acc_active")) {
+            acc[j].classList.remove("acc_active");
+            var otherPanel = acc[j].nextElementSibling;
+            if (otherPanel && otherPanel.classList.contains("panel")) {
+              otherPanel.style.maxHeight = null;
+            }
+          }
+        }
+
+        // Toggle current panel
+        this.classList.toggle("acc_active");
+        var panel = this.nextElementSibling;
+        if (panel && panel.classList.contains("panel")) {
+          if (panel.style.maxHeight) {
+            panel.style.maxHeight = null;
+          } else {
+            panel.style.maxHeight = panel.scrollHeight + "px";
+          }
+        }
+      });
+    }
+
+    // Open the first accordion by default
+    if (acc.length > 0) {
+      acc[0].classList.add("acc_active");
+      var firstPanel = acc[0].nextElementSibling;
+      if (firstPanel && firstPanel.classList.contains("panel")) {
+        firstPanel.style.maxHeight = firstPanel.scrollHeight + "px";
+      }
+    }
+  });
+
+
+</script>

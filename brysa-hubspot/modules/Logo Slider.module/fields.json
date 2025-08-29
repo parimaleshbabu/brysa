@@ -1,0 +1,302 @@
+[ {
+  "id" : "7fc8ef6f-e8c6-cd1f-8f66-4070d73a85e9",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Our clients"
+}, {
+  "id" : "dad3c26b-681a-a95a-c967-be5d06f153b3",
+  "name" : "logos",
+  "label" : "Logos",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "8f0941ed-4530-1bee-c863-a702b491ebcc",
+    "default" : 6
+  },
+  "children" : [ {
+    "id" : "8f0941ed-4530-1bee-c863-a702b491ebcc",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/Hub-diamond-badge.svg",
+      "alt" : "Hub-diamond-badge",
+      "loading" : "lazy",
+      "width" : 1000,
+      "height" : 991,
+      "max_width" : 1000,
+      "max_height" : 991
+    }
+  }, {
+    "id" : "f79952be-6795-838c-3233-b23af2ae2ba4",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/Hub-diamond-badge.svg",
+      "alt" : "Hub-diamond-badge",
+      "loading" : "lazy",
+      "width" : 1000,
+      "height" : 991,
+      "max_width" : 1000,
+      "max_height" : 991
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/Hub-diamond-badge.svg",
+      "alt" : "Hub-diamond-badge",
+      "loading" : "lazy",
+      "width" : 1000,
+      "height" : 991,
+      "max_width" : 1000,
+      "max_height" : 991
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/Hub-diamond-badge.svg",
+      "alt" : "Hub-diamond-badge",
+      "loading" : "lazy",
+      "width" : 1000,
+      "height" : 991,
+      "max_width" : 1000,
+      "max_height" : 991
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/Hub-diamond-badge.svg",
+      "alt" : "Hub-diamond-badge",
+      "loading" : "lazy",
+      "width" : 1000,
+      "height" : 991,
+      "max_width" : 1000,
+      "max_height" : 991
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/Hub-diamond-badge.svg",
+      "alt" : "Hub-diamond-badge",
+      "loading" : "lazy",
+      "width" : 1000,
+      "height" : 991,
+      "max_width" : 1000,
+      "max_height" : 991
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/Hub-diamond-badge.svg",
+      "alt" : "Hub-diamond-badge",
+      "loading" : "lazy",
+      "width" : 1000,
+      "height" : 991,
+      "max_width" : 1000,
+      "max_height" : 991
+    },
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ]
+}, {
+  "id" : "d8d4a653-a787-7158-4bf0-d3ebd4317371",
+  "name" : "enable_disable_top_border",
+  "label" : "Enable/Disable Top Border",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "f9e8c081-12b2-c251-95db-b96816c2e44e",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "f9d0cb9b-869f-4873-7046-753c0d74b730",
+    "name" : "border_spacing",
+    "label" : "Border Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "margin" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : null,
+          "units" : null
+        }
+      },
+      "padding" : {
+        "top" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "border_spacing" : {
+      "margin" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : null,
+          "units" : null
+        }
+      },
+      "padding" : {
+        "top" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 40,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }
+}, {
+  "id" : "1ae5e033-e18e-68d9-46b4-4aee22c21f3d",
+  "name" : "enable_disable_bottom_border",
+  "label" : "Enable/Disable Bottom Border",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "11544d7e-388c-bb46-18f1-15928321e84d",
+  "name" : "speed",
+  "label" : "Speed",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null
+} ]

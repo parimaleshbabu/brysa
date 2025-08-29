@@ -1,0 +1,13 @@
+<style>
+  .custom_tag {
+    display: flex;
+    gap: 20px;
+  }
+</style>
+<div class="custom_tag">
+  {% for item in module.tag_group %}
+  <div>
+    {{ item.custom_tag }}
+  </div>
+  {% endfor %}
+</div>

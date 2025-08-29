@@ -1,0 +1,11 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING" ],
+  "master_language" : "en",
+  "categories" : [ "blog" ],
+  "host_template_types" : [ "BLOG_LISTING" ],
+  "module_id" : 251196687580,
+  "label" : "Insights Listings",
+  "icon" : "../../../amwhiz-v2/images/module-icons/blog.svg",
+  "is_available_for_new_content" : true
+}

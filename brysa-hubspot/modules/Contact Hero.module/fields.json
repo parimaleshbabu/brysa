@@ -1,0 +1,256 @@
+[ {
+  "id" : "2b283737-b609-173a-64f8-81d7fa596a5a",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Get in touch"
+}, {
+  "id" : "13136374-8d91-fe46-1c6c-74cf2c46ecad",
+  "name" : "content",
+  "label" : "Content",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "with us"
+}, {
+  "id" : "52d57059-bcff-e973-edc7-b0e95db8269e",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : { }
+}, {
+  "id" : "830009ac-3d78-d9b6-e74c-978ea3f8f629",
+  "name" : "button",
+  "label" : "Button",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "f49062bb-6a03-c166-b5c1-082f776ea7c7",
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "f49062bb-6a03-c166-b5c1-082f776ea7c7",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Email us"
+  }, {
+    "id" : "50a674fd-02c5-aa9b-19c5-f1a4c86009da",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "1b3a418d-bb46-6504-56a0-a20f10384078",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    }
+  }, {
+    "id" : "07d4d8d1-0d70-ce1f-3652-f35d8d603684",
+    "name" : "background_color",
+    "label" : "Background Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#2C2E35",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "57936fe1-df10-fff9-a0d2-d13fe3ee1769",
+    "name" : "color",
+    "label" : "Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "8130ec5a-490f-c61f-ce7c-7ec423a471f3",
+    "name" : "arrow_color",
+    "label" : "Arrow Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Email us",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    },
+    "background_color" : {
+      "color" : "#2C2E35",
+      "opacity" : 100
+    },
+    "color" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    },
+    "arrow_color" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  }, {
+    "title" : "Email us",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/arrow_icon.svg",
+      "alt" : "arrow_icon",
+      "loading" : "lazy",
+      "width" : 20,
+      "height" : 20,
+      "max_width" : 20,
+      "max_height" : 20
+    },
+    "background_color" : {
+      "color" : "#2C2E35",
+      "opacity" : 100
+    },
+    "color" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    },
+    "arrow_color" : {
+      "color" : "#FFFFFF",
+      "opacity" : 100
+    }
+  } ]
+}, {
+  "id" : "57eb684f-cf7b-b94e-171e-9e12aa7eebe7",
+  "name" : "bookmeeting_enable_disable",
+  "label" : "Bookmeeting Enable/Disable",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+}, {
+  "id" : "3087247a-c194-02fd-4cfa-64e8c1b9dc44",
+  "name" : "book_text",
+  "label" : "Book Text",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "bookmeeting_enable_disable",
+    "controlling_value_regex" : "true",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Book Salesforce Meeting"
+}, {
+  "id" : "dce6ea8a-56c3-1727-5df7-525678b899fa",
+  "name" : "url_field",
+  "label" : "Meeting Url",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "bookmeeting_enable_disable",
+    "controlling_value_regex" : "true",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+  "type" : "url",
+  "display_width" : null,
+  "default" : {
+    "content_id" : null,
+    "href" : "https://calendly.com/satish-thiagarajan-brysa/brysa-salesforce-intro",
+    "type" : "EXTERNAL"
+  }
+} ]

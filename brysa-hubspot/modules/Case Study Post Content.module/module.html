@@ -1,0 +1,48 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .contentgrp{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    {{ module.style.desktop_spacing.css }}
+  }
+  .contentgrp h5{
+    font-size:24px;
+    font-weight:700;
+    line-height:100%;
+    letter-spacing:-0.16px;
+    text-transform:uppercase;
+    margin:0;
+    color:#000;
+  }
+  .contentgrp p{
+    font-size:22px;
+    font-weight:400;
+    line-height:136%;
+    margin:0;
+    color:#2C2E35;
+  }
+  @media only screen and (max-width: 600px) {
+    .contentgrp{
+      {{ module.style.mobile_spacing.css }}
+    }
+    .contentgrp h5{
+      font-size:22px !important;
+      line-height: 34px !important;
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div>
+  <div class="contentgrp">
+    <h5>
+      {{ module.title }}
+    </h5>
+    <p>
+      {{ module.content }}
+    </p>
+  </div>
+
+</div>

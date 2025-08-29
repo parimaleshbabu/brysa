@@ -1,0 +1,333 @@
+[ {
+  "id" : "73b256a8-3625-6d8a-ee7b-15595f85ef85",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "23149b86-8f3b-d80b-03cb-b96dd679d0f3",
+    "name" : "desktop_spacing",
+    "label" : "Desktop Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : 36,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }, {
+    "id" : "7a6c710e-6bc9-2f62-99e9-794ca4b51334",
+    "name" : "mobile_spacing",
+    "label" : "Mobile Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 30,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "desktop_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : 36,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 70,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    },
+    "mobile_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 30,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }
+}, {
+  "id" : "24f14284-15c4-9f03-320f-53dff7dfc471",
+  "name" : "media_group",
+  "label" : "Media group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "4271e7a1-0220-2048-fc74-0ae5c15a0400",
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "4271e7a1-0220-2048-fc74-0ae5c15a0400",
+    "name" : "content",
+    "label" : "Content",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "I-media are leaders in motorway advertising, offering OOH solutions across the UK’s motorway services network. They offer multi-touchpoint solutions with over 700 screens to effectively reach key audiences"
+  }, {
+    "id" : "e2e1bd3e-0243-b64c-4c8f-ef4f35b74cc6",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/imedia_logo.svg",
+      "alt" : "imedia_logo",
+      "loading" : "lazy",
+      "width" : 165,
+      "height" : 50,
+      "max_width" : 165,
+      "max_height" : 50
+    }
+  }, {
+    "id" : "2e6ea4fa-6b04-20bb-3fb3-9aa2bf3e9b1f",
+    "name" : "location",
+    "label" : "Location",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : null,
+      "sorting_label_field" : "55bb1ef1-3fae-519f-2664-37f760376ec0",
+      "default" : 2
+    },
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : null,
+      "controlling_value_regex" : null,
+      "property" : null,
+      "operator" : "NOT_EMPTY",
+      "access" : null
+    },
+    "children" : [ {
+      "id" : "a6c75ad7-3f7f-e2f2-4e3b-b715ff1be33e",
+      "name" : "icon",
+      "label" : "Icon",
+      "required" : false,
+      "locked" : false,
+      "responsive" : true,
+      "resizable" : true,
+      "show_loading" : false,
+      "type" : "image",
+      "display_width" : null,
+      "default" : {
+        "size_type" : "auto",
+        "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/map.svg",
+        "alt" : "map",
+        "loading" : "lazy",
+        "width" : 40,
+        "height" : 40,
+        "max_width" : 40,
+        "max_height" : 40
+      }
+    }, {
+      "id" : "55bb1ef1-3fae-519f-2664-37f760376ec0",
+      "name" : "location",
+      "label" : "Location",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "Location"
+    }, {
+      "id" : "7bf6d961-6b2f-dd52-4fc0-ff43c99dfaab",
+      "name" : "country",
+      "label" : "Country",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "London, United Kingdom"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : [ {
+      "icon" : {
+        "size_type" : "auto",
+        "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/map.svg",
+        "alt" : "map",
+        "loading" : "lazy",
+        "width" : 40,
+        "height" : 40,
+        "max_width" : 40,
+        "max_height" : 40
+      },
+      "location" : "Location",
+      "country" : "London, United Kingdom"
+    }, {
+      "icon" : {
+        "size_type" : "auto",
+        "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/map.svg",
+        "alt" : "map",
+        "loading" : "lazy",
+        "width" : 40,
+        "height" : 40,
+        "max_width" : 40,
+        "max_height" : 40
+      },
+      "location" : "Location",
+      "country" : "London, United Kingdom"
+    } ]
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "content" : "I-media are leaders in motorway advertising, offering OOH solutions across the UK’s motorway services network. They offer multi-touchpoint solutions with over 700 screens to effectively reach key audiences",
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/imedia_logo.svg",
+      "alt" : "imedia_logo",
+      "loading" : "lazy",
+      "width" : 165,
+      "height" : 50,
+      "max_width" : 165,
+      "max_height" : 50
+    },
+    "location" : [ {
+      "icon" : {
+        "size_type" : "auto",
+        "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/map.svg",
+        "alt" : "map",
+        "loading" : "lazy",
+        "width" : 40,
+        "height" : 40,
+        "max_width" : 40,
+        "max_height" : 40
+      },
+      "location" : "Location",
+      "country" : "London, United Kingdom"
+    }, {
+      "icon" : {
+        "size_type" : "auto",
+        "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/map.svg",
+        "alt" : "map",
+        "loading" : "lazy",
+        "width" : 40,
+        "height" : 40,
+        "max_width" : 40,
+        "max_height" : 40
+      },
+      "location" : "Location",
+      "country" : "London, United Kingdom"
+    } ]
+  }, {
+    "content" : "I-media are leaders in motorway advertising, offering OOH solutions across the UK’s motorway services network. They offer multi-touchpoint solutions with over 700 screens to effectively reach key audiences",
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/imedia_logo.svg",
+      "alt" : "imedia_logo",
+      "loading" : "lazy",
+      "width" : 165,
+      "height" : 50,
+      "max_width" : 165,
+      "max_height" : 50
+    },
+    "location" : [ {
+      "icon" : {
+        "size_type" : "auto",
+        "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/map.svg",
+        "alt" : "map",
+        "loading" : "lazy",
+        "width" : 40,
+        "height" : 40,
+        "max_width" : 40,
+        "max_height" : 40
+      },
+      "location" : "Location",
+      "country" : "London, United Kingdom"
+    }, {
+      "icon" : {
+        "size_type" : "auto",
+        "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/map.svg",
+        "alt" : "map",
+        "loading" : "lazy",
+        "width" : 40,
+        "height" : 40,
+        "max_width" : 40,
+        "max_height" : 40
+      },
+      "location" : "Location",
+      "country" : "London, United Kingdom"
+    } ]
+  } ]
+} ]

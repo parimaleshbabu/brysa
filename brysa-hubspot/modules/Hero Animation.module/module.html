@@ -1,0 +1,249 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .hero_layout{
+    background-color:#083562;
+    padding-bottom: 125px;
+  }
+  .desc_img {
+    align-items: center;
+    display: flex;
+    gap:225px;
+    padding-top:95px;
+  }
+
+  .hero_desc{
+    width:600px;
+    margin-right: auto;
+    margin-left: auto;
+    font-size:28px;
+  }
+  .desktop_img{
+    display:block;
+  }
+  .mobile_img{
+    display:none;
+  }
+  .hero_desc h1{
+    font-size:80px;
+    line-height:80px;
+    font-weight:300;
+    color:#fff;
+    width:550px;
+    margin: 0px;
+    padding-bottom: 42px;
+  }
+  .hero_desc h1 span{
+    font-size:80px;
+    line-height:80px;
+    font-weight:400;
+    color:#FCA80A;
+    transition: .5s;
+  }
+  .hero_subdesc{
+    font-size:28px;
+    line-height:44px;
+    width:510px;
+    margin: 0;
+  }
+
+  @keyframes text {
+    0% {
+      color: #FCA80A;
+      margin-bottom: -40px;
+    }
+    30% {
+      letter-spacing:10px;
+      margin-bottom: -40px;
+    }
+    85% {
+      letter-spacing: 3px;
+      margin-bottom: -40px;
+    }
+    100% {
+      margin-bottom: 20px;
+    }
+
+  }
+  .welcome {
+
+    position: relative;
+    /*   shorthand animation property: name | duration | iteration count */
+    /*   animation: text 4s 1; */
+    animation-name: text;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+  }
+     .hero_layout {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .desc_img {
+    position: relative;
+  }
+
+  .hero_desc h1 span {
+    display: inline-block;
+  }
+
+  .desktop_img,
+  .mobile_img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    animation: waveHorizontal 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes waveHorizontal {
+    0% {
+      transform: translateX(0px);
+    }
+    50% {
+      transform: translateX(-15px);
+    }
+    100% {
+      transform: translateX(0px);
+    }
+  }
+  @media only screen and (min-width: 1025px) and (max-width: 1200px) {
+    .desc_img {
+      padding: 10px;
+    }
+  }
+  @media only screen and (max-width: 1024px) {
+    .desc_img{
+      gap:0px;
+    }
+    .hero_desc{
+      padding:20px;
+    }
+    .hero_subdesc{
+      font-size:24px;
+      width:510px;
+    }
+    .hero_desc h1{
+      width:100%;
+    }
+  }
+  @media only screen and (max-width:768px) {
+    .desc_img{
+      flex-direction: column-reverse;
+      align-items:flex-end;
+      gap: 50px;
+    }
+    .hero_desc {
+      width:100%;
+      padding:20px;
+    }
+    .hero_subdesc{
+      font-size:28px;
+      width:100%;
+    }
+    .hero_layout{
+      padding-bottom:50px;
+    }
+  }
+  @media only screen and (max-width: 480px) {
+    .desc_img {
+      flex-direction: column-reverse;
+      gap:30px;
+      padding-top:0px;
+    }
+    .hero_desc{
+      width:100%;
+      padding:0px;
+    }
+
+    .hero_layout {
+      background-color: #083562;
+      padding-bottom: 50px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .desktop_img{
+      display:none;
+    }
+    .mobile_img{
+      display: block;
+      /*       margin-right: 305px; */
+      margin-top:25px;
+    }
+    .hero_desc h1{
+      font-size:50px;
+      line-height:50px;
+      font-weight:300;
+      color:#fff;
+      width:100%;
+      padding-bottom:22px;
+    }
+    .hero_desc h1 span{
+      font-size:50px;
+      line-height:50px;
+      font-weight:600;
+      color:#FCA80A;
+    }
+    .hero_desc{
+      font-size:20px;
+      line-height:28px;
+    }
+    .hero_subdesc{
+      width:100%;
+      font-size:20px;
+      line-height:28px;
+    }
+    @keyframes text {
+      0% {
+        color: #FCA80A;
+        margin-bottom: -40px;
+      }
+      30% {
+        letter-spacing:5px;
+        margin-bottom: -40px;
+      }
+      85% {
+        letter-spacing: 1px;
+        margin-bottom: -40px;
+      }
+      100% {
+        margin-bottom: 20px;
+      }
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="hero_layout">
+  <div class="desc_img">
+    <div class="hero_desc">
+      <h1>
+        {{ module.title }} <span>{{ module.animate_title }}</span>
+      </h1>
+      {{ module.description }}
+    </div>
+
+    {% if module.image_field.src %}
+      {% set sizeAttrs = 'width="{{ module.image_field.width|escape_attr }}" height="{{ module.image_field.height|escape_attr }}"' %}
+      {% if module.image_field.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.image_field.width|escape_attr }}" height="{{ module.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+      {% elif module.image_field.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.image_field.max_width|escape_attr }}" height="{{ module.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+      {% endif %}
+      {% set loadingAttr = module.image_field.loading != 'disabled' ? 'loading="{{ module.image_field.loading|escape_attr }}"' : '' %}
+      <img class="desktop_img" src="{{ module.image_field.src|escape_url }}" alt="{{ module.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+    {% endif %}
+
+    {% if module.mobile_image.src %}
+      {% set sizeAttrs = 'width="{{ module.mobile_image.width|escape_attr }}" height="{{ module.mobile_image.height|escape_attr }}"' %}
+      {% if module.mobile_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.mobile_image.width|escape_attr }}" height="{{ module.mobile_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+      {% elif module.mobile_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.mobile_image.max_width|escape_attr }}" height="{{ module.mobile_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+      {% endif %}
+      {% set loadingAttr = module.mobile_image.loading != 'disabled' ? 'loading="{{ module.mobile_image.loading|escape_attr }}"' : '' %}
+      <img class="mobile_img" src="{{ module.mobile_image.src|escape_url }}" alt="{{ module.mobile_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+    {% endif %}
+  </div>
+</div>

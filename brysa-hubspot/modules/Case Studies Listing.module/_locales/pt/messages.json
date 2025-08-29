@@ -1,0 +1,117 @@
+{
+  "author.label" : {
+    "message" : "Autor",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.help_text" : {
+    "message" : "Esses campos permitem alterar os rótulos em suas páginas de listagem de tags.",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.label" : {
+    "message" : "Listagem de tags de blog",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.subheading.default" : {
+    "message" : "Posts sobre",
+    "description" : "",
+    "placeholders" : null
+  },
+  "blog_tag_listing.subheading.label" : {
+    "message" : "Subtítulo",
+    "description" : "",
+    "placeholders" : null
+  },
+  "button_title.default" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.inline_help_text" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.label" : {
+    "message" : "Text",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.placeholder" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "button_title.validation_regex" : {
+    "message" : "",
+    "description" : null,
+    "placeholders" : null
+  },
+  "description.label" : {
+    "message" : "Descrição",
+    "description" : "",
+    "placeholders" : null
+  },
+  "featured_image.label" : {
+    "message" : "Imagem em destaque",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.choices.card" : {
+    "message" : "Cartão",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.choices.list" : {
+    "message" : "Lista",
+    "description" : "",
+    "placeholders" : null
+  },
+  "layout_style.label" : {
+    "message" : "Estilo de layout",
+    "description" : "",
+    "placeholders" : null
+  },
+  "name" : {
+    "message" : "blog-listings",
+    "description" : null,
+    "placeholders" : null
+  },
+  "post_title.label" : {
+    "message" : "Título do post",
+    "description" : "",
+    "placeholders" : null
+  },
+  "publish_date.label" : {
+    "message" : "Data de publicação",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more.label" : {
+    "message" : "Leia mais ",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more_text.default" : {
+    "message" : "Ler mais",
+    "description" : "",
+    "placeholders" : null
+  },
+  "read_more_text.label" : {
+    "message" : "Texto de mais informações",
+    "description" : "",
+    "placeholders" : null
+  },
+  "tags.label" : {
+    "message" : "Tags",
+    "description" : "",
+    "placeholders" : null
+  }
+}

@@ -1,0 +1,57 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .service_lay {
+    width:830px;
+  }
+  .service_lay h1{
+    font-size:62px;
+    font-weight:500;
+    line-height:100%;
+    color:#FF5A00;
+    margin:0;
+    letter-spacing: 0.5px;
+  }
+  .service_lay span{
+    font-size:62px;
+    font-weight:300;
+    line-height:100%;
+    color:#2C2E35;
+    margin:0;
+    letter-spacing: 0.5px;
+  }
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .service_lay{
+      width:100%;
+    }
+  }
+ 
+  @media only screen and (max-width: 768px) {
+    .service_lay{
+      width:100%;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .service_lay{
+      width:100%;
+    }
+    .service_lay h1 {
+      font-size:30px;
+      line-height:30px;
+    }
+    .service_lay span {
+      font-size:30px;
+      line-height:36px;
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <div class="service_lay">
+    <h1>
+      {{ module.title }}<span> {{ module.content }}</span>
+    </h1>
+
+  </div>
+</div>

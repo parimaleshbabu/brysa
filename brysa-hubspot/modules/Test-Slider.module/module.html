@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Horizontal Cards Scroll</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: sans-serif;
+        overflow-x: hidden;
+      }
+
+      header,
+      footer {
+        padding: 2em;
+        background-color: #f0f0f0;
+        text-align: center;
+      }
+
+      .horizontal-section {
+        height: 100vh;
+        position: relative;
+      }
+
+      .horizontal-wrapper {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        gap: 2rem;
+        padding: 2rem;
+      }
+
+      .card {
+        flex: 0 0 622px;
+        height: 88.6vh; /* Fix height issue */
+        background: #ffffff;
+        border: 1px solid #ccc;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+      }
+
+      .cards-track {
+        display: flex;
+      }
+      @media (min-width: 1800px) and (max-width: 2879px) {
+        .card {
+          flex: 0 0 622px;
+          height: 77.5vh; /* Fix height issue */
+        }
+      }
+      @media (min-width: 2880px) and (max-width: 5000px) {
+        .card {
+          flex: 0 0 700px;
+          height: 67.5vh; /* Fix height issue */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Header</h1>
+      <p>This is your site header.</p>
+    </header>
+
+    <section class="horizontal-section">
+      <div class="horizontal-wrapper cards-track" id="slider">
+        <div class="card">Card 1</div>
+        <div class="card">Card 2</div>
+        <div class="card">Card 3</div>
+        <div class="card">Card 4</div>
+        <div class="card">Card 5</div>
+        <div class="card">Card 6</div>
+        <div class="card">Card 7</div>
+        <div class="card">Card 8</div>
+      </div>
+    </section>
+
+    <footer>
+      <h2>Footer</h2>
+      <p>This appears after horizontal card scroll ends.</p>
+    </footer>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      const slider = document.querySelector("#slider");
+
+      gsap.to(slider, {
+        x: () => -(slider.scrollWidth - window.innerWidth),
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".horizontal-section",
+          start: "top top",
+          end: () => `+=${slider.scrollWidth - window.innerWidth}`,
+          scrub: true,
+          pin: true,
+          anticipatePin: 1,
+        },
+      });
+    </script>
+  </body>
+</html>

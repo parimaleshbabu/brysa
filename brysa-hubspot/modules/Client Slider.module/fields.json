@@ -1,0 +1,399 @@
+[ {
+  "id" : "486e0a5c-edc0-cb3a-803b-732e95863772",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "OUR PARTNERS"
+}, {
+  "id" : "0eb9e022-3dfd-37bd-ef79-2b716842ad2b",
+  "name" : "slider_group",
+  "label" : "Slider Group",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "ad99c6d2-0054-ca9b-bdb8-efc699c71d10",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : 5
+    },
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : [ {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    } ]
+  }, {
+    "id" : "674ea0ca-e377-5828-ddd8-39ce4d772646",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "image_field" : [ {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    }, {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/certification2.svg",
+      "alt" : "certification2",
+      "loading" : "lazy",
+      "width" : 204,
+      "height" : 200,
+      "max_width" : 204,
+      "max_height" : 200
+    } ],
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }
+}, {
+  "id" : "558930e9-18ca-ec97-6924-136a86f27fb2",
+  "name" : "gap",
+  "label" : "Gap Between Images",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 80
+}, {
+  "id" : "1a6d623b-54c4-f77c-ba81-33ac3d5613d7",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "d7362aa6-58a9-957b-22de-376a2296c2ab",
+    "name" : "mobile_border",
+    "label" : "Mobile Border",
+    "required" : false,
+    "locked" : false,
+    "allow_custom_border_sides" : false,
+    "type" : "border",
+    "display_width" : null,
+    "default" : {
+      "top" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      },
+      "bottom" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      },
+      "left" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      },
+      "right" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      }
+    }
+  }, {
+    "id" : "079dadea-47b8-0202-c584-922aa2c56948",
+    "name" : "image_spacing",
+    "label" : "Image Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 50,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }, {
+    "id" : "91c704ef-087a-cf33-96a5-8b2fcef10b49",
+    "name" : "border_spacing",
+    "label" : "Border Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 50,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "mobile_border" : {
+      "top" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      },
+      "bottom" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      },
+      "left" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      },
+      "right" : {
+        "style" : "solid",
+        "color" : "#839AB1",
+        "opacity" : 100,
+        "width" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      }
+    },
+    "image_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 50,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    },
+    "border_spacing" : {
+      "padding" : {
+        "top" : {
+          "value" : null,
+          "units" : null
+        },
+        "bottom" : {
+          "value" : 50,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : null,
+          "units" : null
+        },
+        "right" : {
+          "value" : null,
+          "units" : null
+        }
+      }
+    }
+  }
+}, {
+  "id" : "77082ff1-c93c-ae2c-1f0d-245609950343",
+  "name" : "speed",
+  "label" : "Speed",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 20
+}, {
+  "id" : "2a80ca95-065c-ee9f-53ec-50e1cc77f97b",
+  "name" : "enable_disable_border",
+  "label" : "Enable/Disable Bottom Border",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "4491141e-2b7c-fe1b-8d76-601599758112",
+  "name" : "enable_disable_top_border",
+  "label" : "Enable/Disable Top Border",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+} ]

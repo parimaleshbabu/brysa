@@ -1,0 +1,32 @@
+<div class="content-wrapper">
+
+  <div class="logos">
+    <h3>
+      {{ module.title }}
+    </h3>
+    <div class="logos-slide logos-slide-v2">
+      {% for item in module.logo_with_link %}
+      <div> 
+        {% if item.slider_logo1.src %}
+        {% set sizeAttrs = 'width="{{ item.slider_logo1.width }}" height="{{ item.slider_logo1.height }}"' %}
+        {% if item.slider_logo1.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ item.slider_logo1.width }}" height="{{ item.slider_logo1.height }}" style="max-width: 100%; height: auto;"' %}
+        {% elif item.slider_logo1.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ item.slider_logo1.max_width }}" height="{{ item.slider_logo1.max_height }}" style="max-width: 100%; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = item.slider_logo1.loading != 'disabled' ? 'loading="{{ item.slider_logo1.loading }}"' : '' %}
+        <img src="{{ item.slider_logo1.src }}" alt="{{ item.slider_logo1.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </div> 
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+<script>
+  var originalElement = document.querySelector(".logos-slide");
+  var copy = originalElement.cloneNode(true);
+  copy.classList.add("dub_logos-slide-v2");
+  document.querySelector(".logos").appendChild(copy);
+</script>
+

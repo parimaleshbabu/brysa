@@ -1,0 +1,180 @@
+[ {
+  "id" : "42cd2833-ef03-a19c-397f-d1c247c8e1bd",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Find your"
+}, {
+  "id" : "dc80e686-f5cc-4d82-fa0c-4fbd7558692b",
+  "name" : "sub_title",
+  "label" : "Sub Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "flow"
+}, {
+  "id" : "cf5c1c01-21b7-541e-71af-e1c89da12a45",
+  "name" : "content",
+  "label" : "Content",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "with Brysa"
+}, {
+  "id" : "02d5340c-13ef-4e18-4a07-2700b1636282",
+  "name" : "image_field",
+  "label" : "Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/brysa_img.svg",
+    "alt" : "brysa_img",
+    "loading" : "lazy",
+    "width" : 133,
+    "height" : 158,
+    "max_width" : 133,
+    "max_height" : 158
+  }
+}, {
+  "id" : "c99de45a-bba0-22a8-78e8-41d2e8ba271f",
+  "name" : "link_field_1",
+  "label" : "Link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+  "show_advanced_rel_options" : false,
+  "type" : "link",
+  "display_width" : null,
+  "default" : {
+    "url" : {
+      "content_id" : null,
+      "type" : "EXTERNAL",
+      "href" : ""
+    },
+    "open_in_new_tab" : false,
+    "no_follow" : false
+  }
+}, {
+  "id" : "2e7bc78e-ba1e-5cc4-ec7a-b41e2651055c",
+  "name" : "card",
+  "label" : "Card",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "6c050a1b-0a47-b3a9-b94a-11d22fe28482",
+    "name" : "list",
+    "label" : "List",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : null,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : 4
+    },
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : [ "+ More Green Tech stories", "+ More Green Tech stories", "+ More Green Tech stories", "+ More Green Tech stories" ]
+  }, {
+    "id" : "a9ba1aee-7631-df40-50fe-4ff41ede1a11",
+    "name" : "list_link",
+    "label" : "List Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "885c0552-987c-8472-5ccd-4f87712556a1",
+    "name" : "content",
+    "label" : "Content",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Find your flow with Brysa. Streamlined processes meanright information presented to the right user at the righttime, just in time, every time without fail - so they canperform the right action to get the right results."
+  }, {
+    "id" : "b4ac2aee-d702-d77b-cd9b-d1a2e54e7dc8",
+    "name" : "button_title",
+    "label" : "Button Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Let’s work together"
+  }, {
+    "id" : "d5c93be0-a6ab-6d22-14f8-c7a8b1c94cb7",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "list" : [ "+ More Green Tech stories", "+ More Green Tech stories", "+ More Green Tech stories", "+ More Green Tech stories" ],
+    "list_link" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "content" : "Find your flow with Brysa. Streamlined processes meanright information presented to the right user at the righttime, just in time, every time without fail - so they canperform the right action to get the right results.",
+    "button_title" : "Let’s work together",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }
+} ]

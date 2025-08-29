@@ -1,0 +1,21 @@
+[ {
+  "id" : "d8d93891-3b4d-eff8-b031-1194ad3f0970",
+  "name" : "Title",
+  "label" : "Text",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Based on what you just read"
+}, {
+  "id" : "77927dd1-e14a-25ae-94c5-c3ff1f1b0585",
+  "name" : "button_title",
+  "label" : "Button Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "View all our case studies"
+} ]

@@ -1,0 +1,343 @@
+<html lang="en" class=""><head>
+  <meta charset="UTF-8">
+
+
+
+  <!--   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+ -->
+  <style>
+    /* Reset Search Input */
+    .search__input {
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .search__input:focus {
+      outline: none;
+    }
+
+    /* Layout for search container */
+    .search {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-color: rgba(0, 0, 0, .8);
+    }
+
+    .search {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height:100%;
+    }
+
+    .btn--search-close {
+      font-size: 2em;
+      position: absolute;
+      top: 1.25em;
+      right: 1.25em;
+      display: none;
+    }
+
+    .btn--search-close {
+      display: block;
+      background-color: transparent;
+      border: none;
+    }
+
+    .search__form {
+      margin: 3em 0;
+      background:transparent;
+    }
+
+    .search__input {
+      font-family: inherit;
+      font-size: 10vw;
+      line-height: 1;
+      display: inline-block;
+      box-sizing: border-box;
+      width: 75%;
+      padding: 0.05em 0;
+      color: #d17c78;
+      border-bottom: 2px solid;
+    }
+
+    .search__input::-webkit-input-placeholder {
+      /* WebKit, Blink, Edge */
+      opacity: 0.3;
+      color: #060919;
+    }
+
+    .search__input::-moz-placeholder {
+      opacity: 0.3;
+      /* Mozilla Firefox 19+ */
+      color: #060919;
+    }
+
+    .search__input:-ms-input-placeholder {
+      /* Internet Explorer 10-11 */
+      opacity: 0.3;
+      color: #060919;
+    }
+
+    .search__input::-webkit-search-cancel-button,
+    .search__input::-webkit-search-decoration {
+      -webkit-appearance: none;
+    }
+
+    .search__input::-ms-clear {
+      display: none;
+    }
+
+    .search__info {
+      font-size: 90%;
+      font-weight: bold;
+      display: block;
+      width: 75%;
+      margin: 0 auto;
+      padding: 0.85em 0;
+      text-align: center;
+      color: #d17c78;
+    }
+
+    /************************/
+    /* Transitions 			*/
+    /************************/
+    .search {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .search--open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    /* Border */
+    .search::before,
+    .search::after {
+      transition: transform 0.5s;
+    }
+
+    .search::before {
+      transform: translate3d(-15px, -15px, 0);
+    }
+
+    .search::after {
+      transform: translate3d(15px, 15px, 0);
+    }
+
+    .search--open::before,
+    .search--open::after {
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Close button */
+    .btn--search-close {
+      opacity: 0;
+      transform: scale3d(0.8, 0.8, 1);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .search--open .btn--search-close {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+    }
+
+    /* Search form with input and description */
+    .search__form {
+      opacity: 0;
+      transform: scale3d(0.8, 0.8, 1);
+      transition: opacity 0.5s, transform 0.5s;
+      width: 100%;
+      max-width: 900px;
+      /*       margin-top: 150px; */
+      display:block;
+    }
+
+    .search--open .search__form {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+    }
+
+    .search__suggestion {
+      opacity: 0;
+      transform: translate3d(0, -30px, 0);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .search--open .search__suggestion {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .search--open .search__suggestion:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .search--open .search__suggestion:nth-child(3) {
+      transition-delay: 0.2s;
+    }
+    .navbar__search{
+      top:17px;
+      position:relative
+    }
+    .navbar__search img{
+      width:20px;
+      height:20px;
+    }
+    ::placeholder{
+      font-size:24px;
+    }
+    .search__input{
+      font-size:24px !important;
+    }
+
+    @media screen and (max-width: 768px) {
+      .search__input{
+        width:95% !important;
+      }
+      .btn--search-close {
+        top: 10px;
+        right: -13px;
+      }
+      @media screen and (max-width: 480px) {
+        .search__form {
+          margin: 5em 0 1em;
+        }
+
+        .btn--search-close {
+          font-size: 30px;
+          top: 0.5em;
+          right: -0.5em;
+        }
+
+        .search__info {
+          text-align: left;
+        }
+
+        .search__suggestion {
+          font-size: 80%;
+          width: 100%;
+        }
+
+        .search__suggestion:nth-child(2),
+        .search__suggestion:nth-child(3) {
+          display: none;
+        }
+        .navbar__search {
+          position: absolute;
+          top:32px !important;
+          right:0px;
+        }
+        .search__input{
+          width:95% !important;
+          font-size:24px;
+          height:44px;
+        }
+
+      }
+  </style>
+
+  <script>
+    window.console = window.console || function(t) {};
+  </script>
+
+
+
+  </head>
+
+
+
+
+
+
+  <!-- Start of Page -->
+  <div class="page-container">
+
+
+
+    <div class="collapse navbar-collapse navbar-ex1-collapse">
+      <ul>
+        <li>
+
+          <a href="#" id="navbarSearch" class="navbar__search"><img src="{{ get_asset_url('/Brysa/images/search_icon_mob.svg') }}" alt="search_icon"></a>
+        </li>
+        </ul>
+        <div class="search">
+          <button id="btn-search-close" class="btn btn--search-close" aria-label="Close search form"><img src="{{ get_asset_url('/Brysa/images/close_icon.svg') }}" alt="close_icon"></button>
+
+          <form class="search__form" action="">
+            <input class="search__input" name="search" type="search" placeholder="Search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <!--                 <img src="{{ get_asset_url('/Brysa/images/new_search.svg') }}"> -->
+            <!--                 <span class="search__info">Hit enter to search or ESC to close</span> -->
+          </form>
+        </div><!-- /search -->
+      
+    </div><!-- /.navbar-collapse -->
+
+
+
+  </div>
+  <!-- /.end of Page Container -->
+  <!--   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script> -->
+  <!--   <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script> -->
+  <script>
+    (function (window) {
+      'use strict';
+
+      var openCtrl = document.getElementById('navbarSearch'),
+          closeCtrl = document.getElementById('btn-search-close'),
+          searchContainer = document.querySelector('.search');
+
+      function init() {
+        initEvents();
+      }
+
+      function initEvents() {
+        if (openCtrl) {
+          openCtrl.addEventListener('click', function (e) {
+            e.preventDefault();
+            openSearch();
+          });
+        }
+
+        if (closeCtrl) {
+          closeCtrl.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeSearch();
+          });
+        }
+
+        document.addEventListener('keyup', function (ev) {
+          if (ev.key === 'Escape' || ev.keyCode === 27) {
+            closeSearch();
+          }
+        });
+      }
+
+      function openSearch() {
+        searchContainer.classList.add('search--open');
+      }
+
+      function closeSearch() {
+        searchContainer.classList.remove('search--open');
+      }
+
+      init();
+    })(window);
+  </script>
+
+
+
+
+
+
+  </body></html>

@@ -1,0 +1,340 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .hero_layout{
+    background-color:#083562;
+    padding-bottom: 125px;
+  }
+  .desc_img {
+    align-items: center;
+    display: flex;
+    gap:225px;
+    max-width: 1320px;
+    padding: 95px 20px 0;
+    margin: 0 auto;
+  }
+
+  .hero_desc{
+    width:600px;
+    margin-right: auto;
+    margin-left: auto;
+    font-size:28px;
+  }
+  .desktop_img{
+    display:block;
+  }
+
+  .mobile_img{
+    display:none;
+  }
+  .hero_desc h1{
+    font-size:80px;
+    line-height:80px;
+    font-weight:300;
+    color:#fff;
+    width:550px;
+    margin: 0px;
+    padding-bottom: 42px;
+  }
+  .hero_desc h1 span{
+    font-size:80px;
+    line-height:80px;
+    font-weight:400;
+    color:#FCA80A;
+    transition: .5s;
+  }
+  .hero_subdesc{
+    font-size:28px;
+    /*     line-height:100%; */
+    width:510px;
+    margin: 0;
+  }
+  .home-sec {
+    position: relative;
+    left: 48px;
+  }
+  @keyframes text {
+    0% {
+      color: #FCA80A;
+      margin-bottom: -40px;
+    }
+    30% {
+      letter-spacing:10px;
+      margin-bottom: -40px;
+    }
+    85% {
+      letter-spacing: 3px;
+      margin-bottom: -40px;
+    }
+    100% {
+      margin-bottom: 20px;
+    }
+
+  }
+
+  .welcome {
+    position: relative;
+    /*   shorthand animation property: name | duration | iteration count */
+    /*   animation: text 4s 1; */
+    animation-name: text;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+  }
+  @media only screen and (min-width: 1025px) and (max-width: 1200px) {
+    .desc_img {
+      padding: 20px;
+    }
+  }
+  @media only screen and (max-width: 1024px) {
+    .desc_img{
+      gap:0px;
+    }
+    .hero_desc{
+      padding:0px;
+    }
+    .hero_subdesc{
+      font-size:24px;
+      width:510px;
+    }
+    .hero_desc h1{
+      width:100%;
+    }
+    .desc_img {
+      flex-direction: column-reverse;
+      gap: 30px;
+      padding-top: 0px;
+    }
+    .mobile_img{
+      display: block;
+      margin-left: auto;
+      margin-top:25px;
+
+    }
+  }
+  @media only screen and (max-width:768px) {
+    .desc_img{
+      flex-direction: column-reverse;
+      align-items:flex-end;
+      gap: 30px;
+    }
+    .hero_desc {
+      width:100%;
+      padding:0px;
+    }
+    .hero_subdesc{
+      font-size:28px;
+      width:100%;
+    }
+    .hero_layout{
+      padding-bottom:50px;
+    }
+    .mobile_img{
+      display: block;
+      margin-top:25px;
+
+    }
+  }
+
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .hero_desc {
+      width:100%;
+      padding:0px;
+    }
+    .hero_subdesc{
+      font-size:28px;
+      width:100%;
+    }
+    .desktop_img{
+      display:none;
+    }
+    .hero_layout {
+      padding-bottom: 50px;
+    }
+    .mobile_img{
+      display: block;
+      /*       margin-right: 305px; */
+      margin-top:25px;
+      width: 300px;
+    }
+  }
+  @media only screen and (min-width: 1025px) and (max-width: 1200px) {
+    .hero_desc {
+      width:100%;
+      padding:0px;
+    }
+    .hero_subdesc{
+      font-size:28px;
+      width:100%;
+    }
+    .desktop_img{
+      display:none;
+    }
+    .hero_layout {
+      padding-bottom: 50px;
+    }
+    .mobile_img{
+      display: block;
+      /*       margin-right: 305px; */
+      margin-top:25px;
+      margin-left: auto;
+      width: 350px;
+    }
+    .desc_img {
+      flex-direction: column-reverse;
+      gap:30px;
+      padding-top:0px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .desc_img {
+      flex-direction: column-reverse;
+      gap:20px;
+      padding-top:0px;
+    }
+    .hero_desc{
+      width:100%;
+      padding:0px;
+    }
+
+    .hero_layout {
+      background-color: #083562;
+      padding-bottom: 50px;
+      /*       padding-left: 20px;
+      padding-right: 20px; */
+    }
+    .desktop_img{
+      display:none;
+    }
+    .mobile_img{
+      display: block;
+      /*       margin-right: 305px; */
+      margin-top:25px;
+      width: 180px;
+    }
+    .hero_desc h1{
+      font-size:50px;
+      line-height:50px;
+      font-weight:300;
+      color:#fff;
+      width:100%;
+      padding-bottom:22px;
+    }
+    .hero_desc h1 span{
+      font-size:50px;
+      line-height:50px;
+      font-weight:600;
+      color:#FCA80A;
+    }
+    .hero_desc{
+      font-size:20px;
+      line-height:28px;
+    }
+    .hero_subdesc{
+      width:100%;
+      font-size:20px;
+      line-height:28px;
+    }
+    @keyframes text {
+      0% {
+        color: #FCA80A;
+        margin-bottom: -40px;
+      }
+      30% {
+        letter-spacing:5px;
+        margin-bottom: -40px;
+      }
+      85% {
+        letter-spacing: 1px;
+        margin-bottom: -40px;
+      }
+      100% {
+        margin-bottom: 20px;
+      }
+    }
+  }
+  .flag {
+    position: relative;
+    /*     height: 100% !important;
+    width: 100% !important; */
+  }
+
+  /*   .flag img {
+  width: 1px;
+  height: 100%;
+  display: inline-block;
+  object-fit: none;
+  animation: anim 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes anim {
+  0% {
+  transform: translateY(2%);
+  }
+  100% {
+  transform: translateY(-5%);
+  }
+  } */
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="hero_layout">
+  <div class="desc_img">
+    <div class="hero_desc">
+      <h1>
+        {{ module.title }} <span>{{ module.animate_title }}</span>
+      </h1>
+
+      {{ module.description }}
+
+    </div>
+    {#   {% if module.image_field.src %}
+    {% set flag_src = module.image_field.src %}
+    <div 
+         class="flag desktop_img" 
+         id="brysa-flag" 
+         data-src="{{ flag_src|escape_url }}"
+         style="width: {{ module.image_field.width }}px; height: {{ module.image_field.height }}px;">
+    </div>
+    {% endif %} #}
+    <div class="home-sec">
+      {% if module.image_field.src %}
+      {% set sizeAttrs = 'width="{{ module.image_field.width|escape_attr }}" height="{{ module.image_field.height|escape_attr }}"' %}
+      {% if module.image_field.size_type == 'auto' %}
+      {% set sizeAttrs = 'width="{{ module.image_field.width|escape_attr }}" height="{{ module.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+      {% elif module.image_field.size_type == 'auto_custom_max' %}
+      {% set sizeAttrs = 'width="{{ module.image_field.max_width|escape_attr }}" height="{{ module.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+      {% endif %}
+      {% set loadingAttr = module.image_field.loading != 'disabled' ? 'loading="{{ module.image_field.loading|escape_attr }}"' : '' %}
+      <img class="desktop_img flag" id='brysa-flag' src="{{ module.image_field.src|escape_url }}" alt="{{ module.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+      {% endif %}
+    </div>
+    {% if module.mobile_image.src %}
+    {% set sizeAttrs = 'width="{{ module.mobile_image.width|escape_attr }}" height="{{ module.mobile_image.height|escape_attr }}"' %}
+    {% if module.mobile_image.size_type == 'auto' %}
+    {% set sizeAttrs = 'width="{{ module.mobile_image.width|escape_attr }}" height="{{ module.mobile_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+    {% elif module.mobile_image.size_type == 'auto_custom_max' %}
+    {% set sizeAttrs = 'width="{{ module.mobile_image.max_width|escape_attr }}" height="{{ module.mobile_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+    {% endif %}
+    {% set loadingAttr = module.mobile_image.loading != 'disabled' ? 'loading="{{ module.mobile_image.loading|escape_attr }}"' : '' %}
+    <img class="mobile_img" src="{{ module.mobile_image.src|escape_url }}" alt="{{ module.mobile_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+    {% endif %}
+  </div>
+</div>
+<!-- <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const flag = document.getElementById("brysa-flag");
+    if (!flag) return;
+
+    const flagSrc = flag.getAttribute("data-src");
+    const flagWidth = flag.clientWidth;
+
+    for (let i = 0; i < flagWidth; i++) {
+      const img = document.createElement("img");
+      img.src = flagSrc;
+      img.style.objectPosition = `-${i}px 0`;
+      img.style.animationDelay = `${i * 6}ms`;
+      img.style.WebkitAnimationDelay = `${i * 6}ms`;
+      flag.appendChild(img);
+    }
+  });
+</script> -->

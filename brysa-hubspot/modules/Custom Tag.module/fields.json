@@ -1,0 +1,29 @@
+[ {
+  "id" : "712f2185-0ee6-d3e3-65fa-cf11cb0b7daa",
+  "name" : "tag_group",
+  "label" : "Tag Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 1
+  },
+  "children" : [ {
+    "id" : "c5744c59-7b73-fed5-ba71-e22d88818243",
+    "name" : "custom_tag",
+    "label" : "Custom Tag",
+    "required" : false,
+    "locked" : false,
+    "tag_value" : "SLUG",
+    "type" : "tag",
+    "display_width" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ { } ]
+} ]

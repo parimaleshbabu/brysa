@@ -1,0 +1,237 @@
+{% if module.layout_style == 'card' %}
+{% set list_type = 'post--card' %}
+{% elif module.layout_style == 'list' %}
+{% set list_type = 'post' %}
+{% endif %}
+
+<div class="content-wrapper">
+  <h2 id="article-count"></h2>
+  <section class="blog-listing {{ list_type }} blog-listing--2-col">
+
+    {# Combine tags from all filters #}
+    {% set tags = request.query_dict['content-type'] or "" %} {# Parent #}
+    {% set types = request.query_dict['industry-type'] or "" %} {# child #}
+    {#     {% set tagfilter = request.query_dict['tag-filters'] or "" %} {# grand child #}
+
+    {% set possibilitiesCombin = [] %}
+    {% set tag_list = tags | default('') | split(',') | reject('equalto', '') | list %}
+    {% set type_list = types | default('') | split(',') | reject('equalto', '') | list %}
+
+    {% if tag_list|length > 0 and type_list|length > 0 %}
+    {# Both tags and types exist - combine each tag with each type #}
+    {% for tag in tag_list %}
+    {% for type in type_list %}
+    {% do possibilitiesCombin.append([tag, type]) %}
+    {% endfor %}
+    {% endfor %}
+    {% elif tag_list|length > 0 %}
+    {# Only tags exist - just push tags #}
+    {% for tag in tag_list %}
+    {% do possibilitiesCombin.append([tag]) %}
+    {% endfor %}
+    {% elif type_list|length > 0 %}
+    {# Only types exist - just push types #}
+    {% for type in type_list %}
+    {% do possibilitiesCombin.append([type]) %}
+    {% endfor %}
+    {% else %}
+    {# No tags or types #}
+    {% do possibilitiesCombin.append([]) %}
+    {% endif %}
+
+
+    {% set active_tags = (tags + "," + types + ",")|split(",")|reject('equalto', "") %}
+    {% set sorted_contents = contents|sort(false, false, 'publish_date')|reverse %}
+    {% set has_results = false %}
+    
+    {# Prepare a list to hold matched blogs #}
+    {% set matching_blogs = [] %}
+
+    {% for content in sorted_contents %}
+    {% set topic_slugs = [] %}
+    {% for topic in content.topic_list %}
+    {% do topic_slugs.append(topic.slug) %}
+    {% endfor %}
+
+    {# Active tags need to match exact in topic_slugs.
+       eg:
+          active_tags = ['a','b]
+          topics_slugs = ['a','b','c']
+
+    #}
+
+    {% set ns = namespace(stop_loop=false, isExactMatch=false) %}
+
+    {% for possibleCombin in possibilitiesCombin %}
+    {% if ns.stop_loop == false %}
+    {% if topic_slugs|intersect(possibleCombin)|length == possibleCombin|length %}
+    {% set ns.isExactMatch = true %}
+    {% set ns.stop_loop = true %}
+    {% endif %}
+    {% endif %}
+    {% endfor %}
+
+    {# Only push if there's a match #}
+    {% if active_tags|length == 0 or ns.isExactMatch == true %}
+    {% do matching_blogs.append(content) %}
+    {% endif %}
+    {% endfor %}
+
+    {# Now render only the matched blogs #}
+    {% if matching_blogs|length > 0 %}
+    {% set has_results = true %}
+    {% for content in matching_blogs %}
+    <article class="blog-listing__post" data-index="{{ loop.index0 }}">
+      {% if content.featured_image and module.featured_image %}
+      <a href="{{ content.absolute_url }}">
+        <div class="blog-index__post-image-wrapper">
+          <img class="blog-listing__post-image blog-post-listing__post-image--card"
+               src="{{ content.featured_image }}"
+               loading="lazy"
+               alt="{{ content.featured_image_alt_text }}">
+        </div>
+      </a>
+      {% endif %}
+      {#<div class="recent_blog_tag post_tag">
+        {% for topic in content.topic_list %}
+        <a class="blog-listing__post-recenttag" href="?tags={{ topic.slug }}">{{ topic.name }}</a>
+        {% if not loop.last %}<div class="hr_line"></div>{% endif %}
+        {% endfor %}
+      </div>#}
+      {% set selected_tags = (tags + "," + types + ",")|split(",") %}
+
+
+      <div class="recent_blog_tag post_tag">
+        {% if selected_tags|length > 0 %}
+        {% set selected_topic_list = [] %}
+        {% for topic in content.topic_list %}
+        {% if topic.slug in selected_tags %}
+        {% do selected_topic_list.append(topic) %}
+        {% endif %}
+        {% endfor %}
+        {% if selected_topic_list|length > 0 %}
+        {% for topic in selected_topic_list %}
+        <a class="blog-listing__post-recenttag" href="?tags={{ topic.slug }}">
+          {{ topic.name }}
+        </a>
+        {% if selected_topic_list|length > 1 and not loop.last %}
+        <div class="hr_line"></div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+        {% else %}
+        {% for topic in content.topic_list %}
+        <a class="blog-listing__post-recenttag {% if loop.index > 2 %}hidden-tag{% endif %}" href="?tags={{ topic.slug }}">
+          {{ topic.name }}
+        </a>
+        {% if not loop.last %}
+        <div class="hr_line"></div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+      </div>
+
+
+      {% if blog.listing_page_id and module.description or content_group.show_summary_in_listing %}
+      {% set post_summary = content.post_list_content|striptags|truncate(80, '...') %}
+      {% if post_summary|length < 10 %}
+      {% set post_summary = "Read more about this topic..." %}
+      {% endif %}
+      <a href="{{ content.absolute_url }}" style="text-decoration: none;">
+        <div class="blog-listing__post-summary">
+          <p>{{ content.name|truncate(80, '...')|sanitize_html }}</p>
+        </div>
+      </a>
+      {% endif %}
+
+      {% if blog.listing_page_id and module.description or content_group.show_summary_in_listing %}
+      <a href="{{ content.absolute_url }}" style="text-decoration: none;">
+        <div class="blog-listing__post-summary hidden_tag">
+          {{ content.post_list_content|truncatehtml(80, '...')  }}
+        </div>
+      </a>
+      {% endif %}
+
+    </article>
+    {% endfor %}
+    {% endif %}
+
+    {# No Results Message #}
+    {% if active_tags|length > 0 and matching_blogs|length == 0 %}
+    <div class="no-results-message">
+      <h3>No posts found for the selected filters.</h3>
+    </div>
+    {% endif %}
+  </section>
+
+
+
+  {# Load More Button #}
+
+  <div class="load-more-wrapper" style="text-align:center">
+    <button id="load-more-btn" class="button" aria-label="Load more blog posts">
+      {{ module.button_title }}
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#000" stroke-width="2.655"/>
+        <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#000" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.19019 15.5614H20.1882" stroke="#000" stroke-width="2.655" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const posts = Array.from(document.querySelectorAll('.blog-listing__post'));
+    const loadMoreBtn = document.getElementById('load-more-btn');
+    const articleCount = document.getElementById('article-count');
+    const showCount = 6;
+    let currentIndex = 0;
+
+    // Set article count
+    if (articleCount && posts.length) {
+      articleCount.textContent = `"${posts.length}" Articles found`;
+    }
+
+    function showNextPosts() {
+      for (let i = currentIndex; i < currentIndex + showCount && i < posts.length; i++) {
+        posts[i].style.display = 'block';
+      }
+      currentIndex += showCount;
+
+      if (currentIndex >= posts.length) {
+        loadMoreBtn.style.display = 'none';
+      }
+    }
+
+    // Initially show first set
+    posts.forEach(post => post.style.display = 'none'); // Hide all
+    showNextPosts(); // Show first 6
+
+    loadMoreBtn.addEventListener('click', showNextPosts);
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".recent_blog_tag.post_tag").forEach(container => {
+    const tags = container.querySelectorAll(".blog-listing__post-recenttag");
+    let visibleCount = 0;
+
+    tags.forEach((tag, index) => {
+      if (visibleCount < 2) {
+        visibleCount++;
+      } else {
+        tag.style.display = "none";
+
+        const nextElem = tag.nextElementSibling;
+        if (nextElem && nextElem.classList.contains("hr_line")) {
+          nextElem.style.display = "none";
+        }
+      }
+    });
+  });
+});
+
+</script>
+
+
+

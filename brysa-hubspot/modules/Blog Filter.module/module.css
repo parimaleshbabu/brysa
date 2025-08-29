@@ -1,0 +1,236 @@
+.selectedOption,.TypeselectedOption{ 
+  color: #707176;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  display: block;
+  max-width: 200px;
+  overflow: hidden; 
+  flex-wrap: nowrap; 
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dropdown-toggle img{
+  rotate:180deg;
+}
+.filter-type,.second-drop {
+  display: flex;
+  border: 1px solid #DDDDDD;
+  border-radius: 4px;
+  padding: 10px 10px;
+  max-width: 200px;
+  width: 200px;
+}
+
+.dropbtn {
+  padding: 10px 0px;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+  line-height: 100%;
+  font-weight: 400;
+  color: #083562;
+  letter-spacing: -0.5px;
+  display: flex;
+  gap: 16px;
+  padding: 15px 10px;
+  white-space: nowrap;
+  align-items: center;
+
+}
+
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  /*   min-width: 160px; */
+  overflow: auto;
+  z-index: 1;
+  font-size: 22px;
+  width: 100%;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 0px;
+  text-decoration: none;
+  display: block;
+  font-size:18px;
+}
+
+
+.show {display: block;}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #fff;
+  z-index: 999;
+
+}
+.seconddrop {
+  height: max-content !important;
+}
+.dropdown-content.show {
+  display: flex;
+  flex-direction: column;
+  /*   min-width: 220px; */
+  width: 250px;
+  padding-top:20px;
+  max-height: 250px;
+  overflow: auto;
+  height: max-content;
+}
+.seconddrop.show{
+  width: 180px !important;
+}
+.type-in {
+  margin: 0;
+  font-size: 20px;
+  color: #2C2E35;
+  padding-bottom: 8px;
+}
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  /*   padding-bottom:20px; */
+}
+.second-drop {
+  flex-direction: row;
+  align-items: center;
+  display: flex;
+}
+.dropgrp{
+  display:flex;
+  gap: 24px;
+  align-items: end;
+}
+#reset-filters,#apply-filters{
+  background: transparent;
+  color: #000;
+  padding: 12px 20px;
+  font-size: 21px;
+  line-height: 30px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid #000000;
+  position: relative;
+  /*   z-index: 9999; */
+}
+.blog_title{
+  font-size: 62px;
+  line-height:100%;
+  font-weight:300;
+  letter-spacing:-0.5px;
+  color:#2C2E35;
+  width: 613px;
+  margin: 0;
+  padding-bottom: 50px;
+}
+.dropbtn:hover{
+  background-color:#FEE9C2;
+  padding: 15px 10px;
+}
+
+@media screen and (max-width: 600px) {
+  #apply-filters,#reset-filters {
+    font-size: 16px;
+    padding: 8px 10px;
+    z-index: 0;
+  }
+  .dropgrp {
+    display: flex;
+    gap: 10px;
+    align-items: start;
+    flex-direction: column;
+  }
+  .filterdrop {
+    padding: 5px 0px;
+  }
+  .blog_title {
+    width:100%;
+    font-size: 40px;
+    line-height: 46px;
+    padding-bottom: 30px;
+  }
+  .dropdown-content.show {
+    height: 165px !important;
+    max-height: 200px;
+    width: 200px !important; 
+  }
+  .dropbtn {
+    font-size: 16px;
+    padding: 10px 10px;
+  }
+  .type-in,.TypeselectedOption, .selectedOption {
+    font-size: 16px;
+  }
+  .filter-type, .second-drop {
+    padding: 5px 10px;
+  }
+}
+.icon {
+  transition: background-color 0.3s ease, visibility 0.2s ease;
+}
+
+/* Hidden by default */
+.icon {
+  visibility: visible;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: transparent;
+  border: 2px solid #839AB1;
+  border-radius: 2px;
+}
+
+/* Show icon when active */
+.dropbtn.active .icon {
+  visibility: visible;
+  border:none;
+  border-radius:2px;
+  background-color: #FE5A01;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dropbtn .icon img{
+  visibility: hidden;
+}
+.dropbtn.active .icon img{
+  position: absolute;
+  width: 12px;
+  height: 9px;
+  visibility: visible;
+}
+/* Default (no selection) */
+.dropdown-toggle.selected-options span {
+  color: #707176;
+}
+.dropdown-toggle.selected-options img {
+  filter: none;
+  margin-left: auto;
+}
+
+/* When selection is active */
+.dropdown-toggle.selected-options.has-selection span {
+  color: #FE5A01; /* Your custom orange color */
+}
+.dropdown-toggle.selected-options.has-selection img {
+  /* Tint the arrow icon orange using filter */
+  filter: brightness(0) saturate(100%) invert(41%) sepia(86%) saturate(1739%) hue-rotate(2deg) brightness(104%) contrast(104%);
+}
+.hidden {
+  display: none;
+}

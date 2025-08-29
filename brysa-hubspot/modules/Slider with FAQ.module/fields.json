@@ -1,0 +1,178 @@
+[ {
+  "id" : "8612f2d1-0b1a-cb3e-c0b7-cfec1d54ce3b",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : { }
+}, {
+  "id" : "386c78e2-3d5d-0f3f-2ecc-8c31fb1afd95",
+  "name" : "slider_group",
+  "label" : "Slider Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "0caa8988-2cf6-6056-8a71-c77bdc0acf3d",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "6fd41ccf-ab03-f8d1-6a9d-81385d55d823",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "THE BRYSA EFFECT™"
+  }, {
+    "id" : "94d38bfa-977c-7d39-0d88-ae97564b047a",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "“The team helped me tackle my operational challenges and reduce costs by X%”"
+  }, {
+    "id" : "517f46a5-fb03-2e57-28e7-f1f4d90b70ec",
+    "name" : "designation",
+    "label" : "Profile",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Name Surname, Job Title, Business Name"
+  }, {
+    "id" : "45912d79-38fd-7487-b7b4-464db4b55a99",
+    "name" : "description_text_limit",
+    "label" : "Description Text Limit",
+    "required" : false,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "display_width" : null,
+    "default" : 80
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name",
+    "description_text_limit" : 80
+  }, {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name",
+    "description_text_limit" : 80
+  }, {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name",
+    "description_text_limit" : 80
+  }, {
+    "title" : "THE BRYSA EFFECT™",
+    "description" : "“The team helped me tackle my operational challenges and reduce costs by X%”",
+    "designation" : "Name Surname, Job Title, Business Name",
+    "description_text_limit" : 80
+  } ]
+}, {
+  "id" : "9aeb89b7-41de-f7fd-8cf7-e1321cb16cec",
+  "name" : "accordion",
+  "label" : "Accordion",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "ee3a68c9-d29a-2011-2f6d-f3c98679e4fa",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "ee3a68c9-d29a-2011-2f6d-f3c98679e4fa",
+    "name" : "accordion_title",
+    "label" : "Accordion Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "What is accounting seed?"
+  }, {
+    "id" : "d0f12062-5d46-2465-eea9-9828313d1dc5",
+    "name" : "accordion_content",
+    "label" : "Accordion Content",
+    "required" : false,
+    "locked" : false,
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "It is a cloud-based accounting platform designed to streamline financial management directly within the Salesforce environment."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "accordion_title" : "What is accounting seed?",
+    "accordion_content" : "It is a cloud-based accounting platform designed to streamline financial management directly within the Salesforce environment."
+  }, {
+    "accordion_title" : "What is accounting seed?",
+    "accordion_content" : "It is a cloud-based accounting platform designed to streamline financial management directly within the Salesforce environment."
+  }, {
+    "accordion_title" : "What is accounting seed?",
+    "accordion_content" : "It is a cloud-based accounting platform designed to streamline financial management directly within the Salesforce environment."
+  }, {
+    "accordion_title" : "What is accounting seed?",
+    "accordion_content" : "It is a cloud-based accounting platform designed to streamline financial management directly within the Salesforce environment."
+  } ]
+}, {
+  "id" : "4ccd89d9-ba45-264a-f95f-6b1c0abbc364",
+  "name" : "arrow",
+  "label" : "Arrow",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Accordion_arrow.svg",
+    "alt" : "Accordion_arrow",
+    "loading" : "lazy",
+    "width" : 28,
+    "height" : 28,
+    "max_width" : 28,
+    "max_height" : 28
+  }
+}, {
+  "id" : "47d1f907-9fde-5f0a-b09f-5bb785ab35a4",
+  "name" : "autoplay_speed",
+  "label" : "Autoplay Speed",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "step" : 1,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 6000
+} ]

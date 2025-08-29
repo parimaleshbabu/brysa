@@ -1,0 +1,149 @@
+[ {
+  "id" : "layout_style",
+  "name" : "layout_style",
+  "label" : "Layout style",
+  "required" : true,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "list", "List" ], [ "card", "Card" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "list"
+}, {
+  "id" : "post_title",
+  "name" : "post_title",
+  "label" : "Post title",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "description",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "author",
+  "name" : "author",
+  "label" : "Author",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "publish_date",
+  "name" : "publish_date",
+  "label" : "Publish date",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "featured_image",
+  "name" : "featured_image",
+  "label" : "Featured image",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "tags",
+  "name" : "tags",
+  "label" : "Tags",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "read_more",
+  "name" : "read_more",
+  "label" : "Read more",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "read_more_text",
+  "name" : "read_more_text",
+  "label" : "Read more text",
+  "required" : true,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : "read_more",
+    "controlling_field_path" : null,
+    "controlling_value_regex" : "true",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Read More"
+}, {
+  "id" : "blog_tag_listing",
+  "name" : "blog_tag_listing",
+  "label" : "Blog tag listing",
+  "help_text" : "These fields allow you to change the labels on your tag listing pages.",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "blog_tag_listing.subheading",
+    "name" : "subheading",
+    "label" : "Subheading",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Posts about"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "subheading" : "Posts about"
+  }
+}, {
+  "id" : "0338d315-ece3-4e44-d110-0b0b5f2a7832",
+  "name" : "button_title",
+  "label" : "Button Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Load More"
+}, {
+  "id" : "57b1e31c-9b21-b796-4ee3-7b17c463bd43",
+  "name" : "boolean_field",
+  "label" : "Custom Tag Enable Disable",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+} ]

@@ -1,0 +1,359 @@
+[ {
+  "id" : "d5c9947f-c91a-2374-0437-e5f017274cc4",
+  "name" : "case_study_sticky_enable_disable",
+  "label" : "Case Study Sticky Enable/Disable",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "3f83c11b-8479-e448-a624-39266d1b52fc",
+  "name" : "slider_title",
+  "label" : "Slider Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We live by these values"
+}, {
+  "id" : "087d0be1-903b-4ef2-2773-8eb5176ee2e5",
+  "name" : "left_image",
+  "label" : "Left Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/package_love.png",
+    "alt" : "package_love",
+    "loading" : "lazy",
+    "width" : 622,
+    "height" : 622,
+    "max_width" : 622,
+    "max_height" : 622
+  }
+}, {
+  "id" : "3fcb8a81-1cce-54d5-1f67-4a35e7e3d030",
+  "name" : "card_group",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 3,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "e2bb264a-fee8-721d-2974-79d7b91b4294",
+    "name" : "image_field",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    }
+  }, {
+    "id" : "6b937ad1-c4ff-086a-f8bc-e73594a8029f",
+    "name" : "title_text",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Empowering our team"
+  }, {
+    "id" : "087bb492-a312-915a-aefb-63e9531ca7bb",
+    "name" : "subtitle_text",
+    "label" : "Subtitle",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level."
+  }, {
+    "id" : "ed7b247c-c6b1-dcfa-c8e4-8a0e6cd15cce",
+    "name" : "rich_text_enable_disable",
+    "label" : "Rich Text Enable/Disable",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "045be13f-b075-748c-181c-2d907f004f28",
+    "name" : "sub_rich_text",
+    "label" : "Sub Rich text",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "display_width" : null,
+    "default" : "<ul style=\"font-size: 18px; color: #2c2e35; line-height: 100%; margin: 0;\">\n<li>Kick-off call, gather requirements<br><br></li>\n<li>Installation of Accounting Seed managed package(s)<br><br></li>\n<li>Make page layout changes<br><br></li>\n<li>Assign Permission Sets to named users</li>\n</ul>"
+  }, {
+    "id" : "4a7f4ded-a5de-5fbb-7f54-44a2539891e6",
+    "name" : "background_color",
+    "label" : "Card Background Color",
+    "required" : false,
+    "locked" : false,
+    "show_opacity" : true,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "5c156fe1-ad7d-f90b-b828-a58d3b7403b9",
+    "name" : "card_button_enable_disable_button_copy",
+    "label" : "Card Button Enable/Disable Button copy",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "e73c2ef1-9ff4-2fbb-c7f8-e13bff286a99",
+    "name" : "card_button_",
+    "label" : "Card Button ",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "578ecf0c-3c44-b734-d05e-b50b42b0037a",
+      "name" : "title",
+      "label" : "Title",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "type" : "text",
+      "display_width" : null,
+      "default" : "See our impact"
+    }, {
+      "id" : "24ad7cb3-11eb-e1e5-5775-3bc1993a108b",
+      "name" : "link_field",
+      "label" : "Link",
+      "required" : false,
+      "locked" : false,
+      "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+      "show_advanced_rel_options" : false,
+      "type" : "link",
+      "display_width" : null,
+      "default" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "type" : "group",
+    "display_width" : null,
+    "default" : {
+      "title" : "See our impact",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title_text" : "Empowering our team",
+    "subtitle_text" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "rich_text_enable_disable" : false,
+    "sub_rich_text" : "<ul style=\"font-size: 18px; color: #2c2e35; line-height: 100%; margin: 0;\">\n<li>Kick-off call, gather requirements<br><br></li>\n<li>Installation of Accounting Seed managed package(s)<br><br></li>\n<li>Make page layout changes<br><br></li>\n<li>Assign Permission Sets to named users</li>\n</ul>",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "card_button_enable_disable_button_copy" : false,
+    "card_button_" : {
+      "title" : "See our impact",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "card_button_enable_disable_button_copy" : false
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title_text" : "Empowering our team",
+    "subtitle_text" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "rich_text_enable_disable" : false,
+    "sub_rich_text" : "<ul style=\"font-size: 18px; color: #2c2e35; line-height: 100%; margin: 0;\">\n<li>Kick-off call, gather requirements<br><br></li>\n<li>Installation of Accounting Seed managed package(s)<br><br></li>\n<li>Make page layout changes<br><br></li>\n<li>Assign Permission Sets to named users</li>\n</ul>",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "card_button_enable_disable_button_copy" : false,
+    "card_button_" : {
+      "title" : "See our impact",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "card_button_enable_disable_button_copy" : false
+    }
+  }, {
+    "image_field" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Empowering-team.svg",
+      "alt" : "Empowering-team",
+      "loading" : "lazy",
+      "width" : 106,
+      "height" : 106,
+      "max_width" : 106,
+      "max_height" : 106
+    },
+    "title_text" : "Empowering our team",
+    "subtitle_text" : "We support full project ownership and personal growth through dedicated development and communication sessions, creating leaders at every level.",
+    "rich_text_enable_disable" : false,
+    "sub_rich_text" : "<ul style=\"font-size: 18px; color: #2c2e35; line-height: 100%; margin: 0;\">\n<li>Kick-off call, gather requirements<br><br></li>\n<li>Installation of Accounting Seed managed package(s)<br><br></li>\n<li>Make page layout changes<br><br></li>\n<li>Assign Permission Sets to named users</li>\n</ul>",
+    "background_color" : {
+      "color" : "#44C8F5",
+      "opacity" : 100
+    },
+    "card_button_enable_disable_button_copy" : false,
+    "card_button_" : {
+      "title" : "See our impact",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : ""
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      },
+      "card_button_enable_disable_button_copy" : false
+    }
+  } ]
+}, {
+  "id" : "e8b41915-0ee1-fed8-ec1f-866e66cbb1f4",
+  "name" : "button",
+  "label" : "Button",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "3aa78267-c748-8143-7314-927679daa8e8",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "See our impact"
+  }, {
+    "id" : "9cce8af6-97eb-6e95-31d9-91f9c94f2c6e",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "title" : "See our impact",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }
+}, {
+  "id" : "140c3fc4-36c5-737c-fdd2-79ad960ea811",
+  "name" : "enable_disable_button",
+  "label" : "Enable/Disable Button",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+} ]

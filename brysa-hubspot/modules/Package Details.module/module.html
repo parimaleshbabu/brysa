@@ -1,0 +1,206 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .package_lay{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    border-top: 0.5px solid #839AB1;
+    border-bottom: 0.5px solid #839AB1;
+    /* margin-top: 60px; */
+    padding-top: 60px;
+    padding-bottom: 72px;
+  }
+  .contact_details h3{
+    font-size:45px;
+    line-height:45px;
+    font-weight:300;
+    color:#000;
+    margin:0;
+    width:360px;
+
+  }
+  .contact_details p{
+    font-size:22px;
+    line-height:28px;
+    font-weight:400;
+    color:#2C2E35;
+    margin:0;
+    padding-top:45px;
+    width:560px;
+
+  }
+  .contact_btn{
+    display:flex;
+    gap:40px;
+    padding-top: 42px;
+
+  }
+  .contact_btn a{
+    background-color: #000;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:22px;
+    width: max-content;
+    border: 2px solid transparent;
+    transition:.7s;
+    font-weight:600;
+    align-items:center;
+     transition:.7s;
+  }
+  .contact_btn a:hover{
+    background-color: white;
+    color: #000;
+/*     text-decoration: underline; */
+    border: 2px solid #000;
+  }
+  .contact_btn a:active,.contact_btn a:focus{
+    background: #FCA80A;
+    color: #000;
+    border:2px solid #FCA80A;
+    text-decoration: none;
+  }
+   .contact_btn a svg{
+   width:16px;
+  height:16px;
+/*   position: absolute;
+  right: 15px;
+  top: 15px; */
+  }
+  .contact_btn a:hover svg path{
+    stroke:#000;
+  }
+  .contact_btn a:active svg path,.contact_btn a:focus svg path{
+    stroke:#fff;
+  }
+  .contact_details{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+   .contact_btn a:hover:after {
+    width: 100%;
+
+  }
+/*   .contact_btn a:after{
+    content: "";
+    display:block;
+    margin: 0 auto;
+    width: 0;
+    height: 2px;
+    background-color: #000;
+    -webkit-transition: width 0.3s ease-in-out, center 0.3s ease-in-out;
+    transition: width 0.3s ease-in-out, center 0.3s ease-in-out; 
+  } */
+/*   .contact_btn a {
+    display: inline-block;
+    position: relative; 
+  } */
+  @media only screen and (max-width:1024px) {
+     .package_lay {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .contact_details p{
+      width:100%;
+    }
+    .contact_details h3{
+      width:100%;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+     .package_lay {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .contact_details p{
+      width:100%;
+    }
+    .contact_details h3{
+      width:100%;
+    }
+  }
+  @media only screen and (max-width: 480px) {
+    .package_lay {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap:35px;
+      padding:40px 0px;
+    }
+    .contact_details p {
+      width:100%;
+      font-size:16px;
+      line-height:20px;
+      padding-top:20px;
+    }
+    .contact_details h3{
+      font-size:20px;
+      line-height:20px;
+    }
+    .contact_btn a {
+      font-size:16px;
+      padding: 9px 16px;
+      gap:9px;
+    }
+    .contact_btn {
+      display: flex;
+      padding-top: 12px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact_btn a svg{
+      top:10px;
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <div class="package_lay">
+    {% for item in module.package %}
+    <div class="contact_details">
+
+
+      <h3>
+        {{ item.title }}
+      </h3>
+
+      <p>
+        {{ item.content }}
+      </p>
+      <div class="contact_btn">
+        {% for item2 in item.button %}
+        {% set href = item2.link_field.url.href %}
+        {% if item2.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% endif %}
+        <a
+           {% if item2.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+           href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if item2.link_field.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if item2.link_field.rel %}
+           rel="{{ item2.link_field.rel|escape_attr }}"
+           {% endif %}
+           >{{ item2.title }}<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#fff" stroke-width="2.655"/>
+            <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#fff" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.19019 15.5614H20.1882" stroke="#fff" stroke-width="2.655" stroke-linecap="round"/>
+            </svg>
+        </a>
+
+        {% endfor %}
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+</div>

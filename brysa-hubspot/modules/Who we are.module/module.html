@@ -1,0 +1,514 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .who_sec h3{
+    {{ module.style.font_field.css }}
+    font-weight:400;
+    margin:0;
+    line-height:140%;
+    padding-bottom: 5px;
+  }
+  .who_sec h5{
+    font-size:62px;
+    color:#2C2E35;
+    font-weight:300;
+    margin:0;
+    line-height: 100%;
+    width:500px;
+  }
+  .who_sec h5 span{
+    color:#FF5A00;
+    font-weight:400;
+  }
+  .who_sec p{
+    font-size:22px;
+    color:#2C2E35;
+    font-weight:400;
+    margin:0;
+    width: {{ module.style.description_width ~ "px" }};
+    line-height: 136%;
+  }
+
+  .who_layout{
+    display:flex;
+    gap:{{ module.style.gap ~ "px" }};
+  }
+  .who_img_sec {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .hs-gallery {
+    display:flex;
+    gap:15px;
+  }
+  .hs-gallery-item {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+  }
+  .img{
+    width:197.68px;
+    height:203px;
+    object-fit:cover;
+    border-radius: {{ module.style.image_radius }}px;
+  }
+  /*   .img:hover,.img1:hover{
+  transform:scale(1.02);
+  } */
+  .img, .img1 {
+    display: block;
+    transition: transform 0.3s ease;
+    transform: translateZ(0);
+    image-rendering: auto;
+    border-radius: {{ module.style.image_radius }}px;
+  }
+
+  .img:hover, .img1:hover {
+    transform: scale(1.03);
+  }
+
+  .img1{
+    width:197.68px;
+    height:421px;
+    object-fit:cover;
+    transition:.5s
+  }
+  .who_sec{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width:100%;
+  }
+
+  .who_sec a{
+    background: #000;
+    color: #fff;
+    font-size: 22px;
+    padding: 10px 20px;
+    text-decoration: none;
+    width: max-content;
+    display: flex;
+    gap: 10px;
+    border-radius:4px;
+    border: 2px solid transparent;
+    transition:.7s;
+    font-weight:600;
+    align-items: center;
+  }
+
+  .who_sec a:hover{
+    background-color: white;
+    color: #000;
+    /*   text-decoration: underline; */
+    border: 2px solid #000;
+
+  }
+
+  .who_sec a:active,.who_sec a:focus{
+    background: #FCA80A;
+    color: #000;
+    border:none;
+    text-decoration: none;
+  }
+  .who_sec a:hover svg path{
+    stroke:#000;
+  }
+  .who_sec a:active svg path,.who_sec a:focus svg path{
+    stroke:#fff;
+  }
+  .who_sec a svg{
+    width:16px;
+    height:16px;
+    position: relative;
+    top: 2px; 
+  }
+  .desc_btn{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+  }
+  .desc_btn_mob{
+    display:none;
+  }
+  .mobile_bor{
+    display:block;
+    border-bottom:1px solid #839AB1;
+    {{ module.style.border_spacing.css }}
+  }
+  .desc_btn a:hover:after {
+    width: 100%;
+
+  }
+  .desc_btn a:after{
+    /*     content: "";
+    display:block;
+    margin: 0 auto;
+    width: 0;
+    height: 2px;
+    background-color: #000;
+    -webkit-transition: width 0.3s ease-in-out, center 0.3s ease-in-out; 
+    transition: width 0.3s ease-in-out, center 0.3s ease-in-out;  */
+  }
+  /*   .desc_btn a {
+  display: inline-block;
+  position: relative; 
+  } */
+
+  @media only screen and (min-width: 1025px) and (max-width: 1299px) {
+    .who_layout {
+      gap: 40px;
+    }
+  }
+  @media only screen and (min-width: 1025px) and (max-width: 1200px) {
+    .who_layout {
+      flex-direction: column;
+    }
+    .who_sec h5 {
+      width: auto;
+    }
+    .who_sec p {
+      width: 100%;
+    }
+    .img{
+      width: auto;
+      height:auto;
+    }
+    .img1{
+      width: auto;
+      height: auto;
+    }
+    .hs-gallery  {
+      gap:15px;
+    }
+    .hs-gallery-item {
+      height: 100%;
+      width: 100%;
+    }
+    /*     .img{
+    width:185px;
+
+  }
+    .img1{
+    width:185px;
+
+  } */
+  }
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .who_layout{
+      flex-direction:column;
+      gap:50px;
+    }
+    .who_sec h5{
+      width:100%;
+    }
+    .who_sec p{
+      width:100%;
+    }
+    .img1,.img{
+      width:100%;
+      height:auto;
+    }
+    .hs-gallery{
+      width:100%;
+      gap: 15px;
+    }
+    .hs-gallery-item {
+      gap:20px;
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  @media only screen and (max-width: 768px) {
+    .who_layout{
+      flex-direction:column;
+      gap:50px;
+    }
+    .hs-gallery{
+      width:100%;
+      gap:15px;
+    }
+    .img1,.img{
+      width:100%;
+      height:100%;
+    }
+    .who_sec h5{
+      width:100%;
+      padding-bottom: 20px;
+    }
+    .who_sec h3{
+      padding-bottom: 20px;
+    }
+    .who_sec p{
+      width:100%;
+    }
+    .hs-gallery-item {
+      gap:15px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+
+    .who_sec h5{
+      width:100%;
+      font-size: 30px;
+      padding-bottom: 30px;
+    }
+    .who_sec p{
+      width:100%;
+    }
+    .desc_btn_mob{
+      display:block !important;
+    }
+    .desc_btn{
+      display:none;
+    }
+    .who_layout{
+      flex-direction:column;
+      gap:0px;
+    }
+    .desc_btn_mob a{
+      background: #000;
+      border-radius: 4px;
+      color: #fff;
+      display: flex;
+      font-size:16px;
+      gap: 9px;
+      padding: 11px 16px;
+      text-decoration: none;
+      width: max-content;
+      white-space: nowrap;
+      justify-content: center;
+    }
+    .who_layout {
+      display: flex;
+
+    }
+
+    .img, .img1 {
+      object-fit: cover;
+      width: 100%;
+      height:100%;
+    }
+    .desc_btn_mob p{
+      font-size:16px;
+      color:#2C2E35;
+      font-weight:400;
+      margin:0;
+      padding:25px 0px;
+    }
+    .mobile_bor{
+      display:block;
+      border-bottom:1px solid #839AB1;
+      padding-top:40px;
+    }
+    .who_sec h3 {
+      color: #000;
+      font-size: 16px;
+      padding-bottom:14px;
+      line-height: 20px;
+    }
+    .hs-gallery {
+      gap:5px;
+    }
+    .hs-gallery-item {
+      gap:5px;
+    }
+
+  }
+
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  {#<div class="content content-left animate fade-left">#}
+  <div class="who_layout">
+
+    <div class="who_sec">
+      <div>
+        <h3>
+          {{ module.pre_title }}
+        </h3>
+        {% if module.enable_disable_title %}
+        <h5>
+          {{ module.title.title }} <span>{{ module.title.sub_title }}</span>
+        </h5>
+        {% endif %}
+
+      </div>
+      <div class="desc_btn">
+        <p>
+          {{ module.description }}
+        </p>
+        {% if module.enable_disable_button %}
+        {% set href = module.button.link_field.url.href %}
+        {% if module.button.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% endif %}
+        <a
+           {% if module.button.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+           href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if module.button.link_field.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if module.button.link_field.rel %}
+           rel="{{ module.button.link_field.rel|escape_attr }}"
+           {% endif %}
+           >
+          {{ module.button.title }}<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#fff" stroke-width="2.655"/>
+          <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#fff" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.19019 15.5614H20.1882" stroke="#fff" stroke-width="2.655" stroke-linecap="round"/>
+          </svg>
+        </a>
+        {% endif %}
+      </div>
+
+    </div>
+    <div class="hs-gallery">
+      <div class="hs-gallery-item div1">
+        {% if module.images.image_field.src %}
+        {% set sizeAttrs = 'width="{{ module.images.image_field.width|escape_attr }}" height="{{ module.images.image_field.height|escape_attr }}"' %}
+        {% if module.images.image_field.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.images.image_field.width|escape_attr }}" height="{{ module.images.image_field.height|escape_attr }}"' %}
+        {% elif module.images.image_field.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.images.image_field.max_width|escape_attr }}" height="{{ module.images.image_field.max_height|escape_attr }}"' %}
+        {% endif %}
+        {% set loadingAttr = module.images.image_field.loading != 'disabled' ? 'loading="{{ module.images.image_field.loading|escape_attr }}"' : '' %}
+        <img class="img1" src="{{ module.images.image_field.src|escape_url }}" alt="{{ module.images.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+        {% if module.images.second_image.src %}
+        {% set sizeAttrs = 'width="{{ module.images.second_image.width|escape_attr }}" height="{{ module.images.second_image.height|escape_attr }}"' %}
+        {% if module.images.second_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.images.second_image.width|escape_attr }}" height="{{ module.images.second_image.height|escape_attr }}"' %}
+        {% elif module.images.second_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.images.second_image.max_width|escape_attr }}" height="{{ module.images.second_image.max_height|escape_attr }}"' %}
+        {% endif %}
+        {% set loadingAttr = module.images.second_image.loading != 'disabled' ? 'loading="{{ module.images.second_image.loading|escape_attr }}"' : '' %}
+        <img class="img" src="{{ module.images.second_image.src|escape_url }}" alt="{{ module.images.second_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </div>
+
+
+      <div class="hs-gallery-item div2">
+        {% if module.images.third_image.src %}
+        {% set sizeAttrs = 'width="{{ module.images.third_image.width|escape_attr }}" height="{{ module.images.third_image.height|escape_attr }}"' %}
+        {% if module.images.third_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.images.third_image.width|escape_attr }}" height="{{ module.images.third_image.height|escape_attr }}"' %}
+        {% elif module.images.third_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.images.third_image.max_width|escape_attr }}" height="{{ module.images.third_image.max_height|escape_attr }}"' %}
+        {% endif %}
+        {% set loadingAttr = module.images.third_image.loading != 'disabled' ? 'loading="{{ module.images.third_image.loading|escape_attr }}"' : '' %}
+        <img class="img" src="{{ module.images.third_image.src|escape_url }}" alt="{{ module.images.third_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+        {% if module.images.fourth_image.src %}
+        {% set sizeAttrs = 'width="{{ module.images.fourth_image.width|escape_attr }}" height="{{ module.images.fourth_image.height|escape_attr }}"' %}
+        {% if module.images.fourth_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.images.fourth_image.width|escape_attr }}" height="{{ module.images.fourth_image.height|escape_attr }}"' %}
+        {% elif module.images.fourth_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.images.fourth_image.max_width|escape_attr }}" height="{{ module.images.fourth_image.max_height|escape_attr }}"' %}
+        {% endif %}
+        {% set loadingAttr = module.images.fourth_image.loading != 'disabled' ? 'loading="{{ module.images.fourth_image.loading|escape_attr }}"' : '' %}
+        <img class="img" src="{{ module.images.fourth_image.src|escape_url }}" alt="{{ module.images.fourth_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+        {% if module.images.fifth_image.src %}
+        {% set sizeAttrs = 'width="{{ module.images.fifth_image.width|escape_attr }}" height="{{ module.images.fifth_image.height|escape_attr }}"' %}
+        {% if module.images.fifth_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.images.fifth_image.width|escape_attr }}" height="{{ module.images.fifth_image.height|escape_attr }}"' %}
+        {% elif module.images.fifth_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.images.fifth_image.max_width|escape_attr }}" height="{{ module.images.fifth_image.max_height|escape_attr }}"' %}
+        {% endif %}
+        {% set loadingAttr = module.images.fifth_image.loading != 'disabled' ? 'loading="{{ module.images.fifth_image.loading|escape_attr }}"' : '' %}
+        <img class="img" src="{{ module.images.fifth_image.src|escape_url }}" alt="{{ module.images.fifth_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </div>
+
+      <div class="hs-gallery-item div3">
+        {% if module.images.sixth_image.src %}
+        {% set sizeAttrs = 'width="{{ module.images.sixth_image.width|escape_attr }}" height="{{ module.images.sixth_image.height|escape_attr }}"' %}
+        {% if module.images.sixth_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.images.sixth_image.width|escape_attr }}" height="{{ module.images.sixth_image.height|escape_attr }}"' %}
+        {% elif module.images.sixth_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.images.sixth_image.max_width|escape_attr }}" height="{{ module.images.sixth_image.max_height|escape_attr }}"' %}
+        {% endif %}
+        {% set loadingAttr = module.images.sixth_image.loading != 'disabled' ? 'loading="{{ module.images.sixth_image.loading|escape_attr }}"' : '' %}
+        <img class="img"  src="{{ module.images.sixth_image.src|escape_url }}" alt="{{ module.images.sixth_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+        {% if module.images.seventh_image.src %}
+        {% set sizeAttrs = 'width="{{ module.images.seventh_image.width|escape_attr }}" height="{{ module.images.seventh_image.height|escape_attr }}"' %}
+        {% if module.images.seventh_image.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ module.images.seventh_image.width|escape_attr }}" height="{{ module.images.seventh_image.height|escape_attr }}"' %}
+        {% elif module.images.seventh_image.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ module.images.seventh_image.max_width|escape_attr }}" height="{{ module.images.seventh_image.max_height|escape_attr }}"' %}
+        {% endif %}
+        {% set loadingAttr = module.images.seventh_image.loading != 'disabled' ? 'loading="{{ module.images.seventh_image.loading|escape_attr }}"' : '' %}
+        <img class="img1" src="{{ module.images.seventh_image.src|escape_url }}" alt="{{ module.images.seventh_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <div class="desc_btn_mob">
+      <p>
+        {{ module.description }}
+      </p>
+      {% set href = module.button.link_field.url.href %}
+      {% if module.button.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+      {% set href = "mailto:" + href %}
+      {% endif %}
+      <a
+         {% if module.button.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+         href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+         {% else %}
+         href="{{ href|escape_url }}"
+         {% endif %}
+         {% if module.button.link_field.open_in_new_tab %}
+         target="_blank"
+         {% endif %}
+         {% if module.button.link_field.rel %}
+         rel="{{ module.button.link_field.rel|escape_attr }}"
+         {% endif %}
+         >
+        {{ module.button.title }}<img src="{{ get_asset_url('/Brysa/images/arrow_icon.svg') }}" alt="arrow">
+      </a>
+
+    </div>
+
+
+
+
+  </div>
+  {% if module.enable_disable_border %}
+  <div class="mobile_bor"></div>
+  {% endif %}
+
+  {#</div>#}
+</div>
+<script id="rendered-js">
+  if ("IntersectionObserver" in window) {
+    // Detect when animation should be triggered
+    const trigger = (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const dataTarget = entry.target;
+          dataTarget.classList.add("visible");
+          observer.unobserve(dataTarget);
+        }
+      });
+    };
+
+    // Configure the observer
+    const options = {
+      root: null,
+      threshold: 0.35 };
+
+
+    // Create the animation observer
+    const myObserver = new IntersectionObserver(trigger, options);
+    const myAnimate = document.querySelectorAll(".animate");
+    myAnimate.forEach(animate => myObserver.observe(animate));
+  }
+  //# sourceURL=pen.js
+</script>

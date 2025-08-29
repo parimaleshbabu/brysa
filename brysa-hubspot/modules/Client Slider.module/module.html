@@ -1,0 +1,244 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .slider .slide-track {
+    gap: {{ module.gap ~ "px" }};
+    -webkit-animation: scroll {{ module.speed ~ "s" }} linear infinite;
+    animation: scroll {{ module.speed ~ "s" }} linear infinite;
+    display: flex;
+    width: calc(500px * 14);
+    align-items: center;
+    animation-play-state: running; /* default running */
+    {{ module.style.border_spacing.css }}
+  }
+  .slider h3 {
+    color: #2C2E35;
+  }
+  /* Pause animation when .paused class added */
+  .slider .slide-track.paused {
+    -webkit-animation-play-state: paused !important;
+    animation-play-state: paused !important;
+  }
+
+  /* Pause on hover */
+  .slide-track:hover {
+    -webkit-animation-play-state: paused;
+    animation-play-state: paused;
+  }
+
+  /* Play button style */
+  .play {
+    cursor: pointer;
+    user-select: none;
+    color: blue;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  .mob_bor {
+    display: block;
+    border-bottom: 0.5px solid #839AB1;
+    margin-top: 36px;
+    max-width: 1300px;
+    margin: auto;
+  }
+  .top_bor{
+    display: block;
+    border-bottom: 0.5px solid #839AB1;
+    margin-bottom: 60px;
+    max-width: 1300px;
+    /*     margin: auto; */
+  }
+
+  .slider h3 {
+    {{ module.style.image_spacing.css }};
+    letter-spacing: -0.16px;
+  }
+  .slidebtn{
+    align-items:center;
+  }
+
+  /* Responsive */
+  @media only screen and (max-width: 1024px) {
+    .slider {
+      width: auto;
+    }
+    .slider h3 {
+      padding: 0px;
+    }
+  }
+
+  @media only screen and (max-width: 768px) {
+    .slider {
+      width: auto;
+    }
+    .slider h3 {
+      padding: 0px;
+    }
+  }
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .content-wrapper {
+      padding: 0 20px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .slider {
+      width: auto;
+    }
+    .slider h3 {
+      font-size: 16px;
+      padding-bottom:0px;
+    }
+    .mob_bor {
+      display: block;
+      border-bottom: 0.5px solid #839AB1;
+    }
+    .slider .slide-track {
+      padding-bottom: 30px;
+    }
+    .slide img {
+      width: 100px;
+      height: 100% !important;
+    }
+    .toggle-play-pause{
+      right:10px;
+    }
+    .slidebtn{
+      align-items:center;
+      padding-bottom: 40px;
+    }
+    .content-wrapper {
+      padding: 0;
+    }
+    .top_bor {
+      margin-bottom: 30px;
+    }
+  }
+
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+<div class="content-wrapper">
+  <div class="slider">
+    {% if module.enable_disable_top_border %}
+    <div class="top_bor"></div>
+    {% endif %}
+    <div class="slidebtn">
+      <h3>{{ module.title }}</h3>
+
+      <!--   <p class="play">play</p> -->
+      <div class="toggle-play-pause" aria-label="Toggle slider play/pause">
+        <img class="play-icon" src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pause_renew.svg" alt="Play" />
+      </div>
+    </div>
+
+
+
+    <div class="slide-track">
+      {% for item in module.slider_group.image_field %}
+      <div class="slide">
+        {% set href = module.slider_group.link_field.url.href %}
+        {% if module.slider_group.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% endif %}
+        <a
+           {% if module.slider_group.link_field.url.type is equalto "CALL_TO_ACTION" %}
+           href="{{ href }}"
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if module.slider_group.link_field.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if module.slider_group.link_field.rel %}
+           rel="{{ module.slider_group.link_field.rel|escape_attr }}"
+           {% endif %}
+           >
+          {% if item.src %}
+          {% set sizeAttrs = 'width="{{ item.width|escape_attr }}" height="{{ item.height|escape_attr }}"' %}
+          {% if item.size_type == 'auto' %}
+          {% set sizeAttrs = 'width="{{ item.width|escape_attr }}" height="{{ item.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% elif item.size_type == 'auto_custom_max' %}
+          {% set sizeAttrs = 'width="{{ item.max_width|escape_attr }}" height="{{ item.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% endif %}
+          {% set loadingAttr = item.loading != 'disabled' ? 'loading="{{ item.loading|escape_attr }}"' : '' %}
+          <img src="{{ item.src|escape_url }}" alt="{{ item.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          {% endif %}
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if module.enable_disable_border %}
+    <div class="mob_bor"></div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- <script>
+ document.addEventListener('DOMContentLoaded', function() {
+  const sliders = document.querySelectorAll('.slider');
+
+  sliders.forEach(slider => {
+    const playBtn = slider.querySelector('.play');
+    const slideTrack = slider.querySelector('.slide-track');
+
+    if (!playBtn || !slideTrack) return; // skip if missing elements
+
+    let manualPaused = false;
+
+    playBtn.addEventListener('click', function() {
+      manualPaused = !manualPaused;
+      slideTrack.classList.toggle('paused', manualPaused);
+      playBtn.textContent = manualPaused ? 'pause' : 'play';
+    });
+
+    slideTrack.addEventListener('mouseenter', () => {
+      slideTrack.classList.add('paused');
+    });
+
+    slideTrack.addEventListener('mouseleave', () => {
+      if (!manualPaused) {
+        slideTrack.classList.remove('paused');
+      }
+    });
+  });
+});
+
+
+
+</script> -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sliders = document.querySelectorAll('.slider');
+
+    sliders.forEach(slider => {
+      const playBtn = slider.querySelector('.toggle-play-pause');
+      const playIcon = playBtn?.querySelector('.play-icon');
+      const slideTrack = slider.querySelector('.slide-track');
+
+      if (!playBtn || !slideTrack || !playIcon) return;
+
+      let manualPaused = false;
+
+      playBtn.addEventListener('click', function() {
+        manualPaused = !manualPaused;
+        slideTrack.classList.toggle('paused', manualPaused);
+        playIcon.src = manualPaused ? 'https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/play_renew.svg' : 'https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/pause_renew.svg';
+        playIcon.alt = manualPaused ? 'Pause' : 'Play';
+      });
+
+      slideTrack.addEventListener('mouseenter', () => {
+        slideTrack.classList.add('paused');
+      });
+
+      slideTrack.addEventListener('mouseleave', () => {
+        if (!manualPaused) {
+          slideTrack.classList.remove('paused');
+        }
+      });
+    });
+  });
+</script>

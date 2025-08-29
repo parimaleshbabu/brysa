@@ -1,0 +1,336 @@
+[ {
+  "id" : "2096f817-ecf2-5bae-f69d-e2ec47614a0a",
+  "name" : "text_delivery",
+  "label" : "Text-delivery",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "    OUR  DELIVERY  FRAMEWORK"
+}, {
+  "id" : "1ca10a38-583b-f97c-ccdc-0eded60c7aaf",
+  "name" : "text_solution",
+  "label" : "Text-solution",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Your business. Our solution. Enhanced data"
+}, {
+  "id" : "25fe9aa6-9761-0268-9ec8-ad33711d2b86",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : { }
+}, {
+  "id" : "dfb0a0d6-7a84-8719-b932-0d507a375560",
+  "name" : "rich_text_pass",
+  "label" : "Rich text-pass",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable."
+}, {
+  "id" : "b1fe7c66-f968-cec4-5189-5f19614f3576",
+  "name" : "text_one",
+  "label" : "Text-one",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "  001"
+}, {
+  "id" : "a451e0d8-2315-0e50-57dd-d8aec997af2e",
+  "name" : "text_one_he",
+  "label" : "Text-one-he",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : " We are official Hubspot Partner"
+}, {
+  "id" : "45020f03-c311-0c79-a8d0-32b8ebbbcecd",
+  "name" : "rich_text_one",
+  "label" : "Rich text-one",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable."
+}, {
+  "id" : "d8a4ce70-c3fb-3746-4936-6042a97ea415",
+  "name" : "text_two",
+  "label" : "Text-two",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "002"
+}, {
+  "id" : "d6ea9992-16c6-10d2-a0f0-e625bc40402e",
+  "name" : "text_two_he",
+  "label" : "Text-two-he",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "We are official Hubspot Partner"
+}, {
+  "id" : "2fbf4a84-ce39-a057-4725-396d70aff235",
+  "name" : "rich_text_two",
+  "label" : "Rich text-two",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable."
+}, {
+  "id" : "f9e09f58-7ea8-8011-cbee-fb35fa67a745",
+  "name" : "text_thre",
+  "label" : "Text-thre",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "003"
+}, {
+  "id" : "9d8bd96d-6dbb-9cbf-178c-5a2187f66aee",
+  "name" : "text_thre_he",
+  "label" : "Text-thre-he",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "   We are official Hubspot Partner"
+}, {
+  "id" : "87d9b872-683e-1104-6ed4-9d7b0cd13cb9",
+  "name" : "rich_text_thre",
+  "label" : "Rich text-thre",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable."
+}, {
+  "id" : "d067fde0-d830-a156-8189-e1390e2c0082",
+  "name" : "text_four",
+  "label" : "Text-four",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "004"
+}, {
+  "id" : "4944ca2d-2bcf-d6b1-d385-458ddc143bc9",
+  "name" : "rich_text_four",
+  "label" : "Rich text-four",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable."
+}, {
+  "id" : "3e5bec06-cd7c-7b78-7e85-d396d6c07060",
+  "name" : "image_one",
+  "label" : "Image_one",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/pose_34.png",
+    "alt" : "pose_34",
+    "loading" : "lazy",
+    "width" : 469,
+    "height" : 451,
+    "max_width" : 469,
+    "max_height" : 451
+  }
+}, {
+  "id" : "3fd562cc-1b05-2a8b-00bd-967dd4507c81",
+  "name" : "image_two",
+  "label" : "Image-two",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/pose_34.png",
+    "alt" : "pose_34",
+    "loading" : "lazy",
+    "width" : 469,
+    "height" : 451,
+    "max_width" : 469,
+    "max_height" : 451
+  }
+}, {
+  "id" : "4f1dd7fe-2ddd-943f-2b6d-25e10047176e",
+  "name" : "image_thre",
+  "label" : "Image-thre",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/pose_34.png",
+    "alt" : "pose_34",
+    "loading" : "lazy",
+    "width" : 469,
+    "height" : 451,
+    "max_width" : 469,
+    "max_height" : 451
+  }
+}, {
+  "id" : "ab1a4482-684f-fe6f-af2b-658061c65009",
+  "name" : "image_four",
+  "label" : "Image-four",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/pose_34.png",
+    "alt" : "pose_34",
+    "loading" : "lazy",
+    "width" : 469,
+    "height" : 451,
+    "max_width" : 469,
+    "max_height" : 451
+  }
+}, {
+  "id" : "d49b723b-aeba-8b6a-5811-fc35344c4677",
+  "name" : "image_hub",
+  "label" : "Image-hub",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/hubspot_logo.png",
+    "alt" : "hubspot_logo",
+    "loading" : "lazy",
+    "width" : 72,
+    "height" : 71,
+    "max_width" : 72,
+    "max_height" : 71
+  }
+}, {
+  "id" : "4cf75cbd-473f-2aff-887a-b5131fa8a192",
+  "name" : "image_whats",
+  "label" : "Image-whats",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/hubspot_logo.png",
+    "alt" : "hubspot_logo",
+    "loading" : "lazy",
+    "width" : 72,
+    "height" : 71,
+    "max_width" : 72,
+    "max_height" : 71
+  }
+}, {
+  "id" : "aefbf977-4639-d2ef-1f90-67f2d52b4009",
+  "name" : "image_shof",
+  "label" : "Image-shof",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/hubspot_logo.png",
+    "alt" : "hubspot_logo",
+    "loading" : "lazy",
+    "width" : 72,
+    "height" : 71,
+    "max_width" : 72,
+    "max_height" : 71
+  }
+}, {
+  "id" : "5e516527-69f9-7080-77e8-1e8c0274e1eb",
+  "name" : "image_wat",
+  "label" : "Image-wat",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://19501510.fs1.hubspotusercontent-na1.net/hubfs/19501510/hubspot_logo.png",
+    "alt" : "hubspot_logo",
+    "loading" : "lazy",
+    "width" : 72,
+    "height" : 71,
+    "max_width" : 72,
+    "max_height" : 71
+  }
+}, {
+  "id" : "7e055dfb-ca67-969e-77e3-2ef6705f651f",
+  "name" : "cta_schedule",
+  "label" : "CTA-schedule",
+  "required" : false,
+  "locked" : false,
+  "type" : "cta",
+  "display_width" : null,
+  "default" : "d49f65ec-42c6-40de-a35c-8421929653e9"
+}, {
+  "id" : "3cc12519-6ca1-273b-8eb2-1171b59b330d",
+  "name" : "text_fou_he",
+  "label" : "Text-fou-he",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "  We are official Hubspot Partner"
+} ]

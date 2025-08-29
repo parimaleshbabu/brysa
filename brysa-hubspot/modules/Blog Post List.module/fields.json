@@ -1,0 +1,68 @@
+[ {
+  "id" : "f7899d25-a037-834e-2ab1-e53a7ac5495c",
+  "name" : "list_group",
+  "label" : "List Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "4acfa5bc-4d8f-448d-658c-efdd935e7e22",
+    "name" : "title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Function"
+  }, {
+    "id" : "1c691b3a-c1cb-b406-ec85-a30f351a564e",
+    "name" : "list",
+    "label" : "List",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : 4
+    },
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : [ "Campaign planning", "Campaign planning", "Campaign planning", "Campaign planning" ]
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "title" : "Function",
+    "list" : [ "Campaign planning", "Campaign planning", "Campaign planning", "Campaign planning" ]
+  }, {
+    "title" : "Function",
+    "list" : [ "Campaign planning", "Campaign planning", "Campaign planning", "Campaign planning" ]
+  }, {
+    "title" : "Function",
+    "list" : [ "Campaign planning", "Campaign planning", "Campaign planning", "Campaign planning" ]
+  }, {
+    "title" : "Function",
+    "list" : [ "Campaign planning", "Campaign planning", "Campaign planning", "Campaign planning" ]
+  } ]
+}, {
+  "id" : "5384065d-3151-af78-915e-5d00aa307767",
+  "name" : "show_hide",
+  "label" : "Show/Hide",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : false
+} ]

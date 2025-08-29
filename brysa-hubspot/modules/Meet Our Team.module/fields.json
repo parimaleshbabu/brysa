@@ -1,0 +1,406 @@
+[ {
+  "id" : "61528c03-4073-986a-add0-77dfce54eb83",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Meet out team"
+}, {
+  "id" : "dbefe9b3-b76b-22be-00f5-325394cfc78c",
+  "name" : "filter_groups",
+  "label" : "Role Groups",
+  "help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "902120d8-ef42-906e-cca2-b4dd0ec2265f",
+    "name" : "tab_name",
+    "label" : "Role Name",
+    "help_text" : "Enter Tab Name",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Tab"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "tab_name" : "Tab"
+  }, {
+    "tab_name" : "Tab"
+  }, {
+    "tab_name" : "Tab"
+  } ]
+}, {
+  "id" : "50114503-bdf2-b319-1009-fcb3f0d59f6a",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : { }
+}, {
+  "id" : "f10f4130-9b70-48de-5e59-44402405795a",
+  "name" : "image_portfolio",
+  "label" : "Gallery Images",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 3,
+    "max" : null,
+    "sorting_label_field" : "f300ba75-c7df-8a60-8005-f4335894c666",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "ad5e4692-c169-14b8-00dd-c5cdb462ccc6",
+    "name" : "background_image",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/default.jpg",
+      "alt" : "default",
+      "loading" : "lazy",
+      "width" : 1280,
+      "height" : 960,
+      "max_width" : 1280,
+      "max_height" : 960
+    }
+  }, {
+    "id" : "f300ba75-c7df-8a60-8005-f4335894c666",
+    "name" : "card_title",
+    "label" : "Full Name",
+    "help_text" : "Enter Your Title Here",
+    "required" : false,
+    "locked" : false,
+    "placeholder" : "Enter Title Here",
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Name / Role"
+  }, {
+    "id" : "28188a7f-65d4-12a5-dca2-9475e4013390",
+    "name" : "filter_name",
+    "label" : "Filter Name",
+    "help_text" : "Enter Your Title Here",
+    "required" : false,
+    "locked" : false,
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Behisht"
+  }, {
+    "id" : "86182019-4584-598e-190d-112905424ce9",
+    "name" : "linkedin_enable_disable",
+    "label" : "Linkedin/Enable/Disable",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  }, {
+    "id" : "e2f817e8-a2e3-3f94-9316-17f44e73085c",
+    "name" : "social",
+    "label" : "Social",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "image_portfolio.linkedin_enable_disable",
+      "controlling_value_regex" : "true",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "LinkedIn"
+  }, {
+    "id" : "2659d269-8978-4da3-0adf-0c7ec8fd0517",
+    "name" : "link_field_1",
+    "label" : "Social Link",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "image_portfolio.linkedin_enable_disable",
+      "controlling_value_regex" : "true",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "d22bdd03-c40b-fb4a-034f-7ef46b2487fd",
+    "name" : "tag_name",
+    "label" : "ID",
+    "help_text" : "You can add multiple tags to one image by simply separating each tag name with a comma",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "tab"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "background_image" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/default.jpg",
+      "alt" : "default",
+      "loading" : "lazy",
+      "width" : 1280,
+      "height" : 960,
+      "max_width" : 1280,
+      "max_height" : 960
+    },
+    "card_title" : "Name / Role",
+    "filter_name" : "Behisht",
+    "linkedin_enable_disable" : false,
+    "social" : "LinkedIn",
+    "link_field_1" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "tag_name" : "tab"
+  }, {
+    "background_image" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/default.jpg",
+      "alt" : "default",
+      "loading" : "lazy",
+      "width" : 1280,
+      "height" : 960,
+      "max_width" : 1280,
+      "max_height" : 960
+    },
+    "card_title" : "Name / Role",
+    "filter_name" : "Behisht",
+    "linkedin_enable_disable" : false,
+    "social" : "LinkedIn",
+    "link_field_1" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "tag_name" : "tab"
+  }, {
+    "background_image" : {
+      "size_type" : "auto",
+      "src" : "https://www.amwhiz.com/hubfs/default.jpg",
+      "alt" : "default",
+      "loading" : "lazy",
+      "width" : 1280,
+      "height" : 960,
+      "max_width" : 1280,
+      "max_height" : 960
+    },
+    "card_title" : "Name / Role",
+    "filter_name" : "Behisht",
+    "linkedin_enable_disable" : false,
+    "social" : "LinkedIn",
+    "link_field_1" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "tag_name" : "tab"
+  } ]
+}, {
+  "id" : "fe7ae753-a7d9-7c9d-8bba-63b00801f27b",
+  "name" : "join_button",
+  "label" : "Join Button",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "ca254ae0-0e1c-fc2c-18af-ebdaddfd57f6",
+    "name" : "join_button",
+    "label" : "Join Button",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Join our team"
+  }, {
+    "id" : "70636f05-aaa1-f643-f67e-3c5857834126",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "7815c826-41de-c6e1-b962-1f6fafcb2df0",
+    "name" : "button_icon",
+    "label" : "Button Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/join_icon.svg",
+      "alt" : "join_icon",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "join_button" : "Join our team",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "button_icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/join_icon.svg",
+      "alt" : "join_icon",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    }
+  }
+}, {
+  "id" : "85ab6fae-1f54-aa8e-92ff-59019ead2a23",
+  "name" : "view_more_button",
+  "label" : "View More Button",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "b71db14d-b7c8-9a57-458e-c1e6fcae3ef4",
+    "name" : "view_button",
+    "label" : "View Button",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "View More"
+  }, {
+    "id" : "7755acbf-afd1-144c-89ee-f7033c088f8e",
+    "name" : "icon",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/load_btn_arrow.svg",
+      "alt" : "load_btn_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 19,
+      "max_width" : 18,
+      "max_height" : 19
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "view_button" : "View More",
+    "icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/load_btn_arrow.svg",
+      "alt" : "load_btn_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 19,
+      "max_width" : 18,
+      "max_height" : 19
+    }
+  }
+} ]

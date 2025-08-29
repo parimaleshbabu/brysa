@@ -1,0 +1,72 @@
+[ {
+  "id" : "a299b0fa-f25c-72bb-3da7-413a7a6bae0e",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Helping you find your"
+}, {
+  "id" : "133440d6-cdf0-c69d-b1e5-686008bb20b4",
+  "name" : "animate_title",
+  "label" : "Highlight Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "flow"
+}, {
+  "id" : "1d03f5ba-57e4-c357-fd9c-deacaa2a0179",
+  "name" : "description",
+  "label" : "Description",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<h3 class=\"hero_desc\"><span style=\"color: #ffffff;\">We are a UK-based specialised digital transformation consultancy, turning complex Salesforce transformations into</span> <span style=\"color: #fca80a;\">smooth digital journeys.</span></h3>"
+}, {
+  "id" : "16ecad2f-7dbb-71fa-f11b-f0f1f4faa110",
+  "name" : "image_field",
+  "label" : "Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/hero_img.png",
+    "alt" : "hero_img",
+    "loading" : "lazy",
+    "width" : 584,
+    "height" : 707,
+    "max_width" : 584,
+    "max_height" : 707
+  }
+}, {
+  "id" : "d87d7299-08d8-3675-39cb-0a0cb3c11328",
+  "name" : "mobile_image",
+  "label" : "Mobile Image",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/mobile_img.svg",
+    "alt" : "mobile_img",
+    "loading" : "lazy",
+    "width" : 121,
+    "height" : 149,
+    "max_width" : 121,
+    "max_height" : 149
+  }
+} ]

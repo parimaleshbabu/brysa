@@ -1,0 +1,44 @@
+<div  class="footer_con">
+  <div class="content-wrapper">
+    <div class="footer_layout">
+      {% menu id="{{ module.footer_menu }}" %}
+      <div class="year-last">
+        <p>© <span id="year-display"></span> {{ module.text_field }} </p>
+        {% set href = module.privacy_policy_link.url.href %}
+        {% if module.privacy_policy_link.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% elif module.privacy_policy_link.url.type is equalto "PHONE_NUMBER" %}
+        {% set href = "tel:" + href %}
+        {% endif %}
+        <a
+           {% if module.privacy_policy_link.url.type is equalto "CALL_TO_ACTION"  %}
+           href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if module.privacy_policy_link.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if module.privacy_policy_link.rel %}
+           rel="{{ module.privacy_policy_link.rel|escape_attr }}"
+           {% endif %}
+           >
+          {{ module.text_field_1 }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Function to update the year dynamically
+  function updateYear() {
+    const currentYear = new Date().getFullYear(); // Get the current year
+    document.getElementById('year-display').innerText = currentYear;
+  }
+
+  // Run updateYear on page load
+  window.onload = function() {
+    updateYear(); // Display the current year on page load
+  };
+</script>

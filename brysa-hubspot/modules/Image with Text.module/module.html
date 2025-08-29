@@ -1,0 +1,401 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .business_lay {
+    display:flex;
+    gap:36px;
+  }
+  .left{
+    flex-direction:row-reverse
+  }
+  .right{
+    flex-direction:row;
+  }
+  .business_lay h5{
+    font-size:45px;
+    color:#000;
+    line-height:100%;
+    margin:0;
+    {{ module.style.title_spacing.css }}
+    font-weight:400;
+    letter-spacing: -0.5px;
+
+  }
+  .business_lay span{
+    font-size:45px;
+    color:#FF5A00;
+    line-height:100%;
+    margin:0;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  .business_lay p{
+    font-size:22px;
+    color:#2C2E35;
+    line-height:136%;
+    margin:0;
+    {{ module.style.content_spacing.css }}
+    font-weight: 400;
+  }
+  .list_it h3{
+    font-size:24px;
+    color:#000;
+    line-height:28px;
+    margin:0;
+    padding-bottom: 23px;
+  }
+  .list_it{
+    list-style:none;
+    font-size:22px;
+    color:#000;
+    line-height:28px;
+    /*     width:380px; */
+  }
+  .list_it li{
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-bottom: 0.5px solid #000;
+    font-weight:500;
+    line-height: 136%;
+  }
+  .list_it li:last-child {
+    border-bottom: none;
+    padding-bottom: 0px;
+  }
+
+  .business_btn{
+    margin-top:30px;
+  }
+
+  .business_btn a{
+    color:#000;
+    font-size: 22px;
+    background-color:#FCA80A;
+    padding: 10px 20px;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width: fit-content;
+    border: 2px solid transparent;
+    transition:.7s;
+    line-height: 29px;
+    margin-top: 10px;
+  }
+  .business_btn a:hover{
+    background-color: white;
+    color: #000;
+    /*     text-decoration: underline; */
+    border: 2px solid #FCA80A;
+  }
+  .business_btn a:active,.business_btn a:focus{
+    background: #000;
+    color: #fff;
+    border:none;
+    text-decoration: none;
+  }
+  .business_btn a:active svg path,.business_btn a:focus svg path{
+    stroke:#fff;
+  }
+  .business_btn a svg{
+    width:16px;
+    height:16px;
+    position: relative;
+    top: 2px;
+  }
+
+  .business_lay{
+    font-size:45px;
+    color:#000;
+  }
+  .list_bor{
+    border-bottom:1px solid #2C2E35;
+  }
+
+  .con_btn .content{
+
+    height:100%
+  }
+  /*   .con_btn{
+  width:100%
+  } */
+  .con_btn .content img{
+    height:100% !important;
+    border-radius: 4px;
+  }
+  .mobi_img img{
+    display:none;
+  }
+
+  .business_btn a:hover:after {
+    width: 100%;
+
+  }
+  .business_btn a:after{
+    /*     content: "";
+    display:block;
+    margin: 0 auto;
+    width: 0;
+    height: 2px;
+    background-color: #000;
+    -webkit-transition: width 0.3s ease-in-out, center 0.3s ease-in-out; 
+    transition: width 0.3s ease-in-out, center 0.3s ease-in-out; */
+  }
+  /*   .business_btn a {
+  display:block;
+  position: relative; 
+  } */
+  /*   .business_btn a:hover {
+  display:block;
+  } */
+  .content{
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bottom_bor{
+    border-bottom:0.5px solid #839AB1;
+    padding-top:70px;
+  }
+  .con_btn img{
+    height:100% !important;
+    width: 100%;
+    border-radius: 4px;
+  }
+  .con_btn {
+    width: 100%;
+  }
+  /*   .group_con{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  } */
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .business_lay {
+      flex-direction: column;
+    }
+  }
+  @media only screen and (max-width: 1024px) {
+
+    .about_imggrp{
+      display:block;
+    }
+    .con_imgsec {
+      display:block;
+    }
+    .business_lay p{
+      width:100%;
+      padding-bottom:30px;
+    }
+    .business_lay h5{
+      width:100%;
+      padding-top: 20px;
+    }
+    .about_desc h3{
+
+      width:100%;
+    }
+
+    .mobi_img img{
+      display:block;
+      width:100%;
+    }
+
+    .list_it {
+      width:100%;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .business_lay{
+      flex-direction:column;
+      gap:30px;
+    }
+    .about_imggrp{
+      display:block;
+    }
+    .con_imgsec {
+      display:block;
+    }
+    .business_lay p{
+      width:100%
+    }
+    .business_lay h5{
+      width:100%;
+      padding-top: 24px;
+    }
+    .about_desc h3{
+
+      width:100%;
+    }
+
+    .mobi_img img{
+      display:block;
+      width:100%;
+    }
+
+    .list_it {
+      width:100%;
+    }
+    .con_btn img{
+      width:100%;
+      height:auto;
+    }
+    .business_lay h5{
+      padding-bottom:30px;
+      padding-top:0px;
+    }
+    .business_lay p {
+      padding-bottom: 30px;
+    }
+    .bottom_bor {
+      padding-top: 40px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .business_lay{
+      flex-direction:column;
+      gap:30px;
+    }
+    .about_imggrp{
+      display:block;
+    }
+    .con_imgsec {
+      display:block;
+    }
+    .business_lay h5{
+      width:100%;
+      font-size:24px;
+      line-height:28px;
+      padding-bottom:30px;
+      padding-top:20px;
+      font-weight:400;
+
+    }
+    .business_lay span{
+      font-size:24px;
+      line-height:20px;
+    }
+    .business_lay p{
+      width:100%;
+      font-size:16px;
+      line-height:22px;
+      padding-bottom: 25px;
+    }
+    .mobi_img img{
+      display:block;
+      width:100%;
+    }
+    .con_btn img{
+      width:100%;
+      height:auto;
+    }
+    .list_it h3 {
+      font-size:14px;
+      padding-bottom: 7px;
+    }
+    .list_it{
+      font-size:16px;
+      line-height: 22px;
+      width:auto;
+    }
+    .list_it li{
+      padding-bottom: 15px;
+    }
+    .about_desc h3{
+      font-size:16px;
+      width:100%;
+    }
+    .about_grp {
+      padding:30px;
+    }
+    .business_btn a{
+      font-size:16px;
+      padding:6px 16px;
+      gap:9px;
+    }
+    .business_btn a svg {
+      top:4px;
+    }
+  }
+
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <div class="business_lay {{ module.image_direction }}">
+    <!--     <div> -->
+
+    <div class="content">
+      <div class="group_con">
+        <h5>
+          {{ module.title }} <span>{{ module.sub_title }}</span>
+        </h5>
+        {% if module.enable_disable_content %}
+        <p>
+          {{ module.content }}
+        </p>
+        {% endif %}
+      </div>
+      <div class="list_it">
+        {% for item in module.list.list %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </div>
+      {% if module.enable_disable_button %}
+      <div class="business_btn">
+        {% set href = module.list.card.link_field.url.href %}
+        {% if module.list.card.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% endif %}
+        <a
+           {% if module.list.card.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+           href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if module.list.card.link_field.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if module.list.card.link_field.rel %}
+           rel="{{ module.list.card.link_field.rel|escape_attr }}"
+           {% endif %}
+           >
+          {{ module.list.card.button_title }} <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#2C2E35" stroke-width="2.655"/>
+          <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#2C2E35" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.19019 15.5614H20.1882" stroke="#2C2E35" stroke-width="2.655" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+      </div>
+      {% endif %}
+    </div>
+
+
+    <!--     </div> -->
+    <div class="con_btn">
+      {% if module.right_image.src %}
+      {% set sizeAttrs = 'width="{{ module.right_image.width|escape_attr }}" height="{{ module.right_image.height|escape_attr }}"' %}
+      {% if module.right_image.size_type == 'auto' %}
+      {% set sizeAttrs = 'width="{{ module.right_image.width|escape_attr }}" height="{{ module.right_image.height|escape_attr }}" style="height: auto;"' %}
+      {% elif module.right_image.size_type == 'auto_custom_max' %}
+      {% set sizeAttrs = 'width="{{ module.right_image.max_width|escape_attr }}" height="{{ module.right_image.max_height|escape_attr }}" style="height: auto;"' %}
+      {% endif %}
+      {% set loadingAttr = module.right_image.loading != 'disabled' ? 'loading="{{ module.right_image.loading|escape_attr }}"' : '' %}
+      <img src="{{ module.right_image.src|escape_url }}" alt="{{ module.right_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+      {% endif %}
+    </div>
+  </div>
+  {% if module.enable_disable_border %}
+  <div class="bottom_bor">
+
+  </div>
+  {% endif %}
+
+</div>
+
+
+

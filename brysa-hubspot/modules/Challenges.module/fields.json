@@ -1,0 +1,27 @@
+[ {
+  "id" : "d96ca206-c8c4-db84-6537-341024844eae",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "OTHER CHALLENGES WE LEARNT FROM YOU"
+}, {
+  "id" : "5a2d3e20-244f-0c9a-e312-243e0bdecdef",
+  "name" : "content",
+  "label" : "Content",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 4
+  },
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : [ "RevOps - Sales,Marketing and Servicefunctions - working indisjointed silos", "RevOps - Sales,Marketing and Servicefunctions - working indisjointed silos", "RevOps - Sales,Marketing and Servicefunctions - working indisjointed silos", "RevOps - Sales,Marketing and Servicefunctions - working indisjointed silos" ]
+} ]

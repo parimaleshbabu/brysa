@@ -1,0 +1,85 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+.scroll_slider {
+  position: sticky;
+  top: 0;
+  /* sticky element must be vertically fully visible and be overflow hidden*/
+  height: 100vh;
+  overflow: hidden;
+  margin-top: 5rem;
+/* when div crosses the viewport animation at another element will start (see ul) */
+  view-timeline-name: --scroller;
+  view-timeline-axis: block;
+}
+
+ul {
+  display: grid;
+  gap: 1rem;
+  grid-auto-flow: column;
+/*   align-items: center; */
+  grid-auto-columns: minmax(5rem, min-content);
+  width: max-content;
+/* ul will start animating when div element is crossing the viewport */
+  animation: scrolled forwards linear;
+/* referencing --scroller declared at the div element */
+  animation-timeline: --scroller;
+/* when scroller is fully visible in the viewport start the animation */
+  animation-range: contain;
+
+}
+
+@keyframes scrolled {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(calc((-100% + 100vw) - 3rem));
+  }
+}
+section:nth-of-type(1) {
+  height: 400vh;
+}
+
+li {
+  width: clamp(10rem, 35vw, 35rem);
+}
+
+img {
+  width: 100%;
+  object-fit: cover;
+}
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+
+<section>
+  <div class="scroll_slider">
+    <ul class="slider">
+      <li>
+        <h2>slideshow time!</h2>
+        <p>
+          A little bit of tekst that i need to fill so i can
+          see if this thing actually works or not. so when it
+          does i'm happy so fill in this space with some tekst
+          thank you!
+        </p>
+      </li>
+      <li>
+        <img src="https://www.shutterstock.com/image-photo/halloween-pumpkin-lattern-medieval-castle-260nw-2520821033.jpg" alt="" />
+      </li>
+      <li>
+        <img src="https://t3.ftcdn.net/jpg/04/54/39/82/360_F_454398231_mpvitnePxAvRKN6UHDXebbNCTUI5OYWu.jpg" alt="" />
+      </li>
+      <li>
+        <img src="https://thepatriotpresscf.com/wp-content/uploads/2024/10/istockphoto-613872668-612x612-1.jpg" alt="" />
+      </li>
+      <li>
+        <img src="https://media.gettyimages.com/id/1605513847/vector/happy-halloween-orange-background.jpg?s=612x612&w=gi&k=20&c=t6fvTmvvWQncatkF8AhfyQnODuNonknOHo_B6cWukOo=" alt="" />
+      </li>
+      <li>
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/003/226/310/small_2x/halloween-dark-night-scenery-background-concept-free-vector.jpg" alt="" />
+      </li>
+    </ul>
+  </div>
+</section>

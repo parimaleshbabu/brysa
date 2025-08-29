@@ -1,0 +1,230 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .insight_sec{
+    display: grid;
+    gap: 36px;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .insight_icon{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .insight_icon h5{
+    font-size:32px;
+    margin:0px;
+    color:#000;
+    padding-top: 16px;
+    font-weight: 400;
+    line-height:100%;
+  }
+  /*   .insight_icon img:hover{
+  transform:scale(1.3);
+  transition:.5s;
+  } */
+  .insight_icon img{
+    transition:.5s;
+    position: relative;
+    z-index: 1;
+  }
+  .insight_icon p{
+    font-size:22px;
+    color:#000;
+    margin:0px;
+    padding-top:20px;
+    line-height:135%;
+    font-weight:400;
+    padding-bottom:0px;
+  }
+  .insight_icon a{
+    font-size:22px;
+    color:#000;
+    text-decoration:none;
+    display:flex;
+    gap:15px;
+    align-items: center;
+    white-space: nowrap;
+    font-weight:600;
+  }
+  .content-wrapper h3{
+    font-size: 24px;
+    margin: 0px;
+    padding-bottom:40px;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: -0.16px;
+    line-height: 100%;
+  }
+  .sub-title{
+    font-size: 45px;
+    color: #000000;
+    line-height: 100%;
+    margin: 0;
+    padding-bottom: 40px;
+    font-weight: 400;
+    display: none;
+  }
+  .bottom_line{
+    display:none;
+  }
+  .horzon_line{
+    border-bottom:0.5px solid #839AB1;
+    padding-top:72px;
+  }
+  .service_btn{
+    padding-top:10px;
+  }
+  .secvice_con{
+    flex:1 1 auto;
+  }
+
+  @media only screen and (max-width: 1024px) {
+    .insight_sec{
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:40px;
+    }
+    .insight_icon p {
+      font-size:24px;
+
+    }
+    .insight_icon a {
+      font-size: 18px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .insight_sec{
+      grid-template-columns: 1fr 1fr;
+      gap:40px;
+    }
+    .insight_icon a {
+      font-size:19px;
+    }
+
+  }
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .insight_sec{
+      grid-template-columns: 1fr 1fr;
+      gap:40px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .insight_sec{
+      grid-template-columns: 1fr;
+      gap:20px;
+    }
+    .bottom_line{
+      display:block;
+      border-bottom: 0.5px solid #839AB1;
+      margin: 27px 0px;
+    }
+
+    .content-wrapper h3{
+      font-size:20px;
+      padding-bottom:20px;
+    }
+    .insight_icon p{
+      font-size:20px;
+      padding-top:20px;
+      padding-bottom:0px;
+    }
+    .insight_icon a{
+      font-size:16px;
+    }
+    .horzon_line{
+      display:none;
+    }
+    .insight_icon h5 {
+      font-size:24px;
+    }
+    .sub-title {
+      font-size: 24px;
+      padding-bottom: 20px;
+      line-height: 30px;
+    }
+    .icon-mob{
+      {{ module.style.spacing_field.css }}
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper icon-mob">
+  <h3>
+    {{ module.title }}
+  </h3>
+  <p class="sub-title">
+    {{ module.sub_title }}
+  </p>
+  <div class="insight_sec">
+
+    {% for item in module.insight_group %}
+    <div class="insight_icon">
+      <div>
+        {% if item.icon.src %}
+        {% set sizeAttrs = 'width="{{ item.icon.width|escape_attr }}" height="{{ item.icon.height|escape_attr }}"' %}
+        {% if item.icon.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ item.icon.width|escape_attr }}" height="{{ item.icon.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% elif item.icon.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ item.icon.max_width|escape_attr }}" height="{{ item.icon.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = item.icon.loading != 'disabled' ? 'loading="{{ item.icon.loading|escape_attr }}"' : '' %}
+        <img src="{{ item.icon.src|escape_url }}" alt="{{ item.icon.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </div>
+      <div class="secvice_con">
+        <h5>
+          {{ item.titles }}
+        </h5>
+        <p>
+          {{ item.description }}
+        </p>
+
+      </div>
+      {% if item.enable_disable_button %}
+      <div class="service_btn">
+
+        {% set href = module.link_field.url.href %}
+        {% if module.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+        {% endif %}
+        <a
+           {% if item.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+           href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+           {% else %}
+           href="{{ href|escape_url }}"
+           {% endif %}
+           {% if item.link_field.open_in_new_tab %}
+           target="_blank"
+           {% endif %}
+           {% if item.link_field.rel %}
+           rel="{{ item.link_field.rel|escape_attr }}"
+           {% endif %}
+           >
+          {{ item.title }}
+          {% if item.button_icon.src %}
+          {% set sizeAttrs = 'width="{{ item.button_icon.width|escape_attr }}" height="{{ item.button_icon.height|escape_attr }}"' %}
+          {% if item.button_icon.size_type == 'auto' %}
+          {% set sizeAttrs = 'width="{{ item.button_icon.width|escape_attr }}" height="{{ item.button_icon.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% elif item.button_icon.size_type == 'auto_custom_max' %}
+          {% set sizeAttrs = 'width="{{ item.button_icon.max_width|escape_attr }}" height="{{ item.button_icon.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% endif %}
+          {% set loadingAttr = item.button_icon.loading != 'disabled' ? 'loading="{{ item.button_icon.loading|escape_attr }}"' : '' %}
+          <img src="{{ item.button_icon.src|escape_url }}" alt="{{ item.button_icon.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          {% endif %}
+        </a>
+
+      </div>
+      {% endif %}
+      <!--       <div class="bottom_line">
+
+      </div> -->
+    </div>
+    {% endfor %}
+
+  </div>
+  <!--   <div class="horzon_line">
+
+  </div> -->
+</div>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stacking Cards Animation (JavaScript Scroll)</title>
+  {% require_css %}
+  <style>
+  {% scope_css %}
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap');
+
+    :root {
+      --card-height: 40vw;
+      --card-margin: 4vw;
+      --card-top-offset: 1em;
+      --numcards: {{ module.card_group|length }};
+    }
+
+    body {
+      background: #131212;
+      color: beige;
+      text-align: center;
+      padding-bottom: 20vh;
+    }
+
+    header, main {
+      width: 80vw;
+      margin: 0 auto;
+    }
+
+    header {
+      height: 35vh;
+      display: grid;
+      place-items: center;
+      margin-bottom: 80px;
+    }
+
+    #cards {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(var(--numcards), var(--card-height));
+      gap: var(--card-margin);
+      padding-bottom: calc(var(--numcards) * var(--card-top-offset));
+      margin-bottom: var(--card-margin);
+    }
+
+    .card {
+      position: sticky;
+      top: 0;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+      z-index: 0;
+    }
+
+    {% for item in module.card_group %}
+    #card-{{ loop.index }} {
+      --index: {{ loop.index }};
+    }
+    .card-content{{ loop.index }} {
+      box-shadow: 0 0.2em 1em rgba(0,0,0,0.1), 0 1em 2em rgba(0,0,0,0.1);
+      background: {{ item.background_color.rgba }};
+      color: #131212;
+      border-radius: 2rem;
+      overflow: hidden;
+      display: grid;
+      grid-template-areas: "text img";
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      padding: 1.4em;
+    }
+    .card-content{{ loop.index }} > div {
+      grid-area: text;
+      width: 95%;
+      max-width: 800px;
+      place-self: center;
+      text-align: left;
+      display: grid;
+      gap: 1em;
+      place-items: start;
+    }
+    .card-content{{ loop.index }} > figure {
+      grid-area: img;
+      overflow: hidden;
+    }
+    .card-content{{ loop.index }} > figure > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: .4em;
+    }
+    {% endfor %}
+
+    .card.active {
+      z-index: 1;
+      transform: scale(1.05);
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    h2 {
+      font-weight: bold;
+      font-size: 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      margin: 0;
+    }
+
+    p {
+      font-weight: 300;
+      line-height: 1.42;
+      font-size: 1.1rem;
+    }
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Stacking Cards Animation</h1>
+      <p>Scroll down to stack the cards. Scroll back up to unstack them.</p>
+    </div>
+  </header>
+  <main>
+  <div></div>
+  <div class="sticky-container" style="position:relative;">
+    <ul id="cards">
+      {% for item in module.card_group %}
+      <li class="card" id="card-{{ loop.index }}">
+        <div class="card-content{{ loop.index }}">
+          <figure>
+            {% if item.image_field.src %}
+            <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" style="width:100%;height:auto;">
+            {% endif %}
+          </figure>
+          <div>
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.content }}</p>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div></div>
+</main>
+
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const cards = document.querySelectorAll('.card');
+      const viewportHeight = window.innerHeight;
+
+      cards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const cardMid = rect.top + rect.height / 2;
+
+        if (cardMid < viewportHeight / 2 + rect.height / 2 && cardMid > 0) {
+          card.classList.add('active');
+        } else {
+          card.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% for item in module.accordion %}
+<button class="accordion">{{ item.accordion_title }}</button>
+<div class="panel">
+  <p class="acc_content">{{ item.accordion_content }}</p>
+</div>
+<div class="accord_bor">
+  
+</div>
+{% endfor %}
+   
+<script>
+var acc = document.getElementsByClassName("accordion");
+var i;
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    // Close all accordions
+    for (var j = 0; j < acc.length; j++) {
+      if (acc[j] !== this && acc[j].classList.contains("acc_active")) {
+        acc[j].classList.remove("acc_active");
+        var panel = acc[j].nextElementSibling;
+         console.log(panel,"------------")
+        panel.style.maxHeight = null;
+      }
+    }
+    
+    // Toggle active class and open/close accordion
+    this.classList.toggle("acc_active");
+    var panel = this.nextElementSibling;
+   
+    if (panel.style.maxHeight) {
+      panel.style.maxHeight = null;
+    } else {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    }
+  });
+}
+
+// Open the first accordion by default
+if (acc.length > 0) {
+  acc[0].classList.add("acc_active");
+  var panel = acc[0].nextElementSibling;
+  panel.style.maxHeight = panel.scrollHeight + "px";
+}
+</script>

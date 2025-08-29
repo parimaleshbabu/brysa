@@ -1,0 +1,175 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .media-wrapper{
+    display:flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 36px;
+    margin: auto;
+    background: #EEF1F4;
+    padding: 40px;
+    border-radius: 4px;
+
+
+  }
+  .media_lay{
+    {{ module.style.desktop_spacing.css }};
+  }
+  .media_grp{
+    display:flex;
+    gap: 36px;
+  }
+  .locatio_grp{
+    display:flex;
+    gap: 36px;
+  }
+  .location_con{
+    display:flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .media_loc{
+    display:flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .media_con{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  .media_con h5{
+    margin:0;
+    font-size:22px;
+    line-height:135%;
+    color:#000;
+    width:560px;
+    font-weight:400;
+  }
+  .location_con h3{
+    font-size:24px;
+    line-height:135%;
+    color:#000;
+    font-weight:500;
+    text-transform:uppercase;
+    margin:0;
+  }
+  .location_con p{
+    font-size:18px;
+    line-height:136%;
+    color:#2C2E35;
+    font-weight:400;
+    margin:0;
+    letter-spacing: -0.5px;
+  }
+  .locatio_grp img{
+    min-width: 74px;
+    max-height: 74px !important;
+    background: #083562;
+    padding: 17px;
+    border-radius: 4px;
+  }
+  @media screen and (max-width: 1024px) {
+    .media_grp {
+      display: flex;
+      gap: 36px;
+      flex-direction: column;
+    }
+  }
+  @media screen and (max-width: 768px) {
+    .media_con h5{
+      width:100%;
+    }
+    .media_grp {
+      flex-direction:column;
+    }
+    .media-wrapper {
+      padding:20px;
+    }
+  }
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .media_con h5{
+      width:100%;
+    }
+    .media_grp,.business_lay  {
+      flex-direction:column;
+    }
+    .media-wrapper {
+      padding:20px;
+    }
+  }
+  @media screen and (max-width: 600px) {
+    .media_con h5{
+      width:100%;
+    }
+    .media_grp {
+      flex-direction:column;
+    }
+    .media-wrapper {
+      padding:20px;
+    }
+    .media_lay{
+      {{ module.style.mobile_spacing.css }}
+    }
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="media_lay">
+
+  <div class="media-wrapper">
+    {% for item in module.media_group %}
+    <div class="media_grp">
+
+      <div class="media_con">
+        <h5>
+          {{ item.content }}
+        </h5>
+        {% if item.image_field.src %}
+        {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+        {% if item.image_field.size_type == 'auto' %}
+        {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% elif item.image_field.size_type == 'auto_custom_max' %}
+        {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+        <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+        {% endif %}
+      </div>
+      <div class="media_loc">
+        {% for item2 in item.location %}
+        <div class="locatio_grp">
+          {% if item2.icon.src %}
+          {% set sizeAttrs = 'width="{{ item2.icon.width|escape_attr }}" height="{{ item2.icon.height|escape_attr }}"' %}
+          {% if item2.icon.size_type == 'auto' %}
+          {% set sizeAttrs = 'width="{{ item2.icon.width|escape_attr }}" height="{{ item2.icon.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% elif item2.icon.size_type == 'auto_custom_max' %}
+          {% set sizeAttrs = 'width="{{ item2.icon.max_width|escape_attr }}" height="{{ item2.icon.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% endif %}
+          {% set loadingAttr = item2.icon.loading != 'disabled' ? 'loading="{{ item2.icon.loading|escape_attr }}"' : '' %}
+          <img src="{{ item2.icon.src|escape_url }}" alt="{{ item2.icon.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          {% endif %}
+          <div class="location_con">
+
+            <h3>
+              {{ item2.location }}
+            </h3>
+            <p>
+              {{ item2.country }}
+            </p>
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+</div>

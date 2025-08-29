@@ -1,0 +1,646 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/freeps2/a7rarpress@main/swiper-bundle.min.css">
+{% require_css %}
+<style>
+  {% scope_css %}
+  .about_lay{
+    display:flex;
+    /*     grid-template-columns: 1fr 1fr; */
+    gap:{{ module.row_gap ~ "px" }};
+    row-gap: 71px;
+    {{ module.style.desktop_spacing.css }}
+  }
+  .row{
+    flex-direction:row;
+  }
+  .row-reverse{
+    flex-direction:row-reverse;
+  }
+  .about_desc h3 {
+    color:{{ module.about_group.font_field.color }};
+    font-size: {{ module.about_group.font_field.size ~ "px"}};
+    font-weight:400;
+    margin:0px;
+    padding-bottom:30px;
+    line-height:42px;
+  }
+
+  .about_desc h5{
+    color:{{ module.about_group.description_font.color }};
+    font-size: {{ module.about_group.description_font.size ~ "px"}};
+    line-height:28px;
+    font-weight: 400;
+    margin:0px;
+    padding-bottom:30px;
+  }
+
+  .about_grp{
+    background-color:	{{  module.about_group.card_background_color.rgba }};
+    padding:40px;
+    border-radius:4px;
+  }
+
+  .about_desc a{
+    color:{{ module.about_group.button_font.color }};
+    font-size: {{ module.about_group.button_font.size ~ "px"}};
+    background-color:{{  module.about_group.button_color.rgba }};
+    padding:10px 20px;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width: fit-content;
+    transition:.7s;
+    border: 2px solid transparent;
+  }
+  .about_desc a:hover{
+    background-color: white;
+    color: #000;
+    /*     text-decoration: underline; */
+    border: 2px solid #000;
+  }
+  .about_desc a:active,.about_desc a:focus{
+    background: #FCA80A;
+    color: #000;
+    border:none;
+    text-decoration: none;
+  }
+  .about_desc a:active svg path,.about_desc a:focus svg path{
+    stroke:#fff;
+  }
+  .about_inner.column{
+    display:flex;
+    flex-direction:column;
+    gap:{{ module.card_content_gap ~ "px" }};
+  }
+  .about_inne.row{
+    display:flex;
+    flex-direction:row;
+    gap:55px;
+  }
+
+  .card_lay{
+    width:100%;
+    display:flex;
+  }
+  .about_inner p{
+    margin:0px;
+    font-size:24px;
+    font-weight:700;
+    color: {{ module.style.pre_title_color.color }};
+  }
+  .mob_bor{
+    display:none;
+  }
+  .about_desc a:hover svg path{
+    stroke:#000;
+  }
+  .about_desc a svg{
+    width:16px;
+    height:16px;
+    position: relative;
+    top: 2px; 
+  }
+
+  .about_desc a:hover:after {
+    width: 100%;
+
+  }
+  .about_desc a:after{
+    /*     content: "";
+    display:block;
+    margin: 0 auto;
+    width: 0;
+    height: 2px;
+    background-color: #000;
+    -webkit-transition: width 0.3s ease-in-out, center 0.3s ease-in-out; 
+    transition: width 0.3s ease-in-out, center 0.3s ease-in-out;  */
+  }
+  /*   .about_desc a {
+  display: inline-block;
+  position: relative; 
+  } */
+  .slider_con h3{
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color:#000;
+    letter-spacing:-0.16px;
+  }
+  .card_title{
+    flex:1 0 0
+  }
+  .card-content{
+    padding-bottom:40px;
+    padding-top: 100px;
+  }
+  @media only screen and (min-width: 1025px) and (max-width: 1250px) {
+    .about_desc a {
+      font-size: 15px;
+    }
+    .about_grp,.slide-container {
+      padding:20px;
+    }
+    .about_lay {
+      gap: 20px;
+    }
+    .swiper {
+      max-width:100%;
+      overflow: initial;
+    }
+    .row-reverse {
+      flex-direction: column;
+    }
+    .row{
+      flex-direction:column;
+    }
+    .slide-container:before {
+      top: 94%;
+    }
+    .about_inner.column {
+      gap: 40px;
+    }
+  }
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .about_lay {
+      display:block;
+    }
+    .about_grp {
+      padding:20px;
+    }
+    .about_inner.column {
+      gap: 40px;
+    }
+    .swiper {
+      max-width: 1000px;
+      overflow: initial;
+      margin-top: 30px;
+      padding: 20px;
+    }
+    .swiper-pagination-bullets.swiper-pagination-horizontal{
+      bottom: 37px !important;
+    }
+    .swiper-button-prev{
+      top:92%
+    }
+    .swiper-button-next{
+      top:92%
+    }
+    .card-content {
+      padding:40px 0px;
+    }
+    .slider_con {
+      gap: 100px;
+    }
+    .indus_slider h5 {
+      margin-bottom: 50px;
+    }
+    .slide-container:before {
+      top:95%;
+    }
+    .slide-container {
+      padding: 20px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .about_lay {
+
+      grid-template-columns: 1fr;
+      row-gap:30px;
+    }
+    .swiper {
+      max-width: 730px;
+      overflow: initial;
+    }
+    .swiper-pagination-bullets.swiper-pagination-horizontal{
+      bottom: 40px;
+    }
+    .swiper-button-prev{
+      top:93%;
+      left:20px;
+    }
+    .swiper-button-next{
+      top:93%;
+      right:20px;
+    }
+    .card-content {
+      padding:40px 0px;
+    }
+    .slide-container{
+      padding:20px;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .about_lay {
+      display:block;
+      {{ module.style.mobile_spacing.css }}
+    }
+    .mob_bor{
+      display:none;
+      /*       border-bottom:0.5px solid #839AB1;
+      margin-top:36px; */
+    }
+    .name p {
+      width:100%;
+      font-size: 24px;
+      font-weight:300;
+      color: #000;
+      margin: 0;
+      padding-bottom: 20px;
+      line-height: 28px;
+    }
+    .about_inner p{
+      font-size:22px;
+    }
+    .about_desc h3{
+      font-size:24px;
+      line-height:30px;
+      padding-bottom:12px;
+    }
+    .about_desc h5{
+      font-size:18px;
+      line-height:22px;
+      padding-bottom:20px;
+    }
+    .about_grp{
+      padding:20px;
+    }
+    .about_desc a{
+      font-size:16px;
+      white-space: nowrap;
+      padding:11px 16px;
+      gap:9px;
+    }
+    .about_inner.column {
+      gap:55px;
+    }
+    .swiper {
+      width: 100% !important;
+      margin-top: 16px;
+    }
+    .indus_slider h5 {
+      font-size:16px;
+      margin-bottom: 65px;
+    }
+    .slider_con {
+      gap:20px;
+    }
+    .slide-container {
+      padding:20px;
+    }
+    .swiper-pagination-bullets.swiper-pagination-horizontal {
+      bottom: 28px;
+   display:none;
+    }
+    .slide-container:before {
+      top:94%;
+
+    }
+
+    .swiper-button-prev{
+      top:91%;
+      left: 20px;
+    }
+    .swiper-button-next{
+      top:91%;
+      right: 20px;
+    }
+    .name{
+      font-size: 24px;
+      line-height: 32px;
+    }
+    .indus_slider h5 {
+      font-size: 16px;
+      margin-bottom: 30px;
+      margin-top: 0px;
+      line-height: 24px;
+    }
+    .slider_con h3 {
+      font-size: 22px;
+    }
+  }
+
+   .swiper-pagination-bullets.swiper-pagination-horizontal{
+    bottom:64px;
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<style id="INLINE_PEN_STYLESHEET_ID">
+  /* Google Fonts - Poppins */
+
+
+  .slide-container{
+    /*     max-width:620px; */
+    /*   width: 100%; */
+    padding:40px 0px 40px 40px;
+    background:#FCA80A;
+    position: relative;
+    background-color: #f5a623; /* Card background color (adjust as needed) */
+    color: #000; /* Text color */
+
+    padding: 40px;
+    border-radius:4px; /* Optional for rounded corners */
+
+
+  }
+  .slide-container:before {
+    background: #f5a623;
+    border-radius: 5px;
+    /*     box-shadow: 0 2px 9px 0 rgba(0, 0, 0, .2); */
+    content: "";
+    display: block;
+    /* display: none; */
+    height: 36px;
+    left: 47%;
+    /* overflow: hidden; */
+    position: absolute;
+    top: 97%;
+    transform: rotate(47deg);
+    transition: background-color .3s;
+    width: 36px;
+    z-index: 999;
+
+  }
+
+  .slide-content{
+    margin: 0 40px;
+    overflow: hidden;
+    height: 100%;
+  }
+  .card{
+    border-radius:4px;
+    /*   background-color: #FFF; */
+  }
+  .image-content,
+  .card-content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;;
+    /*     padding: 10px 14px; */
+  }
+  .image-content{
+    position: relative;
+    row-gap: 5px;
+    padding: 25px 0;
+  }
+
+  .overlay::after{
+    border-radius: 0 25px 0 0;
+    background-color: #FFF;
+  }
+  .card-image{
+    position: relative;
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    background: #FFF;
+    padding: 3px;
+  }
+  .card-image .card-img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #4070F4;
+  }
+  .name{
+    margin:0;
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 100%;
+    color: #000;
+    padding-bottom: 30px;
+  }
+  .name p{
+    font-size: 45px;
+    font-weight:300;
+    color: #000;
+    margin: 0;
+    padding-bottom: 30px;
+    line-height:45px;
+    width: 100%;
+  }
+  .description{
+    font-size: 16px;
+    color: #707070;
+    /*     text-align: center; */
+  }
+  .button{
+    border: none;
+    font-size: 16px;
+    color: #FFF;
+    padding: 8px 16px;
+    background-color: #4070F4;
+    border-radius: 6px;
+    margin: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .button:hover{
+    background: #265DF2;
+  }
+
+  .swiper-navBtn{
+    color: #6E93f7;
+    transition: color 0.3s ease;
+  }
+  .swiper-navBtn:hover{
+    color: #4070F4;
+  }
+  .swiper-navBtn::before,
+  .swiper-navBtn::after{
+    font-size: 35px;
+  }
+  .swiper-button-next{
+    right: 0;
+  }
+  .swiper-button-prev{
+    left: 0;
+  }
+  .swiper-pagination-bullet{
+    background-color: #fff;
+    opacity: 1;
+  }
+  .swiper-pagination-bullet-active{
+    background-color: #000;
+  }
+  .indus_slider h5{
+    font-size:22px;
+    color:#2C2E35;
+    font-weight:400;
+    /*     margin-bottom: 108px; */
+  }
+  .slider_con{
+    display:flex;
+    flex-direction:column;
+    gap:180px;
+  }
+  .swiper-button-next:after{
+    display:none;
+  }
+  .swiper-button-prev:after{
+    display:none;
+  }
+  .swiper-button-next img,.swiper-button-prev img{
+    width:28px;
+    height:28px;
+  }
+  .swiper-button-prev{
+    top:91%;
+    left:40px;
+  }
+  .swiper-button-next{
+    top:91%;
+    right:40px;
+  }
+ 
+  .swiper-pagination-bullet{
+    width:14px;
+    height:14px;
+    left:0px;
+  }
+  .swiper-pagination-bullets-dynamic .swiper-pagination-bullet {
+    transform: none;
+    position: unset;
+  }
+  .swiper-pagination{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    width:100% !important;
+    z-index: -1;
+  }
+  .swiper{
+    max-width:622px;
+    overflow: initial;
+  }
+
+
+</style>
+<div class="content-wrapper">
+  {% if module.enable_disable_section %}
+  <div class="about_lay {{ module.card_direction }}">
+
+    <div class="about_grp card_lay">
+      <div class="about_inner {{ module.about_group.direction  }}">
+        <div class="card_title">
+          <p>
+            {{ module.about_group.industry_name }}
+          </p>
+        </div>
+
+        <div class="about_desc">
+
+          <h3>
+            {{ module.about_group.card_title }}
+          </h3>
+          <h5>
+            {{ module.about_group.description }}
+          </h5>
+          {% set href = module.about_group.button_link.url.href %}
+          {% if module.about_group.button_link.url.type is equalto "EMAIL_ADDRESS" %}
+          {% set href = "mailto:" + href %}
+          {% endif %}
+          <a
+             {% if module.about_group.button_link.url.type is equalto "CALL_TO_ACTION"  %}
+             href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+             {% else %}
+             href="{{ href|escape_url }}"
+             {% endif %}
+             {% if module.about_group.button_link.open_in_new_tab %}
+             target="_blank"
+             {% endif %}
+             {% if module.about_group.button_link.rel %}
+             rel="{{ module.about_group.button_link.rel|escape_attr }}"
+             {% endif %}
+             >
+            {{ module.about_group.button_title }} <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#fff" stroke-width="2.655"/>
+            <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#fff" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.19019 15.5614H20.1882" stroke="#fff" stroke-width="2.655" stroke-linecap="round"/>
+            </svg>
+          </a>
+
+
+        </div>  
+
+      </div>
+
+    </div>  
+    <div class="slide-container swiper">
+      <div class="slide-content swiper-initialized swiper-horizontal swiper-pointer-events" style="
+                                                                                                   width:100%;
+                                                                                                   margin: auto;
+                                                                                                   ">
+        <div class="card-wrapper swiper-wrapper" id="swiper-wrapper-e79d10629a82b0e41" aria-live="polite" style="cursor: grab; transition-duration: 0ms; transform: translate3d(-5160px, 0px, 0px);">
+
+          {% for item in module.slider_group %}
+          <div class="card swiper-slide swiper-slide-prev indus_slider" data-swiper-slide-index="6" role="group" aria-label="7 / 9" style="width: 620px; margin-right: 25px;">
+            <div class="slider_con">
+              <h3>
+                {{ item.title }}
+              </h3>
+              <div class="card-content">
+                <h2 class="name">{{ item.description }}</h2>
+                <h5 class="description">{{ item.designation }}</h5>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+      <div>
+
+        <div class="swiper-button-next swiper-navBtn" tabindex="0" role="button" aria-label="Next slide" aria-controls="swiper-wrapper-e79d10629a82b0e41"><img src="{{ get_asset_url('/Brysa/images/Right_arrow_blk.svg') }}" alt="next_arrow"></div>
+        <div class="swiper-button-prev swiper-navBtn" tabindex="0" role="button" aria-label="Previous slide" aria-controls="swiper-wrapper-e79d10629a82b0e41"><img src="{{ get_asset_url('/Brysa/images/left_arrow_blk.svg') }}" alt="prev_arrow"></div>
+        <div class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal swiper-pagination-bullets-dynamic" style="width: 80px;"><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 1" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 2" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 3" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 4" style="left: -80px;"></span><span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="Go to slide 5" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active-prev-prev" tabindex="0" role="button" aria-label="Go to slide 6" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active-prev" tabindex="0" role="button" aria-label="Go to slide 7" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active swiper-pagination-bullet-active-main" tabindex="0" role="button" aria-label="Go to slide 8" aria-current="true" style="left: -80px;"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active-next" tabindex="0" role="button" aria-label="Go to slide 9" style="left: -80px;"></span></div>
+      </div>
+
+    </div>
+
+  </div>
+  <div class="mob_bor">
+  </div>
+  {% endif %}
+</div>
+<script src="//cdn.jsdelivr.net/gh/freeps2/a7rarpress@main/swiper-bundle.min.js"></script>
+
+<script>
+
+  var swiper = new Swiper(".slide-content", {
+    slidesPerView: 1,
+    spaceBetween: 25,
+    loop: true,
+    centerSlide: 'true',
+    fade: 'true',
+    grabCursor: 'true',
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+      dynamicBullets: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    autoplay: 
+    {
+      delay: {{ module.autoplay_speed }},
+      disableOnInteraction: false, 
+    },
+    breakpoints:{
+      0: {
+        slidesPerView: 1,
+      },
+      520: {
+        slidesPerView: 1,
+      },
+      950: {
+        slidesPerView: 1,
+      },
+    },
+  });
+
+</script>

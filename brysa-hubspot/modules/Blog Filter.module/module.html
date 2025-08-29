@@ -1,0 +1,268 @@
+<div class="content-wrapper"> 
+  <h1 class="blog_title">
+    {{ module.blog_title }}
+  </h1>
+  <div class="dropgrp">
+    <!-- Type Filter Dropdown -->
+    <div class="dropdown multi-dropdown" data-filter="types">
+      <div class="filterdrop">
+        <div class="dropdown-toggle selected-options">
+          <p class="type-in">
+            Content type
+          </p>
+          <div class="second-drop">
+            <span class="TypeselectedOption">Select</span>
+            <img src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Chevron.svg" alt="icon">
+          </div>
+        </div>
+        <div class="dropdown-content seconddrop dropdown-options">
+          <!--  {% for item in module.type_group %}
+          <label class="dropbtn">
+            <input type="checkbox" value="{{ item.type_name | lower | replace(" ", "-") | replace("/", "-") }}" class="type-checkbox">
+            {{ item.type_name }}
+          </label>
+          {% endfor %} -->
+          {% for item in module.type_group %}
+          <div class="dropbtn type-option" data-value="{{ item.type_name | lower | replace(" ", "-") | replace("/", "-") }}">
+            <span class="icon"><img src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/blog_check_icon.svg" alt="tikicon"></span> {{ item.type_name }}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <!-- Category Filter Dropdown -->
+    <div class="dropdown multi-dropdown" data-filter="tags">
+      <div class="filterdrop">
+        <div class="dropdown-toggle selected-options">
+          <p class="type-in">
+            Industry type
+          </p>
+          <div class="filter-type">
+            <span class="selectedOption">Select</span>
+            <img src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Chevron.svg" alt="icon">
+          </div>
+        </div>
+        <div class="dropdown-content dropdown-options">
+          <!--           {% for item in module.filter_group %}
+          <label class="dropbtn">
+            <input type="checkbox" value="{{ item.tag_name | lower | replace(" ", "-") | replace("/", "-") }}" class="category-checkbox">
+            {{ item.tag_name }}
+          </label>
+          {% endfor %} -->
+          <!-- Industry Type Filter -->
+          {% for item in module.filter_group %}
+          <div class="dropbtn filter-option" data-value="{{ item.tag_name | lower | replace(" ", "-") | replace("/", "-") }}">
+            <span class="icon"><img src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/blog_check_icon.svg" alt="tikicon"></span> {{ item.tag_name }}
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+   
+    <!-- Tag Filter Dropdown -->
+    <div class="dropdown multi-dropdown" style="display: none;" data-filter="tagfilter">
+      <div class="filterdrop">
+        <div class="dropdown-toggle selected-options">
+          <p class="type-in">
+            Tags
+          </p>
+          <div class="filter-type">
+            <span class="TypeselectedOption">Select</span>
+            <img src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/Chevron.svg" alt="icon">
+          </div>
+        </div>
+        <div class="dropdown-content dropdown-options">
+          <!--           {% for item in module.filter_group %}
+          <label class="dropbtn">
+            <input type="checkbox" value="{{ item.tag_name | lower | replace(" ", "-") | replace("/", "-")}}" class="category-checkbox">
+            {{ item.filtertag_name }}
+          </label>
+          {% endfor %} -->
+          <!-- Industry Type Filter -->
+          {% for item in module.tags %}
+
+          <div class="dropbtn filter-option" data-value="{{ item.filtertag_name | lower | replace(" ", "-") | replace("/", "-") }}">
+            <span class="icon"><img src="https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/blog_check_icon.svg" alt="tikicon"></span> {{ item.filtertag_name }}
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+    <!-- Filter/Reset Button -->
+    <div>
+      <button id="apply-filters">Apply Filter</button>
+    </div>
+
+  </div>
+</div>
+
+
+
+<script>
+  function getParamArray(key) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const value = urlParams.get(key);
+    return value ? value.split(",").map(v => v.trim().toLowerCase()) : [];
+  }
+
+  function getCurrentSelections() {
+    const selections = {};
+    document.querySelectorAll(".multi-dropdown").forEach(drop => {
+      const filterType = drop.dataset.filter;
+      const activeOptions = Array.from(drop.querySelectorAll(".dropbtn.active"))
+      .map(el => el.dataset.value.toLowerCase());
+      selections[filterType] = activeOptions;
+    });
+    return selections;
+  }
+
+  function updateSelectedOptions(filterType) {
+    const dropdown = document.querySelector(`.dropdown[data-filter="${filterType}"]`);
+    const selectedWrapper = dropdown.querySelector(".selected-options");
+    const selectedSpan = selectedWrapper.querySelector("span");
+
+    const selectedValues = Array.from(dropdown.querySelectorAll(".dropbtn.active"))
+    .map(el => el.textContent.trim());
+
+    const defaultText = "Select";
+    const hasSelection = selectedValues.length > 0;
+
+    selectedSpan.textContent = hasSelection ? selectedValues.join(", ") : defaultText;
+
+    if (hasSelection) {
+      selectedWrapper.classList.add("has-selection");
+    } else {
+      selectedWrapper.classList.remove("has-selection");
+    }
+  }
+
+  function arraysEqualIgnoreOrder(a, b) {
+    return a.length === b.length && a.every(val => b.includes(val));
+  }
+
+  function updateButtonState(initialTags) {
+    const currentSelections = getCurrentSelections();
+    const currentTagsCombined = [
+      ...(currentSelections.tags || []),
+      ...(currentSelections.tagfilter || []),
+      ...(currentSelections.types || []) //  types treated as tags
+    ];
+
+    const tagsSame = arraysEqualIgnoreOrder(currentTagsCombined, initialTags);
+    const btn = document.querySelector("#apply-filters, #reset-filters");
+
+    if (tagsSame) {
+      if (initialTags.length > 0) {
+        btn.classList.remove("hidden");
+        btn.textContent = "Reset Filters";
+        btn.id = "reset-filters";
+      } else {
+        btn.classList.add("hidden");
+      }
+    } else {
+      btn.classList.remove("hidden");
+      btn.textContent = "Apply Filter";
+      btn.id = "apply-filters";
+    }
+  }
+
+  function applyURLFilters(selections) {
+    const baseUrl = window.location.origin + window.location.pathname;
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const preservedParams = [];
+    urlParams.forEach((value, key) => {
+      if (!["tags", "tag-filters", "content-type"].includes(key)) {
+        preservedParams.push(`${key}=${value}`);
+      }
+    });
+
+    const newParams = [];
+    if ((selections.tags || []).length > 0) newParams.push(`industry-type=${selections.tags.join(',')}`);
+    if ((selections.tagfilter || []).length > 0) newParams.push(`tag-filters=${selections.tagfilter.join(',')}`);
+    if ((selections.types || []).length > 0) newParams.push(`content-type=${selections.types.join(',')}`);
+    
+    const newQuery = newParams.length > 0 ? `?${newParams.join("&")}` : "";
+    window.location.href = baseUrl + newQuery;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const dropdowns = document.querySelectorAll(".multi-dropdown");
+
+    //  Combine the initial tags and types as one
+    const initialCombinedTags = [
+      ...getParamArray("tag-filters"),
+      ...getParamArray("content-type"),
+      ...getParamArray("industry-type")
+    ];
+
+    const btn = document.querySelector("#apply-filters");
+    btn.classList.add("hidden");
+
+    dropdowns.forEach(dropdown => {
+      const filterType = dropdown.dataset.filter;
+      const selectedWrapper = dropdown.querySelector(".selected-options");
+      const dropdownContent = dropdown.querySelector(".dropdown-content");
+
+      selectedWrapper.addEventListener("click", () => {
+        dropdownContent.classList.toggle("show");
+      });
+
+      dropdown.querySelectorAll(".dropbtn").forEach(option => {
+        const optionValue = option.dataset.value.toLowerCase();
+
+        if (["tags", "tagfilter", "types"].includes(filterType) && initialCombinedTags.includes(optionValue)) {
+          option.classList.add("active");
+        }
+
+        option.addEventListener("click", (e) => {
+          e.stopPropagation();
+          option.classList.toggle("active");
+          updateSelectedOptions(filterType);
+          updateButtonState(initialCombinedTags);
+        });
+      });
+
+      updateSelectedOptions(filterType);
+    });
+
+    updateButtonState(initialCombinedTags);
+
+    document.addEventListener("click", function (e) {
+      dropdowns.forEach(drop => {
+        if (!drop.contains(e.target)) {
+          drop.querySelector(".dropdown-content").classList.remove("show");
+        }
+      });
+
+      const target = e.target;
+
+      if (target.id === "apply-filters") {
+        const selections = getCurrentSelections();
+        applyURLFilters(selections);
+      }
+
+      if (target.id === "reset-filters") {
+        dropdowns.forEach(drop => {
+          drop.querySelectorAll(".dropbtn").forEach(btn => btn.classList.remove("active"));
+          const filterType = drop.dataset.filter;
+          updateSelectedOptions(filterType);
+        });
+        applyURLFilters({});
+      }
+    });
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+

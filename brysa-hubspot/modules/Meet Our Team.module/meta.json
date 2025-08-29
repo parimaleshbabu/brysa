@@ -1,0 +1,22 @@
+{
+  "content_tags" : [ {
+    "name" : "LISTS",
+    "source" : "USER"
+  }, {
+    "name" : "MENU",
+    "source" : "USER"
+  }, {
+    "name" : "TEXT",
+    "source" : "USER"
+  }, {
+    "name" : "MULTIMEDIA",
+    "source" : "USER"
+  } ],
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE" ],
+  "categories" : [ "DESIGN", "FUNCTIONALITY", "TEXT" ],
+  "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "module_id" : 232468178163,
+  "label" : "Meet Our Team",
+  "is_available_for_new_content" : true
+}

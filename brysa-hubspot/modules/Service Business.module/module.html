@@ -1,0 +1,495 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .business_lay {
+    display:flex;
+    gap:36px;
+  }
+
+  .business_lay h5{
+    font-size:45px;
+    color:#000;
+    line-height:45px;
+    margin:0;
+    /*     width:360px; */
+    padding-bottom:28px;
+    font-weight:300;
+
+  }
+  .business_lay span{
+    font-size:45px;
+    color:#FF5A00;
+    line-height:45px;
+    margin:0;
+    font-weight: 500;
+  }
+  .business_lay p{
+    font-size:22px;
+    color:#2C2E35;
+    line-height:28px;
+    margin:0;
+    width:400px;
+    padding-bottom:48px;
+    font-weight: 400;
+  }
+  .list_it h3{
+    font-size:24px;
+    color:#000;
+    line-height:28px;
+    margin:0;
+    padding-bottom: 23px;
+    font-weight:400;
+  }
+  .list_it{
+    list-style:none;
+    font-size:22px;
+    color:#2C2E35;
+    line-height:28px;
+    width:380px;
+  }
+  .list_it li{
+    padding-top: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #000;
+    font-weight:400;
+  }
+  .list_it li:last-child {
+    border-bottom: none;
+  }
+  .about_desc h3 {
+    color:#fff;
+    font-size:24px;
+    font-weight:400;
+    margin:0px;
+    padding-bottom:35px;
+    /*     width: 415px; */
+    line-height: 45px;
+    padding-top:10px;
+  }
+
+  .about_con h5{
+    color:#fff;
+    font-size:22px;
+    line-height:28px;
+    font-weight:300;
+    margin:0px;
+    padding-bottom:30px;
+
+  }
+
+  .about_grp{
+    background-color: #083562;
+    padding: 40px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .business_btn a{
+    color:#000;
+    font-size: 22px;
+    background-color:#FCA80A;
+    padding:10px 20px;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width: fit-content;
+    border: 2px solid transparent;
+    transition:.7s;
+  }
+  .business_btn a:hover{
+    background-color: white;
+    color: #000;
+    /*     text-decoration: underline; */
+    border: 2px solid #FCA80A;
+  }
+  .business_btn a:active,.business_btn a:focus{
+    background: #000;
+    color: #fff;
+    border:none;
+    text-decoration: none;
+  }
+  .business_btn a:active svg path,.business_btn a:focus svg path{
+    stroke:#fff;
+  }
+  .business_btn a svg{
+    width:16px;
+    height:16px;
+    position: relative;
+    top: 2px;
+
+  }
+  .about_inner {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .about_inner.column{
+    display:flex;
+    flex-direction:column;
+
+    height: 100%;
+    justify-content: space-between;
+  }
+  .about_inner.row{
+    display:flex;
+    flex-direction:row;
+    gap:36px;
+  }
+  .business_lay{
+    font-size:45px;
+    color:#000;
+  }
+  .list_bor{
+    border-bottom:1px solid #2C2E35;
+  }
+  .about_imggrp{
+    display:flex;
+    gap:35px;
+    flex:1;
+    /*     height: 100%; */
+  }
+  .con_imgsec{
+    display:flex;
+    gap: 35px;
+  }
+  .con_imgsec.left{
+    flex-direction:row-reverse;
+  }
+  .con_imgsec.right{
+    flex-direction:row;
+  }
+  .content_div .content{
+    flex:1;
+
+  }
+  .content_div{
+    display:flex;
+    flex:1;
+  }
+  .about_imggrp .content{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .con_btn .content{
+
+    height:100%
+  }
+  .con_btn{
+    display:flex;
+    /*     flex:1 */
+  }
+  .con_btn .content img{
+    height:100% !important;
+    object-fit:cover !important;
+    border-radius: 4px;
+    width:402px;
+  }
+  .mobi_img img{
+    display:none;
+  }
+  .about_grp .about_inner img{
+    transition:.7s;
+  }
+  /*   .about_grp:hover .about_inner img{
+  transform:scale(1.1);
+  transition:.7s;
+  } */
+  .business_btn a:hover:after {
+    width: 100%;
+
+  }
+  .business_btn a:after{
+    /*     content: "";
+    display:block;
+    margin: 0 auto;
+    width: 0;
+    height: 2px;
+    background-color: #000;
+    -webkit-transition: width 0.3s ease-in-out, center 0.3s ease-in-out; 
+    transition: width 0.3s ease-in-out, center 0.3s ease-in-out;  */
+  }
+  /*   .business_btn a {
+  display: inline-block;
+  position: relative; 
+  } */
+  @media only screen and (min-width: 601px) and (max-width: 1024px) {
+    .mobi_img img {
+      margin-bottom: 20px;
+    }
+  }
+  @media only screen and (min-width: 1025px) and (max-width: 1200px) {
+    .business_lay {
+      flex-direction: column;
+    }
+    .business_lay p{
+      width:100%
+    }
+    .business_lay h5{
+      width:100%;
+      /*       padding-top: 20px; */
+    }
+    .about_desc h3{
+
+      width:100%;
+    }
+    .list_it {
+      width:100%;
+    }
+  }
+  @media only screen and (max-width: 1024px) {
+    .business_lay{
+      display:block;
+    }
+    .about_imggrp{
+      display:block;
+    }
+    .con_imgsec {
+      display:block;
+    }
+    .business_lay p{
+      width:100%
+    }
+    .business_lay h5{
+      width:100%;
+      /*       padding-top: 20px; */
+    }
+    .about_desc h3{
+
+      width:100%;
+    }
+
+    .mobi_img img{
+      display:block;
+      width:100%;
+    }
+    .con_btn{
+      display:none;
+    }
+    .list_it {
+      width:100%;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .business_lay{
+      display:block;
+    }
+    .about_imggrp{
+      display:block;
+    }
+    .con_imgsec {
+      display:block;
+    }
+    .business_lay p{
+      width:100%
+    }
+    .business_lay h5{
+      width:100%;
+      /*       padding-top: 20px; */
+    }
+    .about_desc h3{
+
+      width:100%;
+    }
+
+    .mobi_img img{
+      display:block;
+      width:100%;
+    }
+    .con_btn{
+      display:none;
+    }
+    .list_it {
+      width:100%;
+    }
+  }
+  @media only screen and (max-width: 600px) {
+    .business_lay{
+      display:block;
+    }
+    .about_imggrp{
+      display:block;
+    }
+    .con_imgsec {
+      display:block;
+    }
+    .se-tit {
+      font-size:20px;
+    }
+    .business_lay h5{
+      width:100%;
+      font-size:16px;
+      line-height:26px;
+      padding-bottom:20px;
+      padding-top:20px;
+      font-weight:400;
+    }
+    .business_lay span{
+      font-size:20px;
+      line-height:20px;
+    }
+    .se-tit {
+      font-size:20px !important;
+    }
+    .business_lay p{
+      width:100%;
+      font-size:16px;
+      line-height:22px;
+      padding-bottom: 25px;
+    }
+    .mobi_img img{
+      display:block;
+      width:100%;
+    }
+    .con_btn{
+      display:none;
+    }
+    .list_it h3 {
+      font-size:14px;
+      padding-bottom: 7px;
+    }
+    .list_it{
+      font-size:16px;
+      line-height: 22px;
+      width:auto;
+    }
+    .list_it li{
+      padding-bottom: 15px;
+    }
+    .about_desc h3{
+      font-size:16px;
+      width:100%;
+    }
+    .about_grp {
+      padding:20px;
+    }
+    .business_btn a{
+      font-size:16px;
+      padding: 11px 16px;
+      gap:9px;
+    }
+    .business_btn a svg {
+      width: 16px;
+      height: 16px;
+      position:relative;
+      top: 3px;
+    }
+  }
+
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <div class="business_lay">
+    <div class="content_div">
+      <div class="content">
+        <div class="mobi_img">
+          {% if module.mobile_image.src %}
+          {% set sizeAttrs = 'width="{{ module.mobile_image.width|escape_attr }}" height="{{ module.mobile_image.height|escape_attr }}"' %}
+          {% if module.mobile_image.size_type == 'auto' %}
+          {% set sizeAttrs = 'width="{{ module.mobile_image.width|escape_attr }}" height="{{ module.mobile_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% elif module.mobile_image.size_type == 'auto_custom_max' %}
+          {% set sizeAttrs = 'width="{{ module.mobile_image.max_width|escape_attr }}" height="{{ module.mobile_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% endif %}
+          {% set loadingAttr = module.mobile_image.loading != 'disabled' ? 'loading="{{ module.mobile_image.loading|escape_attr }}"' : '' %}
+          <img src="{{ module.mobile_image.src|escape_url }}" alt="{{ module.mobile_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          {% endif %}
+        </div>
+        <h5 class="se-tit">
+          {{ module.title }} <span>{{ module.sub_title }}</span>
+        </h5>
+        <p>
+          {{ module.content }}
+        </p>
+        <div class="list_it">
+          <h3>
+            {{ module.list.list_title }}
+          </h3>
+          {% for item in module.list.list %}
+
+          <li>{{ item }}</li>
+
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="con_imgsec {{ module.image_direction }}">
+      <div class="about_imggrp">
+        <div class="content">
+          <div class="about_grp">
+            <div class="about_inner">
+              {% if module.card.image_field.src %}
+              {% set sizeAttrs = 'width="{{ module.card.image_field.width|escape_attr }}" height="{{ module.card.image_field.height|escape_attr }}"' %}
+              {% if module.card.image_field.size_type == 'auto' %}
+              {% set sizeAttrs = 'width="{{ module.card.image_field.width|escape_attr }}" height="{{ module.card.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+              {% elif module.card.image_field.size_type == 'auto_custom_max' %}
+              {% set sizeAttrs = 'width="{{ module.card.image_field.max_width|escape_attr }}" height="{{ module.card.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+              {% endif %}
+              {% set loadingAttr = module.card.image_field.loading != 'disabled' ? 'loading="{{ module.card.image_field.loading|escape_attr }}"' : '' %}
+              <img src="{{ module.card.image_field.src|escape_url }}" alt="{{ module.card.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+              {% endif %}
+
+              <div class="about_desc">
+                <h3>
+                  {{ module.card.card_title }}
+                </h3>
+              </div>
+
+            </div>
+            <div class="about_con">
+              <h5>
+                {{ module.card.description }}
+              </h5>
+            </div>    
+            <div class="business_btn">
+              {% set href = module.card.link_field.url.href %}
+              {% if module.card.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+              {% set href = "mailto:" + href %}
+              {% endif %}
+              <a
+                 {% if module.card.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+                 href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+                 {% else %}
+                 href="{{ href|escape_url }}"
+                 {% endif %}
+                 {% if module.card.link_field.open_in_new_tab %}
+                 target="_blank"
+                 {% endif %}
+                 {% if module.card.link_field.rel %}
+                 rel="{{ module.card.link_field.rel|escape_attr }}"
+                 {% endif %}>
+                {{ module.card.button_title }} <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.6853 29.7152C23.5023 29.7152 29.8393 23.3782 29.8393 15.5612C29.8393 7.74421 23.5023 1.40721 15.6853 1.40721C7.86825 1.40721 1.53125 7.74421 1.53125 15.5612C1.53125 23.3782 7.86825 29.7152 15.6853 29.7152Z" stroke="#2C2E35" stroke-width="2.655"/>
+                <path d="M14.6689 22.7396L21.8159 15.5616L14.6689 8.38362" stroke="#2C2E35" stroke-width="2.655" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.19019 15.5614H20.1882" stroke="#2C2E35" stroke-width="2.655" stroke-linecap="round"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </div> 
+      <div class="con_btn">
+        <div class="content">
+          {% if module.right_image.src %}
+          {% set sizeAttrs = 'width="{{ module.right_image.width|escape_attr }}" height="{{ module.right_image.height|escape_attr }}"' %}
+          {% if module.right_image.size_type == 'auto' %}
+          {% set sizeAttrs = 'width="{{ module.right_image.width|escape_attr }}" height="{{ module.right_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% elif module.right_image.size_type == 'auto_custom_max' %}
+          {% set sizeAttrs = 'width="{{ module.right_image.max_width|escape_attr }}" height="{{ module.right_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+          {% endif %}
+          {% set loadingAttr = module.right_image.loading != 'disabled' ? 'loading="{{ module.right_image.loading|escape_attr }}"' : '' %}
+          <img src="{{ module.right_image.src|escape_url }}" alt="{{ module.right_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

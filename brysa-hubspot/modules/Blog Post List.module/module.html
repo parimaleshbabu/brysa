@@ -1,0 +1,43 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .list-grp h5{
+    font-size:22px;
+    line-height:135%;
+    color:#000000;
+    font-weight:400;
+    margin:0
+  }
+  .list-grp ul{
+    margin:0;
+    padding-top:16px;
+    padding-bottom:36px;
+    padding-left: 30px;
+  }
+  .list-grp ul li {
+    list-style-type: square;
+    font-size: 18px;
+    color: #2C2E35;
+    line-height: 136%;
+    letter-spacing: -0.5px;
+    font-weight: 400;
+    width: 230px;
+  }
+  {% end_scope_css %}
+</style>
+{% end_require_css %}
+{% if module.show_hide %}
+<!-- HTML to show when checked -->
+<div class="list-grp">
+  {% for item in module.list_group %}
+  <h5>
+    {{ item.title }}
+  </h5>
+  <ul>
+    {% for item2 in item.list %}
+    <li>{{ item2 }}</li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</div>
+{% endif %}

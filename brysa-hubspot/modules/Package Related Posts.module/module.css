@@ -1,0 +1,91 @@
+.load-more-related{
+  background-color: #000000;
+  padding: 13px 20px;
+  border-radius: 4px;
+  font-size: 22px;
+  line-height: 29px;
+  color: #fff;
+  font-weight: 600;
+  gap: 10px;
+  justify-content: center;
+  cursor: pointer;
+  width: max-content;
+  margin: 0 auto;
+  display: flex;
+  align-items:center;
+
+}
+.load-more-related svg{
+  width:16px;
+  height:16px;
+}
+.load-more-related{
+  display:flex;
+  flex-direction:column;
+
+}
+
+.load-more-related:hover:after {
+  width: 100%;
+
+}
+.load-more-related:after{
+/*   content: "";
+  display:block;
+  margin: 0 auto;
+  width: 0;
+  height: 2px;
+  background-color: #000;
+  -webkit-transition: width 0.3s ease-in-out, center 0.3s ease-in-out; 
+  transition: width 0.3s ease-in-out, center 0.3s ease-in-out;  */
+}
+.load-more-related {
+  display: inline-block;
+  position: relative; 
+  background: #000;
+  color: #fff;
+  font-size: 22px;
+  padding: 11.5px 55px 11.5px 36px;
+  text-decoration: none;
+  width: max-content;
+  display:inline-block;
+  gap: 10px;
+  border-radius:4px;
+  border: 2px solid transparent;
+  transition:.7s;
+  font-weight:600;
+  align-items: center;
+  line-height: 29px;
+}
+.load-more-related:hover{
+  background-color: white;
+  color: #000;
+  /*   text-decoration: underline; */
+  border: 2px solid #000;
+
+
+}
+
+.load-more-related:active,.load-more-related:focus{
+  background: #FCA80A;
+  color: #000;
+  border: 2px solid #FCA80A;
+  text-decoration: none;
+}
+.load-more-related:hover svg path{
+  stroke:#000;
+}
+.load-more-related:active svg path,.load-more-related:focus svg path{
+  stroke:#fff;
+}
+.load-more-related svg{
+  width:16px;
+  height:16px;
+/*   position: absolute;
+  right: 20px;
+  top: 20px; */
+}
+.load_btngrp{
+  margin-top:40px;
+  display: flex;
+}

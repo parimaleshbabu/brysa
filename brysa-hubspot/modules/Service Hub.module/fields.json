@@ -1,0 +1,321 @@
+[ {
+  "id" : "7f8839f6-edfd-d858-e918-4254086fe661",
+  "name" : "title",
+  "label" : "Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Salesforce Expertise"
+}, {
+  "id" : "9f2cb1ad-6b62-2c8f-2829-e36dd67ee1fd",
+  "name" : "sub_title",
+  "label" : "Sub Title",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Salesforce Products we Work with"
+}, {
+  "id" : "b6bf6435-90fd-0333-f4fd-8442c80264f3",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "f76935f2-2e72-44bc-4beb-3cd9cb3c1385",
+    "name" : "background_color",
+    "label" : "Background Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : null,
+      "opacity" : null
+    }
+  }, {
+    "id" : "b75d22dc-4f35-730c-e610-7c5ed4abd561",
+    "name" : "spacing_field",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "type" : "spacing",
+    "display_width" : null,
+    "default" : {
+      "padding" : {
+        "top" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "right" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "background_color" : {
+      "color" : null,
+      "opacity" : null
+    },
+    "spacing_field" : {
+      "padding" : {
+        "top" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "bottom" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "left" : {
+          "value" : 0,
+          "units" : "px"
+        },
+        "right" : {
+          "value" : 0,
+          "units" : "px"
+        }
+      }
+    }
+  }
+}, {
+  "id" : "194e163d-ef8b-c518-1303-0afbffdcd89c",
+  "name" : "insight_group",
+  "label" : "Insight Group",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : "c37f4195-4cfb-0890-70b6-14887c91bce3",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "855e49ac-be54-bc15-ae0c-3bbdc6394b1f",
+    "name" : "icon",
+    "label" : "Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    }
+  }, {
+    "id" : "b009cae1-c2ad-1739-f506-19d25e325675",
+    "name" : "titles",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Sales Cloud"
+  }, {
+    "id" : "c37f4195-4cfb-0890-70b6-14887c91bce3",
+    "name" : "description",
+    "label" : "Description",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Streamline sales processes and manage leads, opportunities, and customer data. "
+  }, {
+    "id" : "2f5be81f-0479-e09b-2d64-385b1c775b66",
+    "name" : "title",
+    "label" : "Button Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Let us accelerate your impact "
+  }, {
+    "id" : "7a4f2dd4-7ab1-2810-439e-49f480c92655",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "CALL_TO_ACTION", "PHONE_NUMBER", "WHATSAPP_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "a9535ae9-35ff-ffa3-5b26-705565f4e4fb",
+    "name" : "button_icon",
+    "label" : "Button Icon",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    }
+  }, {
+    "id" : "95c27d96-8c1b-b8dc-439a-005ab9862bbd",
+    "name" : "enable_disable_button",
+    "label" : "Enable/Disable Button",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "display_width" : null,
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    },
+    "titles" : "Sales Cloud",
+    "description" : "Streamline sales processes and manage leads, opportunities, and customer data. ",
+    "title" : "Sales Cloud",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "button_icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    },
+    "boolean_field" : false
+  }, {
+    "icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    },
+    "titles" : "Sales Cloud",
+    "description" : "Streamline sales processes and manage leads, opportunities, and customer data. ",
+    "title" : "Sales Cloud",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "button_icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    },
+    "boolean_field" : false
+  }, {
+    "icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_icon.svg",
+      "alt" : "insight_icon",
+      "loading" : "lazy",
+      "width" : 124,
+      "height" : 113,
+      "max_width" : 124,
+      "max_height" : 113
+    },
+    "titles" : "Sales Cloud",
+    "description" : "Streamline sales processes and manage leads, opportunities, and customer data. ",
+    "title" : "Sales Cloud",
+    "link_field" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "button_icon" : {
+      "size_type" : "auto",
+      "src" : "https://145732180.fs1.hubspotusercontent-eu1.net/hubfs/145732180/insight_arrow.svg",
+      "alt" : "insight_arrow",
+      "loading" : "lazy",
+      "width" : 18,
+      "height" : 18,
+      "max_width" : 18,
+      "max_height" : 18
+    },
+    "boolean_field" : false
+  } ]
+} ]

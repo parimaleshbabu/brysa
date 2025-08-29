@@ -1,0 +1,40 @@
+{% require_css %}
+<style>
+  {% scope_css %}
+  .service_lay h1{
+    font-size:62px;
+    font-weight:300;
+    line-height:62px;
+    color:#2C2E35;
+    margin:0;
+  }
+  .service_lay p{
+    font-size:62px;
+    font-weight:400;
+    line-height:62px;
+    color:#FF5A00;
+    margin:0;
+  }
+  @media only screen and (max-width: 480px) {
+    .service_lay h1 {
+      font-size:24px;
+       line-height:32px;
+    }
+    .service_lay p {
+      font-size:24px;
+       line-height:32px;
+    }
+  }
+    {% end_scope_css %}
+</style>
+{% end_require_css %}
+<div class="content-wrapper">
+  <div class="service_lay">
+  <h1>
+    {{ module.title }}
+  </h1>
+  <p>
+    {{ module.content }}
+  </p>
+</div>
+</div>
